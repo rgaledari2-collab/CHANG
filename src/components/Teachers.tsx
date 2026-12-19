@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, X, Trophy, BookOpen, Music, ZoomIn, MapPin, Calendar, Settings2 } from 'lucide-react';
 import { Teacher } from '../types';
 import { LightboxData } from './Lightbox';
@@ -148,113 +149,151 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
         </div>
 
         {/* 4-Column Grid */}
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none">
-          {displayedTeachers.map((teacher) => {
-            const branchBadge =
-              teacher.branch === 'abadan'
-                ? 'شعبه آبادان'
-                : teacher.branch === 'khorramshahr'
-                ? 'شعبه خرمشهر'
-                : 'خرمشهر و آبادان';
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeBranch}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none"
+          >
+            {displayedTeachers.map((teacher, idx) => {
+              const branchBadge =
+                teacher.branch === 'abadan'
+                  ? 'شعبه آبادان'
+                  : teacher.branch === 'khorramshahr'
+                  ? 'شعبه خرمشهر'
+                  : 'خرمشهر و آبادان';
 
-            return (
-              <div
-                key={teacher.id}
-                className="teacher-card min-w-[80vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0 bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.06)] group"
-              >
-                <div>
-                  {/* Portrait */}
-                  <div
-                    className="aspect-[4/5] relative rounded-xl overflow-hidden bg-[#141414] cursor-zoom-in mb-4"
-                    onClick={() => openTeacherLightbox(teacher)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        openTeacherLightbox(teacher);
-                      }
-                    }}
-                    title={`بزرگ‌نمایی پرتره ${teacher.name}`}
-                  >
-                    <ResponsiveImage
-                      src={teacher.image}
-                      alt={teacher.name}
-                      width={400}
-                      height={500}
-                      aspectRatio="4/5"
-                      sizes="(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 280px"
-                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-
-                    {/* Top Branch Badge */}
-                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
-                      <MapPin className="w-3 h-3 text-[#E5C787]" />
-                      <span>{branchBadge}</span>
-                    </div>
-
-                    <div className="absolute bottom-2.5 right-3 left-3 flex items-center justify-between text-[11px] text-white/95 font-medium">
-                      <span>{teacher.experienceYears.toLocaleString('fa-IR')} سال سابقه تدریس</span>
-                      <ZoomIn className="w-3.5 h-3.5 text-[#E5C787]" />
-                    </div>
-                  </div>
-
-                  {/* Metadata & Copy */}
-                  <div className="text-right">
-                    <div className="text-[12px] text-[#BF1C2C] dark:text-[#E04858] font-bold mb-1">
-                      {teacher.role}
-                    </div>
-                    <h3
-                      onClick={() => setSelectedTeacher(teacher)}
-                      className="text-[18px] font-extrabold text-[#141414] dark:text-[#f5f0ea] hover:text-[#BF1C2C] dark:hover:text-[#E04858] cursor-pointer transition-colors mb-1.5"
+              return (
+                <motion.article
+                  key={teacher.id}
+                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{
+                    duration: 0.42,
+                    delay: Math.min(idx * 0.055, 0.32),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="teacher-card-modern overflow-hidden min-w-[80vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0 bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]/75 dark:hover:border-[#E04858]/75 rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-[0_8px_24px_-14px_rgba(20,20,20,0.08)] group"
+                >
+                  <div>
+                    {/* Portrait */}
+                    <div
+                      className="aspect-[4/5] relative rounded-xl overflow-hidden bg-[#141414] cursor-zoom-in mb-4 ring-1 ring-inset ring-black/5 dark:ring-white/10 group-hover:ring-[#C29B53]/50 transition-all duration-300"
+                      onClick={() => openTeacherLightbox(teacher)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          openTeacherLightbox(teacher);
+                        }
+                      }}
+                      title={`بزرگ‌نمایی پرتره ${teacher.name}`}
                     >
-                      {teacher.name}
-                    </h3>
-                    <p className="text-[13px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed line-clamp-2 mb-2.5">
-                      {teacher.specialty}
-                    </p>
-                    {teacher.attendanceDays && (
-                      <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#141414] dark:text-[#E5DDD2] bg-[#FBF9F6] dark:bg-[#0B0909] px-2.5 py-1.5 rounded-lg border border-[#E5DDD2] dark:border-white/10">
-                        <Calendar className="w-3.5 h-3.5 text-[#C29B53] shrink-0" />
-                        <span className="truncate">{teacher.attendanceDays}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
+                      <ResponsiveImage
+                        src={teacher.image}
+                        alt={teacher.name}
+                        width={400}
+                        height={500}
+                        aspectRatio="4/5"
+                        sizes="(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 280px"
+                        className="teacher-portrait-img w-full h-full object-cover"
+                      />
+                      <div className="teacher-portrait-sheen" aria-hidden="true" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-                {/* Action Link */}
-                <div className="pt-3.5 border-t border-[#E5DDD2] dark:border-white/10 mt-4 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedTeacher(teacher)}
-                    className="text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span>رزومه و هماهنگی کلاس</span>
-                    <ArrowLeft className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858]" />
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                      {/* Top Branch Badge */}
+                      <div className="absolute top-2.5 right-2.5 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 group-hover:border-[#E5C787]/65 transition-colors duration-300 text-[11px] font-bold text-white">
+                        <MapPin className="w-3 h-3 text-[#E5C787]" />
+                        <span>{branchBadge}</span>
+                      </div>
+
+                      <div className="absolute bottom-2.5 right-3 left-3 flex items-center justify-between text-[11px] text-white/95 font-medium">
+                        <span className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
+                          {teacher.experienceYears.toLocaleString('fa-IR')} سال سابقه تدریس
+                        </span>
+                        <span className="w-7 h-7 rounded-lg bg-black/45 group-hover:bg-[#BF1C2C] border border-white/15 flex items-center justify-center transition-all duration-300 ease-out group-hover:scale-110">
+                          <ZoomIn className="w-3.5 h-3.5 text-[#E5C787] group-hover:text-white transition-colors" />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Metadata & Copy */}
+                    <div className="text-right">
+                      <div className="text-[12px] text-[#BF1C2C] dark:text-[#E04858] font-bold mb-1 transition-transform duration-300 ease-out">
+                        {teacher.role}
+                      </div>
+                      <h3
+                        onClick={() => setSelectedTeacher(teacher)}
+                        className="font-display text-[20px] font-extrabold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] cursor-pointer transition-colors duration-300 mb-1.5 leading-snug"
+                      >
+                        {teacher.name}
+                      </h3>
+                      <p className="text-[13px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed line-clamp-2 mb-2.5">
+                        {teacher.specialty}
+                      </p>
+                      {teacher.attendanceDays && (
+                        <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#141414] dark:text-[#E5DDD2] bg-[#FBF9F6] dark:bg-[#0B0909] px-2.5 py-1.5 rounded-lg border border-[#E5DDD2] dark:border-white/10 group-hover:border-[#C29B53]/50 transition-colors duration-300">
+                          <Calendar className="w-3.5 h-3.5 text-[#C29B53] shrink-0" />
+                          <span className="truncate">{teacher.attendanceDays}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Action Link */}
+                  <div className="pt-3.5 border-t border-[#E5DDD2] dark:border-white/10 group-hover:border-[#BF1C2C]/25 mt-4 flex items-center justify-between transition-colors duration-300">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTeacher(teacher)}
+                      className="relative text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors duration-300 flex items-center gap-1.5 cursor-pointer py-0.5"
+                    >
+                      <span className="relative">
+                        رزومه و هماهنگی کلاس
+                        <span className="absolute right-0 -bottom-0.5 h-[1.5px] w-full bg-[#BF1C2C] dark:bg-[#E04858] origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
+                      </span>
+                      <ArrowLeft className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858] transition-transform duration-300 ease-out group-hover:-translate-x-1.5" />
+                    </button>
+                  </div>
+
+                  {/* Animated Crimson/Gold Bottom Accent Ribbon */}
+                  <span className="teacher-accent-bar" aria-hidden="true" />
+                </motion.article>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Teacher Profile Modal — Harmonized Editorial Style */}
-      {selectedTeacher && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-teacher-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setSelectedTeacher(null);
-              document.body.style.overflow = '';
-            }
-          }}
-        >
-          <div className="bg-[#FBF9F6] dark:bg-[#141110] text-[#141414] dark:text-[#f5f0ea] rounded-2xl border border-[#E5DDD2] dark:border-white/10 shadow-2xl max-w-xl w-full max-h-[92vh] overflow-hidden flex flex-col">
+      <AnimatePresence>
+        {selectedTeacher && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-teacher-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) {
+                setSelectedTeacher(null);
+                document.body.style.overflow = '';
+              }
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="bg-[#FBF9F6] dark:bg-[#141110] text-[#141414] dark:text-[#f5f0ea] rounded-2xl border border-[#E5DDD2] dark:border-white/10 shadow-2xl max-w-xl w-full max-h-[92vh] overflow-hidden flex flex-col"
+            >
             {/* Modal Header */}
             <div className="p-5 sm:p-6 bg-white dark:bg-[#0B0909] border-b border-[#E5DDD2] dark:border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3.5">
@@ -364,9 +403,10 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
                 هماهنگی کلاس با این استاد
               </button>
             </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

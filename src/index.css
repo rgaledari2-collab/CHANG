@@ -2,36 +2,38 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* =========================================================================
-   KALAMEH & VAZIRMATN EDITORIAL TYPOGRAPHY SYSTEM
+   DORAN (HEADINGS) & VAZIRMATN (BODY) EDITORIAL TYPOGRAPHY SYSTEM
    Harmonized across the entire application (#FBF9F6 / #141414 / #BF1C2C / #C29B53)
    ========================================================================= */
 @font-face {
-  font-family: 'Kalameh';
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-  src: local('Kalameh Black'),
-       local('Kalameh-Black'),
-       local('Kalameh'),
-       local('KalamehWeb-Black'),
-       url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Black.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Kalameh';
+  font-family: 'Doran';
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: local('Kalameh Bold'),
-       local('Kalameh-Bold'),
-       local('KalamehWeb-Bold'),
-       url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+  src: url('/fonts/Doran-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran';
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Doran-ExtraBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran';
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Doran-ExtraBold.woff2') format('woff2');
 }
 
 @layer base {
   :root {
     --font-sans: 'Vazirmatn', Tahoma, sans-serif;
-    --font-brand-title: 'Vazirmatn', 'Kalameh', Tahoma, sans-serif;
+    --font-display: 'Doran', 'Vazirmatn', Tahoma, sans-serif;
+    --font-brand-title: 'Doran', 'Vazirmatn', Tahoma, sans-serif;
     --color-bg-base: #FBF9F6;
     --color-card-surface: #FFFFFF;
     --color-text-main: #141414;
@@ -39,6 +41,15 @@
     --color-accent-primary: #BF1C2C;
     --color-accent-brass: #C29B53;
     --color-border-subtle: #E5DDD2;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  .font-display,
+  .font-brand-title,
+  .font-extrabold:not(.font-mono),
+  .font-black:not(.font-mono) {
+    font-family: var(--font-display);
+    font-feature-settings: "ss01", "ss02";
   }
 
   html {
@@ -88,10 +99,97 @@
   }
 }
 
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "ss01", "ss02";
+}
+
 .font-brand-title {
   font-family: var(--font-brand-title);
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* =========================================================================
+   MODERN TEACHER CARD HOVER CHOREOGRAPHY
+   ========================================================================= */
+.teacher-card-modern {
+  position: relative;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+  will-change: transform, box-shadow;
+}
+
+.teacher-card-modern:hover {
+  transform: translate3d(0, -8px, 0);
+  box-shadow:
+    0 22px 42px -18px rgba(191, 28, 44, 0.22),
+    0 10px 20px -12px rgba(20, 20, 20, 0.14);
+}
+
+.dark .teacher-card-modern:hover {
+  box-shadow:
+    0 24px 48px -18px rgba(224, 72, 88, 0.24),
+    0 12px 24px -12px rgba(0, 0, 0, 0.65);
+}
+
+.teacher-card-modern .teacher-portrait-img {
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  will-change: transform;
+}
+
+.teacher-card-modern:hover .teacher-portrait-img {
+  transform: scale(1.065) translate3d(0, -3px, 0);
+}
+
+.teacher-card-modern .teacher-portrait-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(229, 199, 135, 0.18) 46%,
+    rgba(255, 255, 255, 0.14) 52%,
+    transparent 76%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.teacher-card-modern:hover .teacher-portrait-sheen {
+  transform: translate3d(120%, 0, 0);
+}
+
+.teacher-card-modern .teacher-accent-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #C29B53 0%, #BF1C2C 60%, #E04858 100%);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.teacher-card-modern:hover .teacher-accent-bar {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teacher-card-modern,
+  .teacher-card-modern .teacher-portrait-img,
+  .teacher-card-modern .teacher-portrait-sheen,
+  .teacher-card-modern .teacher-accent-bar {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 /* Scroll margin for sticky header */

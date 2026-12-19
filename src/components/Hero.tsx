@@ -625,7 +625,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             >
               {heroCMS.mainTitle || 'آموزشگاه موسیقی'}
             </h1>
-            <p className="flex items-center justify-center gap-3.5 font-medium text-[clamp(13px,2vw,21px)] text-[#141414] dark:text-[#f5f0ea]">
+            <p className="font-display flex items-center justify-center gap-3.5 font-bold text-[clamp(14px,2vw,22px)] text-[#141414] dark:text-[#f5f0ea]">
               <b className="w-[clamp(24px,5vw,60px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858] inline-block" />
               <span>{heroCMS.topBadge || 'خرمشهر و آبادان · نزدیک به نیم‌قرن آموزش موسیقی'}</span>
               <b className="w-[clamp(24px,5vw,60px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858] inline-block" />

@@ -4,7 +4,7 @@ Theme URI: https://changmusic.ir
 Author: آموزشگاه موسیقی چنگ
 Author URI: https://changmusic.ir
 Description: قالب اختصاصی، مدرن و دو شعبه‌ای (شعبه خرمشهر و شعبه آبادان) ویژه آموزشگاه موسیقی چنگ. دارای سیستم مدیریت کامل سازها و دوره‌ها به تفکیک شعبه، اساتید به تفکیک شعبه، هدر موشن تعاملی، گالری کنسرت‌ها، ثبت‌نام و تعیین سطح آنلاین و تنظیمات جزبه‌جز در سفارشی‌سازی وردپرس (Customizer).
-Version: 2.5.0
+Version: 3.0.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -15,9 +15,41 @@ Domain Path: /languages
 Tags: rtl-language-support, custom-Header, custom-menu, featured-images, theme-options, education, music
 */
 
+@font-face {
+  font-family: 'Doran';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/Doran-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran';
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/Doran-ExtraBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran';
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/Doran-ExtraBold.woff2') format('woff2');
+}
+
 html {
   direction: rtl;
   font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-display,
+.font-brand-title,
+.font-extrabold:not(.font-mono),
+.font-black:not(.font-mono) {
+  font-family: 'Doran', 'Vazirmatn', Tahoma, sans-serif;
 }
 
 body {
