@@ -199,9 +199,9 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
             </div>
           </div>
 
-          <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="flex items-start sm:items-center gap-5 sm:gap-6 text-right">
-              <div className="text-center pl-5 sm:pl-6 border-l border-[#E5DDD2] dark:border-white/15 shrink-0">
+          <div className="p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 text-right min-w-0">
+              <div className="w-full sm:w-auto text-right sm:text-center pb-4 sm:pb-0 sm:pl-6 border-b sm:border-b-0 sm:border-l border-[#E5DDD2] dark:border-white/15 shrink-0">
                 <span className="text-lg sm:text-xl font-black text-[#BF1C2C] dark:text-[#E04858] leading-snug block mb-1 tabular-nums">
                   {cms.featuredDate}
                 </span>

@@ -436,7 +436,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       id="top"
       role="region"
       aria-labelledby="hero-heading"
-      className="stage-3d-home relative w-full max-w-full min-h-[calc(100vh-74px)] flex flex-col justify-between bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pb-8 lg:pb-10 overflow-hidden select-none transition-colors"
+      className="stage-3d-home relative w-full max-w-full min-h-[calc(100vh-74px)] flex flex-col justify-between bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pb-24 md:pb-12 overflow-hidden select-none transition-colors"
     >
       {isAdminLoggedIn && (
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 flex justify-end relative z-30">
@@ -457,7 +457,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       <div
         ref={motionStageRef}
         aria-label={config.siteName}
-        className="relative w-full min-h-[350px] sm:min-h-[420px] lg:min-h-[460px] grid place-items-center overflow-hidden pt-2 pb-3"
+        className="relative w-full min-h-[280px] sm:min-h-[400px] lg:min-h-[450px] grid place-items-center overflow-hidden pt-2 pb-4"
       >
         {/* Shared SVG Gradient Definition for the 5 Calm-Sea Staff Lines (#BF1C2C & #C29B53) */}
         <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
@@ -625,11 +625,12 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             >
               {heroCMS.mainTitle || 'آموزشگاه موسیقی'}
             </h1>
-            <p className="font-display flex items-center justify-center gap-3.5 font-bold text-[clamp(14px,2vw,22px)] text-[#141414] dark:text-[#f5f0ea]">
-              <b className="w-[clamp(24px,5vw,60px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858] inline-block" />
+            <p className="font-display flex items-center justify-center gap-3.5 font-bold text-[clamp(13px,2vw,21px)] leading-relaxed text-[#141414] dark:text-[#f5f0ea] max-w-2xl px-2">
+              <b className="hidden sm:inline-block shrink-0 w-[clamp(24px,4.5vw,56px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858]" />
               <span>{heroCMS.topBadge || 'خرمشهر و آبادان · نزدیک به نیم‌قرن آموزش موسیقی'}</span>
-              <b className="w-[clamp(24px,5vw,60px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858] inline-block" />
+              <b className="hidden sm:inline-block shrink-0 w-[clamp(24px,4.5vw,56px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858]" />
             </p>
+            <span className="sm:hidden w-12 h-[2px] rounded-full bg-[#BF1C2C] dark:bg-[#E04858] mt-1" aria-hidden="true" />
           </div>
         </div>
       </div>

@@ -50,7 +50,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
       : 'شعبه خرمشهر';
 
   return (
-    <div className="min-w-[85vw] sm:min-w-[340px] md:min-w-0 snap-center shrink-0 bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.06)] group">
+    <div className="min-w-[82vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.06)] group">
       <div>
         {/* Image Frame */}
         <div className="relative aspect-[16/10] overflow-hidden bg-[#141414]">
@@ -157,8 +157,8 @@ const CourseCard: React.FC<CourseCardProps> = ({
       </div>
 
       {/* Card Footer CTA */}
-      <div className="p-4 sm:p-5 bg-[#FBF9F6] dark:bg-[#0B0909]/60 border-t border-[#E5DDD2] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="text-right w-full sm:w-auto">
+      <div className="p-4 sm:p-5 bg-[#FBF9F6] dark:bg-[#0B0909]/60 border-t border-[#E5DDD2] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div className="text-right min-w-[120px]">
           <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6] block">
             شهریه هر ترم ({(course.sessionCount || 10).toLocaleString('fa-IR')} جلسه)
           </span>
@@ -168,11 +168,11 @@ const CourseCard: React.FC<CourseCardProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap justify-end">
           <button
             type="button"
             onClick={() => onConsultationClick(`${course.title} (${branchLabel})`)}
-            className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[12px] font-bold text-[#141414] dark:text-[#f5f0ea] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3 py-2 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[12px] font-bold text-[#141414] dark:text-[#f5f0ea] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             مشاوره حضوری
           </button>
@@ -180,7 +180,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
           <button
             type="button"
             onClick={() => onPayTuition(course)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] active:scale-98 text-white text-[12px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] active:scale-98 text-white text-[12px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>ثبت‌نام آنلاین</span>
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -303,7 +303,7 @@ export const Courses: React.FC<CoursesProps> = ({
         />
 
         {/* Clean Segmented Instrument Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 scrollbar-none select-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none select-none">
           {filterTabs.map((tab) => (
             <button
               key={tab.id}
@@ -343,7 +343,7 @@ export const Courses: React.FC<CoursesProps> = ({
             </button>
           </div>
         ) : (
-          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none">
+          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pt-2 pb-5 md:pt-0 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none">
             {filteredCourses.map((course) => (
               <CourseCard
                 key={course.id}

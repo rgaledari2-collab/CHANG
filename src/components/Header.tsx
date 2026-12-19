@@ -163,17 +163,17 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
 
   return (
     <header className="sticky top-0 z-40 w-full select-none bg-[#FBF9F6]/92 dark:bg-[#0B0909]/92 backdrop-blur-md border-b border-[#E5DDD2] dark:border-white/10 transition-colors duration-200">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4 xl:gap-6">
         
         {/* Zone 1: Brand Wordmark & Mobile Menu Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
           <button
             type="button"
             onClick={openMenu}
             aria-expanded={isOpen}
             aria-controls="mobile-fullscreen-drawer"
             aria-label="باز کردن منوی بخش‌ها"
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 text-[#141414] dark:text-[#f5f0ea] hover:border-[#BF1C2C] active:scale-95 transition-colors cursor-pointer shrink-0"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 text-[#141414] dark:text-[#f5f0ea] hover:border-[#BF1C2C] active:scale-95 transition-colors cursor-pointer shrink-0"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -181,28 +181,29 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
           <a
             href="#home"
             onClick={(e) => handleViewSelect(e, 'home')}
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BF1C2C] rounded-lg py-1 cursor-pointer shrink-0"
+            className="flex items-center gap-1.5 sm:gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BF1C2C] rounded-lg py-1 cursor-pointer min-w-0 shrink"
             aria-label="آموزشگاه موسیقی چنگ - بازگشت به صفحه نخست"
           >
-            <div className="h-9 sm:h-10 w-12 sm:w-14 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <div className="h-8 sm:h-10 w-10 sm:w-12 lg:w-14 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
               <ChangLogo className="w-full h-full" variant="currentColor" />
             </div>
-            <span className="font-brand-title text-[16px] sm:text-[18px] text-[#141414] dark:text-[#f5f0ea] tracking-tight whitespace-nowrap shrink-0">
-              آموزشگاه موسیقی چنگ
+            <span className="font-brand-title text-[14px] sm:text-[17px] xl:text-[18px] text-[#141414] dark:text-[#f5f0ea] tracking-tight whitespace-nowrap truncate">
+              <span className="hidden sm:inline">آموزشگاه موسیقی </span>
+              <span className="sm:hidden">آموزشگاه </span>چنگ
             </span>
           </a>
         </div>
 
         {/* Zone 2: Clean Editorial Text Navigation Links (Desktop) */}
         <nav
-          className="hidden lg:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-6 shrink-0"
           aria-label="منوی اصلی آموزشگاه"
         >
           <button
             type="button"
             onClick={(e) => handleViewSelect(e, 'home')}
             aria-current={activeView === 'home' ? 'page' : undefined}
-            className={`relative py-2 text-[14px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`relative py-2 text-[13px] xl:text-[14px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               activeView === 'home'
                 ? 'text-[#BF1C2C] dark:text-[#E04858]'
                 : 'text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
@@ -226,7 +227,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                 type="button"
                 onClick={(e) => handleViewSelect(e, link.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-2 text-[14px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`relative py-2 text-[13px] xl:text-[14px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#BF1C2C] dark:text-[#E04858]'
                     : 'text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
@@ -246,14 +247,14 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
         </nav>
 
         {/* Zone 3: Theme Switcher & Single Primary Action */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <ThemeToggle variant="compact" />
 
           <button
             type="button"
             onClick={(e) => handleViewSelect(e, 'contact')}
             aria-label="تعیین سطح و مشاوره"
-            className={`inline-flex items-center justify-center px-4 py-2 rounded-xl text-[13px] font-bold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center justify-center px-2.5 sm:px-4 h-9 sm:h-auto sm:py-2 rounded-xl text-[12px] sm:text-[13px] font-bold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
               activeView === 'contact'
                 ? 'bg-[#141414] dark:bg-[#f5f0ea] text-white dark:text-[#141414]'
                 : 'bg-[#BF1C2C] hover:bg-[#9E1523] active:scale-98 text-white'

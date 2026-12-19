@@ -79,7 +79,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
         </div>
 
         {/* Editorial 4-Column Directory Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-[#E5DDD2] dark:border-white/10 text-right">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-[#E5DDD2] dark:border-white/10 text-right">
           {/* Col 1 */}
           <div>
             <h4 className="text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">

@@ -156,7 +156,7 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none"
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pt-2 pb-5 md:pt-0 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none"
           >
             {displayedTeachers.map((teacher, idx) => {
               const branchBadge =
@@ -176,7 +176,7 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
                     delay: Math.min(idx * 0.055, 0.32),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="teacher-card-modern overflow-hidden min-w-[80vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0 bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]/75 dark:hover:border-[#E04858]/75 rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-[0_8px_24px_-14px_rgba(20,20,20,0.08)] group"
+                  className="teacher-card-modern overflow-hidden min-w-[78vw] sm:min-w-[290px] md:min-w-0 snap-center shrink-0 bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]/75 dark:hover:border-[#E04858]/75 rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-[0_8px_24px_-14px_rgba(20,20,20,0.08)] group"
                 >
                   <div>
                     {/* Portrait */}

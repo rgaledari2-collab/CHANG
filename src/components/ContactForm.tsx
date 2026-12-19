@@ -385,20 +385,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
           {/* Form Card */}
           <div className="lg:col-span-7 bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 rounded-2xl p-5 sm:p-8 lg:p-10">
             {/* Header Mode Switcher */}
-            <div className="mb-6 p-1.5 bg-[#FBF9F6] dark:bg-[#0B0909] rounded-xl flex items-center gap-1 border border-[#E5DDD2] dark:border-white/10">
+            <div className="mb-6 p-1.5 bg-[#FBF9F6] dark:bg-[#0B0909] rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 border border-[#E5DDD2] dark:border-white/10">
               <button
                 type="button"
                 onClick={() => {
                   setActiveTab('registration');
                   setPaymentChoice('tuition');
                 }}
-                className={`flex-1 py-2.5 px-3 rounded-lg text-[13px] sm:text-[14px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
+                className={`flex-1 py-2.5 px-3 rounded-lg text-[12.5px] sm:text-[14px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
                   activeTab === 'registration'
                     ? 'bg-[#BF1C2C] text-white'
                     : 'text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
                 }`}
               >
-                <CreditCard className="w-4 h-4" />
+                <CreditCard className="w-4 h-4 shrink-0" />
                 <span>ثبت‌نام دوره و شهریه</span>
               </button>
 
@@ -408,13 +408,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                   setActiveTab('consultation');
                   setPaymentChoice('placement_deposit');
                 }}
-                className={`flex-1 py-2.5 px-3 rounded-lg text-[13px] sm:text-[14px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
+                className={`flex-1 py-2.5 px-3 rounded-lg text-[12.5px] sm:text-[14px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
                   activeTab === 'consultation'
                     ? 'bg-[#141414] dark:bg-[#f5f0ea] text-white dark:text-[#141414]'
                     : 'text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
                 }`}
               >
-                <CalendarCheck className="w-4 h-4" />
+                <CalendarCheck className="w-4 h-4 shrink-0" />
                 <span>رزرو تعیین سطح و بیعانه</span>
               </button>
             </div>
