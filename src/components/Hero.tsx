@@ -10,7 +10,6 @@ import {
   PhoneCall,
   Settings2,
   MapPin,
-  CreditCard,
   CheckCircle2,
 } from 'lucide-react';
 import type { ConservatoryViewId } from './Header';
@@ -638,7 +637,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       {/* =========================================================================
           LOWER SECTION (MATCHING SKETCH):
           1) Framed Branch Selector Box (شعبه آبادان / شعبه خرمشهر)
-          2) سازها و دوره‌ها (دو شعبه) · اساتید (دو شعبه) · درگاه (زیرخط‌دار و برجسته)
+          2) سازها و دوره‌ها (دو شعبه) · اساتید (دو شعبه)
           3) Quiet Secondary Hall Links
           ========================================================================= */}
       <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex flex-col gap-5 sm:gap-6">
@@ -719,7 +718,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* 2) Sketch Primary Actions: سازها و دوره‌ها (دو شعبه) · اساتید (دو شعبه) · درگاه */}
+        {/* 2) Primary Actions: سازها و دوره‌ها (دو شعبه) · اساتید (دو شعبه) */}
         <div
           className={`space-y-3 hero-reveal-base ${
             isVisible ? 'hero-reveal-active' : ''
@@ -781,32 +780,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               <ChevronLeft className="w-5 h-5 text-[#BF1C2C] dark:text-[#E04858] group-hover:-translate-x-1 transition-transform shrink-0" />
             </button>
           </div>
-
-          {/* درگاه (Underlined / Highlighted Centered Payment Gateway Row matching the sketch) */}
-          <button
-            type="button"
-            onClick={(e) => handlePortalClick(e, 'gateway')}
-            className="w-full group p-4 sm:p-5 rounded-2xl bg-[#141414] dark:bg-[#1A1413] hover:bg-[#1F1918] border border-[#141414] dark:border-[#C29B53]/40 text-white flex flex-col sm:flex-row items-center justify-between gap-3 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_12px_28px_-14px_rgba(20,20,20,0.45)] cursor-pointer"
-          >
-            <div className="flex items-center gap-3.5 text-right">
-              <div className="w-11 h-11 rounded-xl bg-[#C29B53]/20 text-[#E5C787] flex items-center justify-center shrink-0">
-                <CreditCard className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="inline-block text-[18px] sm:text-[20px] font-black text-white underline decoration-[#C29B53] decoration-[3px] underline-offset-[6px]">
-                  درگاه
-                </span>
-                <span className="block text-[12px] sm:text-[13px] text-white/75 mt-1">
-                  پرداخت آنلاین شهریه ترم و رزرو تعیین سطح ({activeBranchTitle})
-                </span>
-              </div>
-            </div>
-
-            <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#BF1C2C] group-hover:bg-[#A11624] text-white text-[13px] font-bold transition-colors whitespace-nowrap shrink-0">
-              <span>ورود به درگاه پرداخت</span>
-              <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            </span>
-          </button>
         </div>
 
         {/* 3) Quiet Editorial Links for Remaining Sections */}

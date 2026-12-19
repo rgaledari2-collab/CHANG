@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { ChangLogo } from './ChangLogo';
 import { ThemeToggle } from './ThemeToggle';
-import { useSiteConfig } from '../config/SiteConfigContext';
+import { useSiteConfig, useBranchData } from '../config/SiteConfigContext';
 
 export type ConservatoryViewId =
   | 'home'
@@ -41,6 +41,7 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
   const config = useSiteConfig();
+  const { activeBranch } = useBranchData();
   const { phone, phoneDisplay, workingHours, branches, socialLinks } = config;
 
   const [isOpen, setIsOpen] = useState(false);
@@ -126,8 +127,8 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
       shortName: 'پیشینه چنگ',
       href: '#story',
       icon: History,
-      description: 'پنج دهه پداگوژی و تداوم فرهنگی خرمشهر',
-      tag: 'از ۱۳۵۰',
+      description: 'نوزده سال اصالت آموزش موسیقی در خرمشهر و آبادان',
+      tag: 'از ۱۳۸۵',
     },
     {
       id: 'stats',
@@ -439,35 +440,38 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
               </span>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {socialLinks.instagramKhorramshahr && (
-                  <a
-                    href={socialLinks.instagramKhorramshahr}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3 rounded-xl bg-[#FBF9F6] dark:bg-[#1A1615] border border-[#E5DDD2] dark:border-white/10 text-[#141414] dark:text-white text-[12px] font-bold hover:border-[#BF1C2C] transition-colors"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Instagram className="w-4 h-4 text-[#BF1C2C]" />
-                      <span>اینستاگرام خرمشهر</span>
-                    </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#5C534B]" />
-                  </a>
-                )}
-
-                {socialLinks.instagramAbadan && (
-                  <a
-                    href={socialLinks.instagramAbadan}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3 rounded-xl bg-[#FBF9F6] dark:bg-[#1A1615] border border-[#E5DDD2] dark:border-white/10 text-[#141414] dark:text-white text-[12px] font-bold hover:border-[#BF1C2C] transition-colors"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Instagram className="w-4 h-4 text-[#BF1C2C]" />
-                      <span>اینستاگرام آبادان</span>
-                    </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#5C534B]" />
-                  </a>
-                )}
+                {(activeBranch === 'abadan'
+                  ? (['abadan', 'khorramshahr'] as const)
+                  : (['khorramshahr', 'abadan'] as const)
+                ).map((bKey) => {
+                  const href =
+                    bKey === 'abadan'
+                      ? socialLinks.instagramAbadan
+                      : socialLinks.instagramKhorramshahr;
+                  if (!href) return null;
+                  const isActiveBranch = activeBranch === bKey;
+                  return (
+                    <a
+                      key={bKey}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex items-center justify-between p-3 rounded-xl border text-[12px] font-bold transition-colors ${
+                        isActiveBranch
+                          ? 'bg-[#BF1C2C]/8 dark:bg-[#BF1C2C]/15 border-[#BF1C2C]/50 text-[#141414] dark:text-white'
+                          : 'bg-[#FBF9F6] dark:bg-[#1A1615] border-[#E5DDD2] dark:border-white/10 text-[#141414] dark:text-white hover:border-[#BF1C2C]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <Instagram className="w-4 h-4 text-[#BF1C2C]" />
+                        <span>
+                          {bKey === 'abadan' ? 'اینستاگرام آبادان' : 'اینستاگرام خرمشهر'}
+                        </span>
+                      </div>
+                      <ExternalLink className="w-3.5 h-3.5 text-[#5C534B]" />
+                    </a>
+                  );
+                })}
               </div>
 
               {socialLinks.eitaa && (
@@ -488,20 +492,30 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
 
             {/* Branch Addresses */}
             <div className="p-4 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 text-[12px] text-[#5C534B] dark:text-[#B8B0A6] space-y-2 text-right">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#BF1C2C] shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-[#141414] dark:text-white">{branches.khorramshahr.name}: </strong>
-                  <span>{branches.khorramshahr.address}</span>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#BF1C2C] shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-[#141414] dark:text-white">{branches.abadan.name}: </strong>
-                  <span>{branches.abadan.address}</span>
-                </div>
-              </div>
+              {(activeBranch === 'abadan'
+                ? (['abadan', 'khorramshahr'] as const)
+                : (['khorramshahr', 'abadan'] as const)
+              ).map((bKey) => {
+                const isActiveBranch = activeBranch === bKey;
+                const branch = branches[bKey];
+                return (
+                  <div
+                    key={bKey}
+                    className={`flex items-start gap-2 rounded-xl ${
+                      isActiveBranch ? 'p-2 -mx-2 bg-[#BF1C2C]/6 dark:bg-[#BF1C2C]/12' : ''
+                    }`}
+                  >
+                    <MapPin className="w-4 h-4 text-[#BF1C2C] shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-[#141414] dark:text-white">
+                        {branch.name}
+                        {isActiveBranch ? ' (شعبه فعال)' : ''}:{' '}
+                      </strong>
+                      <span>{branch.address}</span>
+                    </div>
+                  </div>
+                );
+              })}
               <div className="flex items-center gap-2 pt-2 border-t border-[#E5DDD2] dark:border-white/10 text-[11px]">
                 <Clock className="w-3.5 h-3.5 text-[#BF1C2C] shrink-0" />
                 <span>ساعات کاری: {workingHours}</span>

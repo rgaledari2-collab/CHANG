@@ -23,7 +23,7 @@ import {
 import { COURSES_DATA } from '../data';
 import { Course } from '../types';
 import { PaymentFlowMode } from './PaymentModal';
-import { useSiteConfig, useSiteConfigActions } from '../config/SiteConfigContext';
+import { useSiteConfig, useSiteConfigActions, useBranchData } from '../config/SiteConfigContext';
 
 interface ContactFormProps {
   selectedCourse?: string;
@@ -33,6 +33,7 @@ interface ContactFormProps {
 export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpenPayment }) => {
   const config = useSiteConfig();
   const { isAdminLoggedIn, openCmsTab } = useSiteConfigActions();
+  const { activeBranch, setActiveBranch, currentBranchInfo } = useBranchData();
   const { phone: configPhone, phoneDisplay, workingHours, branches, contactCMS } = config;
   const availableCourses =
     config.courses && config.courses.length > 0 ? config.courses : COURSES_DATA;
@@ -42,7 +43,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
   const [phone, setPhone] = useState('');
   const [course, setCourse] = useState(selectedCourse || '');
   const [studentAge, setStudentAge] = useState('');
-  const [preferredBranch, setPreferredBranch] = useState<'khorramshahr' | 'abadan'>('khorramshahr');
+  const [preferredBranch, setPreferredBranch] = useState<'khorramshahr' | 'abadan'>(activeBranch);
   const [message, setMessage] = useState('');
   const [paymentChoice, setPaymentChoice] = useState<'tuition' | 'placement_deposit' | 'none'>('tuition');
 
@@ -59,6 +60,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
   const phoneInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    setPreferredBranch(activeBranch);
+  }, [activeBranch]);
+
+  useEffect(() => {
     if (selectedCourse) {
       setCourse(selectedCourse);
     }
@@ -70,7 +75,38 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
       .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d).toString());
   };
 
-  const selectedCourseObj = availableCourses.find((c) => c.title === course) || availableCourses[0];
+  const cleanWaPhone = toEnglishDigits(configPhone).replace(/\D/g, '').replace(/^0/, '98');
+
+  const branchCourses = availableCourses.filter(
+    (c) => !c.branch || c.branch === 'both' || c.branch === preferredBranch
+  );
+  const otherBranchCourses = availableCourses.filter(
+    (c) => c.branch && c.branch !== 'both' && c.branch !== preferredBranch
+  );
+
+  const selectedCourseObj =
+    availableCourses.find((c) => c.title === course) ||
+    branchCourses[0] ||
+    availableCourses[0];
+
+  const placementDepositAmount = config.pricing?.placementDeposit || 150000;
+  const activeTuitionAmount =
+    selectedCourseObj?.tuitionFee || config.pricing?.regularTuition || 2450000;
+  const activeSessionCount = selectedCourseObj?.sessionCount || 10;
+
+  const handleBranchChange = (branch: 'khorramshahr' | 'abadan') => {
+    setPreferredBranch(branch);
+    setActiveBranch(branch);
+    if (course) {
+      const currentObj = availableCourses.find((c) => c.title === course);
+      if (currentObj && currentObj.branch && currentObj.branch !== 'both' && currentObj.branch !== branch) {
+        setCourse('');
+      }
+    }
+  };
+
+  const orderedBranches: Array<'khorramshahr' | 'abadan'> =
+    preferredBranch === 'abadan' ? ['abadan', 'khorramshahr'] : ['khorramshahr', 'abadan'];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -109,7 +145,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
 
     setIsSubmitting(true);
 
-    const branchName = preferredBranch === 'khorramshahr' ? 'شعبه خرمشهر' : 'شعبه آبادان';
+    const branchName =
+      preferredBranch === 'abadan' ? branches.abadan.name : branches.khorramshahr.name;
 
     const leadPayload = {
       fullName: fullName.trim(),
@@ -149,7 +186,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
     setTimeout(() => {
       setIsSubmitting(false);
 
-      if (paymentChoice !== 'none' && onOpenPayment) {
+      if (paymentChoice !== 'none' && onOpenPayment && selectedCourseObj) {
         setFormStatus({
           success: true,
           text: `اطلاعات هنرجو ${fullName.trim()} با موفقیت ثبت شد. در حال هدایت به درگاه شاپرک جهت ${
@@ -242,92 +279,91 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                 </div>
 
                 <div className="pt-3.5 border-t border-[#E5DDD2] dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <a
-                    href={`https://wa.me/${configPhone.replace(/^0/, '98')}?text=${encodeURIComponent(
-                      'سلام، برای مشاوره ثبت‌نام و تعیین سطح در آموزشگاه موسیقی چنگ (شعبه خرمشهر) پیام می‌دهم.'
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[#141414] dark:text-white text-[12px] font-bold transition-colors whitespace-nowrap"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5 text-[#BF1C2C]" />
-                    <span>واتساپ مشاور خرمشهر</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#5C534B]" />
-                  </a>
-                  <a
-                    href={`https://wa.me/${configPhone.replace(/^0/, '98')}?text=${encodeURIComponent(
-                      'سلام، برای مشاوره ثبت‌نام و تعیین سطح در آموزشگاه موسیقی چنگ (شعبه آبادان) پیام می‌دهم.'
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[#141414] dark:text-white text-[12px] font-bold transition-colors whitespace-nowrap"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5 text-[#BF1C2C]" />
-                    <span>واتساپ مشاور آبادان</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#5C534B]" />
-                  </a>
+                  {orderedBranches.map((bKey) => {
+                    const branch = branches[bKey];
+                    const isSelected = preferredBranch === bKey;
+                    return (
+                      <a
+                        key={bKey}
+                        href={`https://wa.me/${cleanWaPhone}?text=${encodeURIComponent(
+                          `سلام، برای مشاوره ثبت‌نام و تعیین سطح در آموزشگاه موسیقی چنگ (${branch.name}) پیام می‌دهم.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border text-[12px] font-bold transition-colors whitespace-nowrap ${
+                          isSelected
+                            ? 'bg-[#BF1C2C]/8 dark:bg-[#BF1C2C]/15 border-[#BF1C2C] text-[#141414] dark:text-white'
+                            : 'bg-[#FBF9F6] dark:bg-[#0B0909] border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[#141414] dark:text-white'
+                        }`}
+                      >
+                        <MessageSquare className="w-3.5 h-3.5 text-[#BF1C2C]" />
+                        <span>واتساپ مشاور {branch.city}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#5C534B]" />
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Khorramshahr Branch */}
-              <div className="p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#BF1C2C]/10 text-[#BF1C2C] dark:text-[#E04858] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <dt className="text-[13px] font-extrabold text-[#BF1C2C] dark:text-[#E04858]">
-                      {branches.khorramshahr.name}
-                    </dt>
-                    <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6]">دفتر مرکزی</span>
-                  </div>
-                  <dd className="text-[14px] font-bold text-[#141414] dark:text-white leading-relaxed mb-2.5">
-                    {branches.khorramshahr.address}
-                  </dd>
-                  {branches.khorramshahr.instagram && (
-                    <a
-                      href={branches.khorramshahr.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#BF1C2C] dark:hover:text-[#E04858]"
+              {/* Branch Address Cards (Active Branch Ordered & Highlighted First) */}
+              {orderedBranches.map((bKey) => {
+                const branch = branches[bKey];
+                const isSelected = preferredBranch === bKey;
+                const Icon = bKey === 'khorramshahr' ? MapPin : Building2;
+                return (
+                  <div
+                    key={bKey}
+                    className={`p-5 rounded-2xl bg-white dark:bg-[#141110] border flex items-start gap-3.5 transition-colors ${
+                      isSelected
+                        ? 'border-[#BF1C2C] dark:border-[#E04858]'
+                        : 'border-[#E5DDD2] dark:border-white/10'
+                    }`}
+                  >
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                        isSelected
+                          ? 'bg-[#BF1C2C] text-white'
+                          : 'bg-[#BF1C2C]/10 text-[#BF1C2C] dark:text-[#E04858]'
+                      }`}
                     >
-                      <Instagram className="w-3.5 h-3.5" />
-                      <span>اینستاگرام خرمشهر ({branches.khorramshahr.instagramId}@)</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {/* Abadan Branch */}
-              <div className="p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#BF1C2C]/10 text-[#BF1C2C] dark:text-[#E04858] flex items-center justify-center shrink-0">
-                  <Building2 className="w-5 h-5" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <dt className="text-[13px] font-extrabold text-[#BF1C2C] dark:text-[#E04858]">
-                      {branches.abadan.name}
-                    </dt>
-                    <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6]">شعبه فعال</span>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between mb-1">
+                        <dt className="text-[13px] font-extrabold text-[#BF1C2C] dark:text-[#E04858]">
+                          {branch.name}
+                        </dt>
+                        <span
+                          className={`text-[11px] font-bold ${
+                            isSelected
+                              ? 'text-[#BF1C2C] dark:text-[#E04858]'
+                              : 'text-[#5C534B] dark:text-[#B8B0A6]'
+                          }`}
+                        >
+                          {isSelected ? 'شعبه فعال انتخابی' : branch.isMain ? 'دفتر مرکزی' : 'شعبه فعال'}
+                        </span>
+                      </div>
+                      <dd className="text-[14px] font-bold text-[#141414] dark:text-white leading-relaxed mb-2.5">
+                        {branch.address}
+                      </dd>
+                      {branch.instagram && (
+                        <a
+                          href={branch.instagram}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#BF1C2C] dark:hover:text-[#E04858]"
+                        >
+                          <Instagram className="w-3.5 h-3.5" />
+                          <span>
+                            اینستاگرام {branch.city} ({branch.instagramId}@)
+                          </span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                  <dd className="text-[14px] font-bold text-[#141414] dark:text-white leading-relaxed mb-2.5">
-                    {branches.abadan.address}
-                  </dd>
-                  {branches.abadan.instagram && (
-                    <a
-                      href={branches.abadan.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#BF1C2C] dark:hover:text-[#E04858]"
-                    >
-                      <Instagram className="w-3.5 h-3.5" />
-                      <span>اینستاگرام آبادان ({branches.abadan.instagramId}@)</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
+                );
+              })}
 
               {/* Working Hours */}
               <div className="p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 flex items-center gap-3.5">
@@ -390,61 +426,42 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                   انتخاب شعبه مورد نظر برای هماهنگی و کلاس <span className="text-[#BF1C2C]">*</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" role="radiogroup" aria-label="انتخاب شعبه">
-                  <button
-                    type="button"
-                    onClick={() => setPreferredBranch('khorramshahr')}
-                    className={`p-3.5 rounded-xl border text-right transition-colors flex flex-col justify-between cursor-pointer ${
-                      preferredBranch === 'khorramshahr'
-                        ? 'border-[#BF1C2C] bg-[#BF1C2C]/5 dark:bg-[#BF1C2C]/15 text-[#141414] dark:text-white'
-                        : 'border-[#E5DDD2] dark:border-white/10 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#5C534B] dark:text-[#B8B0A6]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between w-full mb-1">
-                      <span className="font-bold text-[14px]">شعبه خرمشهر</span>
-                      <span
-                        className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center ${
-                          preferredBranch === 'khorramshahr'
-                            ? 'border-[#BF1C2C] bg-[#BF1C2C]'
-                            : 'border-[#5C534B]'
+                  {(['abadan', 'khorramshahr'] as const).map((bKey) => {
+                    const branch = branches[bKey];
+                    const isSelected = preferredBranch === bKey;
+                    return (
+                      <button
+                        key={bKey}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => handleBranchChange(bKey)}
+                        className={`p-3.5 rounded-xl border text-right transition-colors flex flex-col justify-between cursor-pointer ${
+                          isSelected
+                            ? 'border-[#BF1C2C] bg-[#BF1C2C]/5 dark:bg-[#BF1C2C]/15 text-[#141414] dark:text-white'
+                            : 'border-[#E5DDD2] dark:border-white/10 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#5C534B] dark:text-[#B8B0A6]'
                         }`}
                       >
-                        {preferredBranch === 'khorramshahr' && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                        )}
-                      </span>
-                    </div>
-                    <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6]">
-                      میدان فرمانداری، مجتمع خلیج فارس
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setPreferredBranch('abadan')}
-                    className={`p-3.5 rounded-xl border text-right transition-colors flex flex-col justify-between cursor-pointer ${
-                      preferredBranch === 'abadan'
-                        ? 'border-[#BF1C2C] bg-[#BF1C2C]/5 dark:bg-[#BF1C2C]/15 text-[#141414] dark:text-white'
-                        : 'border-[#E5DDD2] dark:border-white/10 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#5C534B] dark:text-[#B8B0A6]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between w-full mb-1">
-                      <span className="font-bold text-[14px]">شعبه آبادان</span>
-                      <span
-                        className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center ${
-                          preferredBranch === 'abadan'
-                            ? 'border-[#BF1C2C] bg-[#BF1C2C]'
-                            : 'border-[#5C534B]'
-                        }`}
-                      >
-                        {preferredBranch === 'abadan' && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                        )}
-                      </span>
-                    </div>
-                    <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6]">
-                      سه‌راه شاملو، نبش زمین چمن
-                    </span>
-                  </button>
+                        <div className="flex items-center justify-between w-full mb-1">
+                          <span className="font-bold text-[14px]">{branch.name}</span>
+                          <span
+                            className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center ${
+                              isSelected
+                                ? 'border-[#BF1C2C] bg-[#BF1C2C]'
+                                : 'border-[#5C534B]'
+                            }`}
+                          >
+                            {isSelected && (
+                              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                            )}
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6]">
+                          {branch.address}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -529,12 +546,25 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                       onChange={(e) => setCourse(e.target.value)}
                       className="w-full pr-10 pl-4 py-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/15 text-[14px] text-[#141414] dark:text-white focus:outline-none focus:border-[#BF1C2C] focus:ring-2 focus:ring-[#BF1C2C]/20"
                     >
-                      <option value="">هنوز تصمیم نگرفته‌ام (مشاوره کلی)</option>
-                      {availableCourses.map((c) => (
-                        <option key={c.id} value={c.title}>
-                          {c.title} — {c.branch === 'abadan' ? 'شعبه آبادان' : 'شعبه خرمشهر'} (شهریه: {(c.tuitionFee || 2450000).toLocaleString('fa-IR')} تومان)
-                        </option>
-                      ))}
+                      <option value="">هنوز تصمیم نگرفته‌ام (مشاوره کلی {currentBranchInfo.name})</option>
+                      {branchCourses.length > 0 && (
+                        <optgroup label={`دوره‌های ${preferredBranch === 'abadan' ? branches.abadan.name : branches.khorramshahr.name}`}>
+                          {branchCourses.map((c) => (
+                            <option key={c.id} value={c.title}>
+                              {c.title} (شهریه: {(c.tuitionFee || config.pricing?.regularTuition || 2450000).toLocaleString('fa-IR')} تومان)
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
+                      {otherBranchCourses.length > 0 && (
+                        <optgroup label={`دوره‌های ${preferredBranch === 'abadan' ? branches.khorramshahr.name : branches.abadan.name}`}>
+                          {otherBranchCourses.map((c) => (
+                            <option key={c.id} value={c.title}>
+                              {c.title} — {c.branch === 'abadan' ? branches.abadan.name : branches.khorramshahr.name} ({(c.tuitionFee || config.pricing?.regularTuition || 2450000).toLocaleString('fa-IR')} تومان)
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
                     </select>
                   </div>
                 </div>
@@ -591,12 +621,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                           پرداخت مستقیم شهریه دوره (ثبت‌نام قطعی)
                         </span>
                         <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6]">
-                          شهریه مصوب ترم ۸ جلسه‌ای
+                          شهریه مصوب ترم {activeSessionCount.toLocaleString('fa-IR')} جلسه‌ای
                         </span>
                       </div>
                     </div>
                     <span className="font-black text-[14px] text-[#BF1C2C] dark:text-[#E04858] tabular-nums">
-                      {(config.pricing?.regularTuition || selectedCourseObj.tuitionFee || 1650000).toLocaleString('fa-IR')} تومان
+                      {activeTuitionAmount.toLocaleString('fa-IR')} تومان
                     </span>
                   </label>
 
@@ -628,7 +658,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                       </div>
                     </div>
                     <span className="font-black text-[14px] text-[#141414] dark:text-white tabular-nums">
-                      {(config.pricing?.placementDeposit || 150000).toLocaleString('fa-IR')} تومان
+                      {placementDepositAmount.toLocaleString('fa-IR')} تومان
                     </span>
                   </label>
 
@@ -696,7 +726,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                     <span>
                       {paymentChoice === 'tuition'
                         ? 'انتقال به درگاه زرین‌پال و پرداخت شهریه'
-                        : 'واریز بیعانه ۱۵۰,۰۰۰ تومانی تعیین سطح در شاپرک'}
+                        : `واریز بیعانه ${placementDepositAmount.toLocaleString('fa-IR')} تومانی تعیین سطح در شاپرک`}
                     </span>
                     <ArrowLeft className="w-4 h-4" />
                   </>

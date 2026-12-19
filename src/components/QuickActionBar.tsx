@@ -8,7 +8,7 @@ import {
   MessageCircle,
   MapPin,
 } from 'lucide-react';
-import { useSiteConfig } from '../config/SiteConfigContext';
+import { useSiteConfig, useBranchData } from '../config/SiteConfigContext';
 
 interface QuickActionBarProps {
   onOpenConsultation?: () => void;
@@ -16,18 +16,21 @@ interface QuickActionBarProps {
 
 export const QuickActionBar: React.FC<QuickActionBarProps> = ({ onOpenConsultation }) => {
   const config = useSiteConfig();
+  const { activeBranch, currentBranchInfo } = useBranchData();
   const [showMessengerModal, setShowMessengerModal] = useState(false);
   const [isFabMenuOpen, setIsFabMenuOpen] = useState(false);
 
   const phoneNumber = config.phone;
+  const branchText = currentBranchInfo.name;
   const whatsappUrl = config.socialLinks.whatsapp
     ? `${config.socialLinks.whatsapp}?text=${encodeURIComponent(
-        'درود، درخواست مشاوره، دریافت لوکیشن شعب و رزرو تعیین سطح در آموزشگاه موسیقی چنگ را دارم.'
+        `درود، درخواست مشاوره، دریافت لوکیشن و رزرو تعیین سطح در آموزشگاه موسیقی چنگ (${branchText}) را دارم.`
       )}`
     : `https://wa.me/98${config.phone.replace(/^0/, '')}`;
   const eitaaUrl = config.socialLinks.eitaa;
   const igKhorramshahrUrl = config.socialLinks.instagramKhorramshahr;
   const igAbadanUrl = config.socialLinks.instagramAbadan;
+  const isAbadan = activeBranch === 'abadan';
 
   const handleBookingClick = () => {
     setIsFabMenuOpen(false);
@@ -172,53 +175,52 @@ export const QuickActionBar: React.FC<QuickActionBarProps> = ({ onOpenConsultati
             </div>
 
             <div className="space-y-2.5">
-              {igKhorramshahrUrl && (
-                <a
-                  href={igKhorramshahrUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] text-[#141414] dark:text-white transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#BF1C2C]/10 text-[#BF1C2C] flex items-center justify-center">
-                      <Instagram className="w-4 h-4" />
+              {(isAbadan
+                ? [
+                    { id: 'abadan', url: igAbadanUrl, branch: config.branches.abadan },
+                    { id: 'khorramshahr', url: igKhorramshahrUrl, branch: config.branches.khorramshahr },
+                  ]
+                : [
+                    { id: 'khorramshahr', url: igKhorramshahrUrl, branch: config.branches.khorramshahr },
+                    { id: 'abadan', url: igAbadanUrl, branch: config.branches.abadan },
+                  ]
+              ).map(({ id, url, branch }) => {
+                if (!url) return null;
+                const isCurrent = id === activeBranch;
+                return (
+                  <a
+                    key={id}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#0B0909] border text-[#141414] dark:text-white transition-colors ${
+                      isCurrent
+                        ? 'border-[#BF1C2C] ring-1 ring-[#BF1C2C]/25'
+                        : 'border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-lg bg-[#BF1C2C]/10 text-[#BF1C2C] flex items-center justify-center">
+                        <Instagram className="w-4 h-4" />
+                      </div>
+                      <div className="text-right">
+                        <span className="flex items-center gap-1.5 text-[13px] font-bold">
+                          <span>اینستاگرام {branch.name}</span>
+                          {isCurrent && (
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#BF1C2C]/10 text-[#BF1C2C]">
+                              شعبه فعال
+                            </span>
+                          )}
+                        </span>
+                        <span className="block text-[11px] font-mono text-[#5C534B] dark:text-[#B8B0A6]">
+                          @{branch.instagramId}
+                        </span>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <span className="block text-[13px] font-bold">
-                        اینستاگرام {config.branches.khorramshahr.name}
-                      </span>
-                      <span className="block text-[11px] font-mono text-[#5C534B] dark:text-[#B8B0A6]">
-                        @{config.branches.khorramshahr.instagramId}
-                      </span>
-                    </div>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-[#5C534B]" />
-                </a>
-              )}
-
-              {igAbadanUrl && (
-                <a
-                  href={igAbadanUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] text-[#141414] dark:text-white transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#BF1C2C]/10 text-[#BF1C2C] flex items-center justify-center">
-                      <Instagram className="w-4 h-4" />
-                    </div>
-                    <div className="text-right">
-                      <span className="block text-[13px] font-bold">
-                        اینستاگرام {config.branches.abadan.name}
-                      </span>
-                      <span className="block text-[11px] font-mono text-[#5C534B] dark:text-[#B8B0A6]">
-                        @{config.branches.abadan.instagramId}
-                      </span>
-                    </div>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-[#5C534B]" />
-                </a>
-              )}
+                    <ExternalLink className="w-4 h-4 text-[#5C534B]" />
+                  </a>
+                );
+              })}
 
               {whatsappUrl && (
                 <a

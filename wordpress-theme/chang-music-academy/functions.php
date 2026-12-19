@@ -22,23 +22,38 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CHANG_THEME_VERSION', '2.5.0' );
+define( 'CHANG_THEME_VERSION', '3.0.0' );
 define( 'CHANG_THEME_DIR', get_template_directory() );
 define( 'CHANG_THEME_URI', get_template_directory_uri() );
 
 require_once CHANG_THEME_DIR . '/inc/meta-boxes.php';
 require_once CHANG_THEME_DIR . '/inc/customizer.php';
 require_once CHANG_THEME_DIR . '/inc/seeder.php';
+require_once CHANG_THEME_DIR . '/inc/rest-api.php';
+require_once CHANG_THEME_DIR . '/inc/elementor-widgets.php';
 
 /**
- * Theme Setup
+ * Theme Setup (WordPress Block Editor & Elementor Full Support)
  */
 function chang_theme_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'custom-logo', array( 'flex-height' => true, 'flex-width' => true ) );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'elementor' );
 	add_theme_support(
 		'html5',
 		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' )
+	);
+
+	register_nav_menus(
+		array(
+			'primary'         => 'منوی اصلی هدر آموزشگاه چنگ',
+			'footer_sections' => 'فهرست بخش‌های فوتر',
+			'footer_branches' => 'فهرست شعب خرمشهر و آبادان (فوتر)',
+		)
 	);
 }
 add_action( 'after_setup_theme', 'chang_theme_setup' );
@@ -137,6 +152,44 @@ function chang_register_post_types() {
 	);
 }
 add_action( 'init', 'chang_register_post_types' );
+
+/**
+ * Register Custom Taxonomy: chang_branch (شعب خرمشهر و آبادان)
+ * Shared across courses, teachers, and concert gallery items.
+ */
+function chang_register_branch_taxonomy() {
+	register_taxonomy(
+		'chang_branch',
+		array( 'chang_course', 'chang_teacher', 'chang_gallery' ),
+		array(
+			'labels'            => array(
+				'name'          => 'شعب آموزشگاه (آبادان / خرمشهر)',
+				'singular_name' => 'شعبه',
+				'search_items'  => 'جستجوی شعبه',
+				'all_items'     => 'همه شعب',
+				'edit_item'     => 'ویرایش شعبه',
+				'update_item'   => 'به‌روزرسانی شعبه',
+				'add_new_item'  => 'افزودن شعبه جدید',
+				'menu_name'     => 'شعب (آبادان / خرمشهر)',
+			),
+			'hierarchical'      => true,
+			'public'            => true,
+			'show_ui'           => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'rewrite'           => array( 'slug' => 'branch' ),
+		)
+	);
+
+	// Ensure default branch terms exist
+	if ( ! term_exists( 'abadan', 'chang_branch' ) ) {
+		wp_insert_term( 'شعبه آبادان', 'chang_branch', array( 'slug' => 'abadan' ) );
+	}
+	if ( ! term_exists( 'khorramshahr', 'chang_branch' ) ) {
+		wp_insert_term( 'شعبه خرمشهر', 'chang_branch', array( 'slug' => 'khorramshahr' ) );
+	}
+}
+add_action( 'init', 'chang_register_branch_taxonomy', 11 );
 
 /**
  * Query All Courses from WordPress Database (or fallback to seed)
@@ -322,18 +375,19 @@ function chang_get_full_site_payload() {
 	$ab_insta_id = get_theme_mod( 'chang_ab_instagram_id', 'chang.music.abadan' );
 	$phone       = get_theme_mod( 'chang_phone', '09359352738' );
 
-	$portal_nums  = array( 1 => '۰۱', 2 => '۰۲', 3 => '۰۳', 4 => '۰۴', 5 => '۰۵', 6 => '۰۶' );
-	$portal_ids   = array( 1 => 'courses', 2 => 'teachers', 3 => 'story', 4 => 'stats', 5 => 'events', 6 => 'contact' );
+	$portal_nums  = array( 1 => '۰۱', 2 => '۰۲', 3 => '۰۳', 4 => '۰۴', 5 => '۰۵', 6 => '۰۶', 7 => '۰۷' );
+	$portal_ids   = array( 1 => 'courses', 2 => 'teachers', 3 => 'gateway', 4 => 'story', 5 => 'stats', 6 => 'events', 7 => 'contact' );
 	$portal_defs  = array(
 		1 => array( 'سازها و دوره‌های آموزشی', 'برنامه کلاسی مجزای شعبه خرمشهر و شعبه آبادان + استعلام شهریه', '۱۲ دپارتمان فعال در دو شعبه' ),
 		2 => array( 'اساتید و هیئت علمی', 'معرفی اساتید شعبه خرمشهر و شعبه آبادان، روزهای حضور و سوابق صحنه‌ای', '۲۵+ استاد برجسته دانشگاهی' ),
-		3 => array( 'پیشینه، منشور و آمار چنگ', 'روایت ۱۹ سال فعالیت مستمر از ۱۳۸۵ تا امروز و استانداردهای آموزشی ما', 'تأسیس ۱۳۸۵ • خرمشهر و آبادان' ),
-		4 => array( 'شاخص‌ها و آمار رسمی', 'کارنامه آموزشی و دست‌آوردهای هنرجویان در دو شعبه', 'کارنامه رسمی' ),
-		5 => array( 'کنسرت‌ها و گالری اجراها', 'تقویم رسیتال‌های فصلی، ویدیوی صحنه و آرشیو تصویری اجرای هنرجویان', 'بیش از ۴۵ رسیتال رسمی' ),
-		6 => array( 'ثبت‌نام، تعیین سطح و آدرس شعب', 'رزرو آنلاین جلسه معارفه، آدرس شعب خرمشهر و آبادان و تماس مستقیم', 'پاسخگویی همه‌روزه ۱۶ تا ۲۱' ),
+		3 => array( 'درگاه پرداخت آنلاین', 'پرداخت شهریه ترم و واریز بیعانه تعیین سطح به تفکیک شعبه', 'درگاه امن شاپرک' ),
+		4 => array( 'پیشینه، منشور و آمار چنگ', 'روایت ۱۹ سال فعالیت مستمر از ۱۳۸۵ تا امروز و استانداردهای آموزشی ما', 'تأسیس ۱۳۸۵ • خرمشهر و آبادان' ),
+		5 => array( 'شاخص‌ها و آمار رسمی', 'کارنامه آموزشی و دست‌آوردهای هنرجویان در دو شعبه', 'کارنامه رسمی' ),
+		6 => array( 'کنسرت‌ها و گالری اجراها', 'تقویم رسیتال‌های فصلی، ویدیوی صحنه و آرشیو تصویری اجرای هنرجویان', 'بیش از ۴۵ رسیتال رسمی' ),
+		7 => array( 'ثبت‌نام، تعیین سطح و آدرس شعب', 'رزرو آنلاین جلسه معارفه، آدرس شعب خرمشهر و آبادان و تماس مستقیم', 'پاسخگویی همه‌روزه ۱۶ تا ۲۱' ),
 	);
 	$portal_cards = array();
-	for ( $i = 1; $i <= 6; $i++ ) {
+	for ( $i = 1; $i <= 7; $i++ ) {
 		$portal_cards[] = array(
 			'id'       => $portal_ids[ $i ],
 			'num'      => $portal_nums[ $i ],
@@ -520,86 +574,29 @@ function chang_get_full_site_payload() {
 }
 
 /**
- * Register REST API Endpoints:
- * 1. GET  /wp-json/chang/v1/config
- * 2. POST /wp-json/chang/v1/leads
- */
-function chang_register_rest_routes() {
-	register_rest_route(
-		'chang/v1',
-		'/config',
-		array(
-			'methods'             => 'GET',
-			'callback'            => function() {
-				return rest_ensure_response( chang_get_full_site_payload() );
-			},
-			'permission_callback' => '__return_true',
-		)
-	);
-
-	register_rest_route(
-		'chang/v1',
-		'/leads',
-		array(
-			'methods'             => 'POST',
-			'callback'            => 'chang_handle_lead_submission',
-			'permission_callback' => '__return_true',
-		)
-	);
-}
-add_action( 'rest_api_init', 'chang_register_rest_routes' );
-
-function chang_handle_lead_submission( WP_REST_Request $request ) {
-	$params = $request->get_json_params();
-	$name   = sanitize_text_field( $params['fullName'] ?? '' );
-	$phone  = sanitize_text_field( $params['phone'] ?? '' );
-	$course = sanitize_text_field( $params['course'] ?? 'مشاوره کلی' );
-	$branch = sanitize_text_field( $params['preferredBranch'] ?? 'khorramshahr' );
-	$age    = sanitize_text_field( $params['studentAge'] ?? '' );
-	$pay    = sanitize_text_field( $params['paymentChoice'] ?? '' );
-	$msg    = sanitize_textarea_field( $params['message'] ?? '' );
-
-	if ( empty( $name ) || empty( $phone ) ) {
-		return new WP_Error( 'missing_fields', 'نام و شماره تماس الزامی است.', array( 'status' => 400 ) );
-	}
-
-	$branch_label = ( 'abadan' === $branch ) ? 'شعبه آبادان' : 'شعبه خرمشهر';
-	$post_id      = wp_insert_post(
-		array(
-			'post_type'   => 'chang_lead',
-			'post_title'  => sprintf( '%s (%s — %s)', $name, $branch_label, $course ),
-			'post_status' => 'publish',
-		)
-	);
-
-	if ( $post_id && ! is_wp_error( $post_id ) ) {
-		update_post_meta( $post_id, '_chang_lead_phone', $phone );
-		update_post_meta( $post_id, '_chang_lead_branch', $branch );
-		update_post_meta( $post_id, '_chang_lead_course', $course );
-		update_post_meta( $post_id, '_chang_lead_age', $age );
-		update_post_meta( $post_id, '_chang_lead_payment_choice', $pay );
-		update_post_meta( $post_id, '_chang_lead_message', $msg );
-	}
-
-	return rest_ensure_response( array( 'success' => true, 'leadId' => $post_id ) );
-}
-
-/**
  * Enqueue Theme Styles, Compiled Vite Assets & Inject window.CHANG_WP_DATA
  */
 function chang_enqueue_assets() {
 	wp_enqueue_style( 'chang-theme-style', get_stylesheet_uri(), array(), CHANG_THEME_VERSION );
 
 	// Inject CHANG_WP_DATA into <head> so React app has zero-latency access to all WordPress data
-	$payload_json = wp_json_encode( chang_get_full_site_payload() );
-	$rest_config  = esc_url_raw( rest_url( 'chang/v1/config' ) );
-	$rest_leads   = esc_url_raw( rest_url( 'chang/v1/leads' ) );
+	$payload_json  = wp_json_encode( chang_get_full_site_payload() );
+	$rest_config   = esc_url_raw( rest_url( 'chang/v1/config' ) );
+	$rest_leads    = esc_url_raw( rest_url( 'chang/v1/leads' ) );
+	$rest_branches = esc_url_raw( rest_url( 'chang/v1/branches' ) );
+	$rest_courses  = esc_url_raw( rest_url( 'chang/v1/courses' ) );
+	$rest_teachers = esc_url_raw( rest_url( 'chang/v1/teachers' ) );
 
 	wp_register_script( 'chang-wp-bridge', '', array(), CHANG_THEME_VERSION, false );
 	wp_enqueue_script( 'chang-wp-bridge' );
 	wp_add_inline_script(
 		'chang-wp-bridge',
-		"window.CHANG_WP_DATA = {$payload_json};\nwindow.CHANG_WP_REST_URL = '{$rest_config}';\nwindow.CHANG_WP_LEADS_URL = '{$rest_leads}';"
+		"window.CHANG_WP_DATA = {$payload_json};\n" .
+		"window.CHANG_WP_REST_URL = '{$rest_config}';\n" .
+		"window.CHANG_WP_LEADS_URL = '{$rest_leads}';\n" .
+		"window.CHANG_WP_BRANCHES_URL = '{$rest_branches}';\n" .
+		"window.CHANG_WP_COURSES_URL = '{$rest_courses}';\n" .
+		"window.CHANG_WP_TEACHERS_URL = '{$rest_teachers}';"
 	);
 
 	// Auto-discover built CSS and JS files inside theme /assets/ directory

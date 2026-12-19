@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowLeft, CheckCircle2, MapPin, Calendar, UserCheck, Settings2 } from 'lucide-react';
 import { BranchId, Course } from '../types';
 import { ResponsiveImage } from './ResponsiveImage';
@@ -208,6 +208,11 @@ export const Courses: React.FC<CoursesProps> = ({
 
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [expandedCourseId, setExpandedCourseId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedFilter('all');
+    setExpandedCourseId(null);
+  }, [activeBranch]);
 
   const allCourses = courses && courses.length > 0 ? courses : config.courses;
   const cms = config.coursesCMS;

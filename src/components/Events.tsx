@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { GalleryPerformanceItem } from '../types';
 import { LightboxData } from './Lightbox';
-import { useSiteConfig, useSiteConfigActions } from '../config/SiteConfigContext';
+import { useSiteConfig, useSiteConfigActions, useBranchData } from '../config/SiteConfigContext';
 
 interface EventsProps {
   onOpenLightbox?: (data: LightboxData) => void;
@@ -23,7 +23,14 @@ const LQIP_DATA =
 export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
   const config = useSiteConfig();
   const { isAdminLoggedIn, openCmsTab } = useSiteConfigActions();
+  const { currentBranchInfo } = useBranchData();
   const cms = config.eventsCMS;
+
+  const sortedGalleryItems = [...(cms.galleryItems || [])].sort((a, b) => {
+    const aMatch = (a.location || '').includes(currentBranchInfo.city) ? 0 : 1;
+    const bMatch = (b.location || '').includes(currentBranchInfo.city) ? 0 : 1;
+    return aMatch - bMatch;
+  });
 
   const [isInViewport, setIsInViewport] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -326,7 +333,10 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
 
             {/* 4-Card Recital Photo Archive Grid */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {cms.galleryItems.map((item, idx) => (
+              {sortedGalleryItems.map((item, idx) => {
+                const isBranchMatch = (item.location || '').includes(currentBranchInfo.city);
+                const persianIndex = String(idx + 1).padStart(2, '0').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+                return (
                 <div
                   key={item.id || idx}
                   onClick={() => handleOpenGalleryItem(item)}
@@ -338,7 +348,11 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                       handleOpenGalleryItem(item);
                     }
                   }}
-                  className="group rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex flex-col justify-between transition-all cursor-zoom-in"
+                  className={`group rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex flex-col justify-between transition-all cursor-zoom-in ${
+                    isBranchMatch
+                      ? 'border-[#BF1C2C]/45 dark:border-[#E04858]/45'
+                      : 'border-[#E5DDD2] dark:border-white/10'
+                  }`}
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141414]">
                     <img
@@ -349,9 +363,14 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                       className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                    {isBranchMatch && (
+                      <span className="absolute top-2.5 right-3 px-2 py-0.5 rounded-md bg-[#BF1C2C] text-white text-[10px] font-bold">
+                        {currentBranchInfo.name}
+                      </span>
+                    )}
                     <div className="absolute bottom-2.5 right-3 left-3 flex items-center justify-between text-[11px] text-white/95 font-medium">
                       <span>
-                        ۰{idx + 1} <span aria-hidden="true">·</span> {item.location}
+                        {persianIndex} <span aria-hidden="true">·</span> {item.location}
                       </span>
                       <span className="tabular-nums text-[#E5C787]">{item.date}</span>
                     </div>
@@ -368,7 +387,8 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

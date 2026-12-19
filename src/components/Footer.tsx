@@ -1,7 +1,20 @@
 import React from 'react';
 import { ChangLogo } from './ChangLogo';
-import { Instagram, MessageCircle, ArrowUpRight, Lock, Settings2 } from 'lucide-react';
-import { useSiteConfig, useSiteConfigActions } from '../config/SiteConfigContext';
+import {
+  Instagram,
+  MessageCircle,
+  ArrowUpRight,
+  Lock,
+  Settings2,
+  MapPin,
+  CreditCard,
+} from 'lucide-react';
+import {
+  useSiteConfig,
+  useSiteConfigActions,
+  useBranchData,
+} from '../config/SiteConfigContext';
+import { BranchId } from '../types';
 
 interface FooterProps {
   onOpenAdmin?: () => void;
@@ -10,6 +23,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
   const config = useSiteConfig();
   const { isAdminLoggedIn, openCmsTab } = useSiteConfigActions();
+  const { activeBranch, setActiveBranch, currentBranchInfo } = useBranchData();
   const { phone, phoneDisplay, workingHours, branches, socialLinks, footerCMS } = config;
 
   const handleAdminClick = () => {
@@ -20,14 +34,35 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
     }
   };
 
+  const navigateWithBranch = (branch: BranchId, hash: string) => {
+    setActiveBranch(branch);
+    window.location.hash = hash;
+  };
+
+  const isAbadan = activeBranch === 'abadan';
+  const orderedBranches: Array<{ id: BranchId; data: typeof branches.khorramshahr }> = isAbadan
+    ? [
+        { id: 'abadan', data: branches.abadan },
+        { id: 'khorramshahr', data: branches.khorramshahr },
+      ]
+    : [
+        { id: 'khorramshahr', data: branches.khorramshahr },
+        { id: 'abadan', data: branches.abadan },
+      ];
+
   return (
     <footer className="bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pt-14 pb-24 md:pb-14 border-t border-[#E5DDD2] dark:border-white/10 transition-colors select-none">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top About & License Strip */}
         <div className="mb-10 pb-8 border-b border-[#E5DDD2] dark:border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-right">
           <div className="max-w-2xl">
-            <div className="text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1">
-              {footerCMS.slogan}
+            <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1">
+              <span>{footerCMS.slogan}</span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 text-[#141414] dark:text-[#f5f0ea]">
+                <MapPin className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858]" />
+                <span>شعبه فعال: {currentBranchInfo.name}</span>
+              </span>
             </div>
             <p className="text-[14px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
               {footerCMS.aboutText}
@@ -53,12 +88,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
             <ul className="text-[14px] font-medium leading-[2.3] text-[#5C534B] dark:text-[#B8B0A6]">
               <li>
                 <a href="#courses" className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors">
-                  سازها و دوره‌ها (خرمشهر و آبادان)
+                  سازها و دوره‌ها ({currentBranchInfo.city})
                 </a>
               </li>
               <li>
                 <a href="#teachers" className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors">
-                  اساتید شعبه خرمشهر و آبادان
+                  اساتید ({currentBranchInfo.city})
+                </a>
+              </li>
+              <li>
+                <a href="#gateway" className="inline-flex items-center gap-1.5 font-bold text-[#BF1C2C] dark:text-[#E04858] hover:underline underline-offset-4 transition-colors">
+                  <CreditCard className="w-3.5 h-3.5" />
+                  <span>درگاه پرداخت آنلاین</span>
                 </a>
               </li>
               <li>
@@ -84,31 +125,47 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
             </ul>
           </div>
 
-          {/* Col 2 */}
+          {/* Col 2 — Branch-aware direct navigation */}
           <div>
             <h4 className="text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
               آموزش به تفکیک شعبه
             </h4>
             <ul className="text-[14px] font-medium leading-[2.3] text-[#5C534B] dark:text-[#B8B0A6]">
               <li>
-                <a href="#courses" className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors">
-                  دوره‌های شعبه خرمشهر
-                </a>
-              </li>
-              <li>
-                <a href="#courses" className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors">
+                <button
+                  type="button"
+                  onClick={() => navigateWithBranch('abadan', '#courses')}
+                  className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
+                >
                   دوره‌های شعبه آبادان
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#teachers" className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors">
-                  اساتید شعبه خرمشهر
-                </a>
+                <button
+                  type="button"
+                  onClick={() => navigateWithBranch('khorramshahr', '#courses')}
+                  className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
+                >
+                  دوره‌های شعبه خرمشهر
+                </button>
               </li>
               <li>
-                <a href="#teachers" className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors">
+                <button
+                  type="button"
+                  onClick={() => navigateWithBranch('abadan', '#teachers')}
+                  className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
+                >
                   اساتید شعبه آبادان
-                </a>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigateWithBranch('khorramshahr', '#teachers')}
+                  className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
+                >
+                  اساتید شعبه خرمشهر
+                </button>
               </li>
             </ul>
           </div>
@@ -142,7 +199,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
             </ul>
           </div>
 
-          {/* Col 4 */}
+          {/* Col 4 — Active branch placed first & highlighted */}
           <div>
             <h4 className="text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
               ارتباط و آدرس شعب
@@ -157,50 +214,58 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
                 </a>
               </p>
               <div className="space-y-1.5 text-[13px]">
-                <p>
-                  <strong className="text-[#141414] dark:text-white">{branches.khorramshahr.name}:</strong>{' '}
-                  {branches.khorramshahr.address}
-                </p>
-                <p>
-                  <strong className="text-[#141414] dark:text-white">{branches.abadan.name}:</strong>{' '}
-                  {branches.abadan.address}
-                </p>
+                {orderedBranches.map(({ id, data }) => {
+                  const isCurrent = id === activeBranch;
+                  return (
+                    <p
+                      key={id}
+                      className={
+                        isCurrent
+                          ? 'text-[#141414] dark:text-[#f5f0ea] font-semibold pr-2 border-r-2 border-[#BF1C2C]'
+                          : ''
+                      }
+                    >
+                      <strong className={isCurrent ? 'text-[#BF1C2C] dark:text-[#E04858]' : 'text-[#141414] dark:text-white'}>
+                        {data.name}:
+                      </strong>{' '}
+                      {data.address}
+                    </p>
+                  );
+                })}
               </div>
               <p className="text-[12px] text-[#5C534B] dark:text-[#B8B0A6] mt-2.5">
                 {workingHours}
               </p>
 
-              {/* Official Social Links */}
+              {/* Official Social Links (Active branch Instagram first) */}
               <div className="mt-3.5 pt-3 border-t border-[#E5DDD2] dark:border-white/10 space-y-1.5">
-                {socialLinks.instagramKhorramshahr && (
-                  <a
-                    href={socialLinks.instagramKhorramshahr}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between text-[12px] text-[#141414] dark:text-[#f5f0ea] hover:text-[#BF1C2C] dark:hover:text-[#E04858] font-bold group"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Instagram className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858]" />
-                      <span>اینستاگرام خرمشهر</span>
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                )}
-
-                {socialLinks.instagramAbadan && (
-                  <a
-                    href={socialLinks.instagramAbadan}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between text-[12px] text-[#141414] dark:text-[#f5f0ea] hover:text-[#BF1C2C] dark:hover:text-[#E04858] font-bold group"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Instagram className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858]" />
-                      <span>اینستاگرام آبادان</span>
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                )}
+                {orderedBranches.map(({ id, data }) => {
+                  const igUrl =
+                    id === 'abadan'
+                      ? socialLinks.instagramAbadan
+                      : socialLinks.instagramKhorramshahr;
+                  if (!igUrl) return null;
+                  const isCurrent = id === activeBranch;
+                  return (
+                    <a
+                      key={`ig-${id}`}
+                      href={igUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex items-center justify-between text-[12px] hover:text-[#BF1C2C] dark:hover:text-[#E04858] font-bold group ${
+                        isCurrent
+                          ? 'text-[#BF1C2C] dark:text-[#E04858]'
+                          : 'text-[#141414] dark:text-[#f5f0ea]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <Instagram className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858]" />
+                        <span>اینستاگرام {data.city}</span>
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  );
+                })}
 
                 {socialLinks.eitaa && (
                   <a
@@ -230,7 +295,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
             <p>{footerCMS.copyrightText}</p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap justify-center">
             <span>{config.siteName}</span>
             <span aria-hidden="true">·</span>
             <span>خرمشهر و آبادان، خوزستان</span>
