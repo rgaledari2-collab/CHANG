@@ -1,3 +1,5 @@
+export type BranchId = 'khorramshahr' | 'abadan';
+
 export interface CourseMilestone {
   id: string;
   title: string;
@@ -8,6 +10,9 @@ export interface Course {
   id: string;
   title: string;
   category: string;
+  branch?: BranchId | 'both';
+  branchSchedule?: string;
+  instructorName?: string;
   shortDesc?: string;
   bullets?: string[];
   audience?: string;
@@ -29,6 +34,8 @@ export interface Teacher {
   name: string;
   role: string;
   specialty: string;
+  branch?: BranchId | 'both';
+  attendanceDays?: string;
   image: string;
   experienceYears: number;
   education?: string;
@@ -75,4 +82,163 @@ export interface Testimonial {
   avatarInitials?: string;
   avatarBg?: string;
   dateSolar?: string;
+}
+
+export interface HeroPortalCard {
+  id: string;
+  num: string;
+  title: string;
+  subtitle: string;
+  meta: string;
+  badge: string;
+}
+
+export interface HeroCMSContent {
+  topBadge: string;
+  mainTitle: string;
+  subTitle: string;
+  primaryCtaText: string;
+  secondaryCtaText: string;
+  portalSectionLabel: string;
+  portalCards: HeroPortalCard[];
+}
+
+export interface ProofStatItem {
+  id: string;
+  num: string;
+  title: string;
+  desc: string;
+}
+
+export interface StoryTimelineItem {
+  id: string;
+  year: string;
+  title: string;
+  desc: string;
+}
+
+export interface StoryCMSContent {
+  eyebrow: string;
+  titleLine1: string;
+  titleAccent: string;
+  leadParagraph: string;
+  secondParagraph: string;
+  mainImage: string;
+  imageCaptionTitle: string;
+  imageCaptionSub: string;
+  timelineEyebrow: string;
+  timelineTitle: string;
+  timelineSubtitle: string;
+  timeline: StoryTimelineItem[];
+}
+
+export interface ManifestoPillarItem {
+  id: string;
+  num: string;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
+export interface ManifestoCMSContent {
+  eyebrow: string;
+  titleLine1: string;
+  titleAccent: string;
+  leadQuote: string;
+  image: string;
+  imageBadgeYear: string;
+  imageCaption: string;
+  pillars: ManifestoPillarItem[];
+}
+
+export interface StatCounterItem {
+  id: string;
+  target: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  subtext: string;
+}
+
+export interface StatsCMSContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  items: StatCounterItem[];
+}
+
+export interface GalleryPerformanceItem {
+  id: string;
+  title: string;
+  category: string;
+  date: string;
+  location: string;
+  image: string;
+  span?: string;
+}
+
+export interface EventsCMSContent {
+  eyebrow: string;
+  titleLine1: string;
+  titleAccent: string;
+  description: string;
+  featuredBadge1: string;
+  featuredBadge2: string;
+  featuredTitle: string;
+  featuredDescription: string;
+  featuredDate: string;
+  featuredLocation: string;
+  featuredImage: string;
+  videoBadge: string;
+  videoTitle: string;
+  videoSubtitle: string;
+  videoDuration: string;
+  videoEmbedUrl: string;
+  videoPosterImage: string;
+  galleryEyebrow: string;
+  galleryTitle: string;
+  gallerySubtitle: string;
+  galleryItems: GalleryPerformanceItem[];
+}
+
+export interface CoursesCMSContent {
+  eyebrow: string;
+  titleLine1: string;
+  titleAccent: string;
+  description: string;
+  khorramshahrTabLabel: string;
+  abadanTabLabel: string;
+  khorramshahrBio: string;
+  abadanBio: string;
+}
+
+export interface TeachersCMSContent {
+  eyebrow: string;
+  titleLine1: string;
+  titleAccent: string;
+  description: string;
+  khorramshahrTabLabel: string;
+  abadanTabLabel: string;
+  khorramshahrNote: string;
+  abadanNote: string;
+  ctaBannerTitle: string;
+  ctaBannerDesc: string;
+}
+
+export interface ContactCMSContent {
+  eyebrow: string;
+  titleLine1: string;
+  titleAccent: string;
+  description: string;
+  workingHoursText: string;
+  formStep1Title: string;
+  formStep2Title: string;
+}
+
+export interface FooterCMSContent {
+  slogan: string;
+  aboutText: string;
+  copyrightText: string;
+  licenseBadgeTitle: string;
+  licenseBadgeSubtitle: string;
 }

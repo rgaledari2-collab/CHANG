@@ -1,17 +1,16 @@
 import React, { useState } from 'react';
-import { 
-  Music2, 
-  ArrowLeft, 
-  Sparkles, 
-  Users, 
-  CheckCircle2, 
-  Filter
-} from 'lucide-react';
-import { COURSES_DATA } from '../data';
-import { Course } from '../types';
+import { ArrowLeft, CheckCircle2, MapPin, Calendar, UserCheck, Settings2 } from 'lucide-react';
+import { BranchId, Course } from '../types';
 import { ResponsiveImage } from './ResponsiveImage';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import { InstrumentMatcher } from './InstrumentMatcher';
+import { BranchSwitcher } from './BranchSwitcher';
+import {
+  useSiteConfig,
+  useSiteConfigActions,
+  useBranchData,
+} from '../config/SiteConfigContext';
+import { filterCoursesByBranch } from '../config/siteConfig';
 
 interface CoursesProps {
   courses?: Course[];
@@ -21,6 +20,7 @@ interface CoursesProps {
 
 interface CourseCardProps {
   course: Course;
+  activeBranch: BranchId;
   isExpanded: boolean;
   onToggleExpand: () => void;
   onConsultationClick: (courseTitle: string) => void;
@@ -29,157 +29,124 @@ interface CourseCardProps {
 
 const CourseCard: React.FC<CourseCardProps> = ({
   course,
+  activeBranch,
   isExpanded,
   onToggleExpand,
   onConsultationClick,
   onPayTuition,
 }) => {
-  const [parallaxStyle, setParallaxStyle] = useState<React.CSSProperties>({});
-  const [imageShift, setImageShift] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+  const milestonesList =
+    course.syllabus && course.syllabus.length > 0
+      ? course.syllabus
+      : course.milestones || [];
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    // Subtle 3D tilt (max ~3.2 degrees) for conservatory elegance
-    const rotateX = ((y - centerY) / centerY) * -3.2;
-    const rotateY = ((x - centerX) / centerX) * 3.2;
-
-    // Counter-parallax shift for inner photography & floating badges
-    const shiftX = ((x - centerX) / centerX) * -5;
-    const shiftY = ((y - centerY) / centerY) * -5;
-
-    setParallaxStyle({
-      transform: `perspective(1100px) translateY(-6px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`,
-      '--mouse-x': `${x}px`,
-      '--mouse-y': `${y}px`,
-    } as React.CSSProperties);
-
-    setImageShift({ x: shiftX, y: shiftY });
-  };
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    setParallaxStyle({
-      transform: 'perspective(1100px) translateY(0px) rotateX(0deg) rotateY(0deg)',
-    });
-    setImageShift({ x: 0, y: 0 });
-  };
+  const branchLabel =
+    course.branch === 'abadan'
+      ? 'شعبه آبادان'
+      : course.branch === 'khorramshahr'
+      ? 'شعبه خرمشهر'
+      : activeBranch === 'abadan'
+      ? 'شعبه آبادان'
+      : 'شعبه خرمشهر';
 
   return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      style={parallaxStyle}
-      className="conservatory-card relative min-w-[85vw] sm:min-w-[340px] md:min-w-0 snap-center shrink-0 border border-[#E5DDD2] dark:border-[#C29B53]/20 rounded-[22px] overflow-hidden flex flex-col justify-between group"
-    >
-      {/* Interactive Specular Bronze Sheen Following Cursor */}
-      <div
-        className={`conservatory-card-sheen pointer-events-none absolute inset-0 z-10 transition-opacity duration-500 ${
-          isHovered ? 'opacity-100' : 'opacity-0'
-        }`}
-        aria-hidden="true"
-      />
+    <div className="min-w-[85vw] sm:min-w-[340px] md:min-w-0 snap-center shrink-0 bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.06)] group">
+      <div>
+        {/* Image Frame */}
+        <div className="relative aspect-[16/10] overflow-hidden bg-[#141414]">
+          <ResponsiveImage
+            src={course.image || '/images/course-piano.jpg'}
+            alt={course.title}
+            width={480}
+            height={300}
+            aspectRatio="16/10"
+            sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 380px"
+            className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500 ease-out"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
 
-      {/* Top Burnished Brass Accent Line */}
-      <div
-        className="absolute top-0 right-0 left-0 h-[2px] bg-gradient-to-r from-transparent via-[#C29B53] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10">
-        {/* Photo with Subtle Counter-Parallax & Overlay Badge */}
-        <div className="relative aspect-[16/10] overflow-hidden bg-[#0B0909]">
-          <div
-            style={{
-              transform: isHovered
-                ? `scale(1.06) translate3d(${imageShift.x.toFixed(1)}px, ${imageShift.y.toFixed(1)}px, 0)`
-                : 'scale(1) translate3d(0px, 0px, 0)',
-              transition: isHovered ? 'transform 0.15s ease-out' : 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
-            className="w-full h-full will-change-transform"
-          >
-            <ResponsiveImage
-              src={course.image || ''}
-              alt={course.title}
-              width={480}
-              height={300}
-              aspectRatio="16/10"
-              sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 380px"
-              className="w-full h-full object-cover"
-            />
+          {/* Top Branch Indicator */}
+          <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
+            <MapPin className="w-3 h-3 text-[#E5C787]" />
+            <span>{branchLabel}</span>
           </div>
 
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0909]/80 via-[#0B0909]/15 to-transparent pointer-events-none" />
-
-          {/* Floating Category Badge with Opposite Micro-Parallax */}
-          <div
-            style={{
-              transform: isHovered
-                ? `translate3d(${(-imageShift.x * 0.5).toFixed(1)}px, ${(-imageShift.y * 0.5).toFixed(1)}px, 0)`
-                : 'translate3d(0, 0, 0)',
-              transition: 'transform 0.25s ease-out',
-            }}
-            className="absolute top-3.5 right-3.5 bg-[#0B0909]/85 backdrop-blur-md border border-[#C29B53]/45 text-[#E5C787] text-[11px] px-3 py-1 rounded-full font-bold shadow-md"
-          >
-            {course.category}
-          </div>
-
-          <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between text-white text-[12px] font-medium">
-            <span className="flex items-center gap-1.5 bg-[#0B0909]/65 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/10">
-              <Users className="w-3.5 h-3.5 text-[#C29B53]" />
-              <span>{course.ageGroup}</span>
+          {/* Clean Unboxed Scrim Metadata */}
+          <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-[12px] text-white/95 font-medium">
+            <span>
+              {course.category} <span aria-hidden="true">·</span> {course.ageRange || course.ageGroup || 'همه سنین'}
             </span>
-            <span className="bg-[#0B0909]/65 backdrop-blur-xs px-2.5 py-1 rounded-full text-[#E5C787] border border-[#C29B53]/30 font-bold">
-              {course.level}
-            </span>
+            <span className="text-[#E5C787] font-bold">{course.level || 'مقدماتی تا عالی'}</span>
           </div>
         </div>
 
         {/* Body Content */}
         <div className="p-5 sm:p-6 text-right">
-          <h3 className="text-[20px] font-bold text-[#0B0909] dark:text-[#F7F4F0] group-hover:text-[#8E1B26] dark:group-hover:text-[#E2BE7E] transition-colors duration-300 mb-2">
+          <h3 className="text-[19px] sm:text-[20px] font-extrabold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors mb-2">
             {course.title}
           </h3>
 
-          <p className="text-[14px] text-[#544D49] dark:text-[#B8B0A6] leading-relaxed mb-4">
-            {course.description}
+          <p className="text-[13.5px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed mb-4">
+            {course.shortDesc || course.description}
           </p>
 
+          {/* Branch Schedule & Instructor Info */}
+          {(course.branchSchedule || course.instructorName) && (
+            <div className="mb-4 p-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/10 space-y-1.5 text-[12px]">
+              {course.instructorName && (
+                <div className="flex items-center gap-2 text-[#141414] dark:text-[#f5f0ea] font-bold">
+                  <UserCheck className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858] shrink-0" />
+                  <span>مدرس شعبه: {course.instructorName}</span>
+                </div>
+              )}
+              {course.branchSchedule && (
+                <div className="flex items-center gap-2 text-[#5C534B] dark:text-[#B8B0A6]">
+                  <Calendar className="w-3.5 h-3.5 text-[#C29B53] shrink-0" />
+                  <span>روزهای تشکیل: {course.branchSchedule}</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Key Bullets */}
+          {course.bullets && course.bullets.length > 0 && (
+            <ul className="space-y-1.5 mb-4 text-[12.5px] text-[#5C534B] dark:text-[#B8B0A6]">
+              {course.bullets.slice(0, 2).map((b, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span className="text-[#BF1C2C] dark:text-[#E04858] font-bold mt-0.5">•</span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
           {/* Milestones Toggle */}
-          {course.milestones && course.milestones.length > 0 && (
+          {milestonesList.length > 0 && (
             <div className="border-t border-[#E5DDD2] dark:border-white/10 pt-3">
               <button
                 type="button"
                 onClick={onToggleExpand}
-                className="w-full flex items-center justify-between text-[12px] font-bold text-[#8E1B26] dark:text-[#E2BE7E] py-1 group/btn"
+                className="w-full flex items-center justify-between text-[12px] font-bold text-[#141414] dark:text-[#f5f0ea] hover:text-[#BF1C2C] dark:hover:text-[#E04858] py-1 cursor-pointer transition-colors"
               >
-                <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#C29B53] transition-transform duration-300 group-hover/btn:rotate-12" />
-                  <span>سرفصل‌های آموزشی دوره ({course.milestones.length} مرحله)</span>
-                </span>
-                <span className="text-[11px] underline decoration-[#C29B53]/60 underline-offset-4">
+                <span>سرفصل‌های آموزشی دوره ({milestonesList.length.toLocaleString('fa-IR')} مرحله)</span>
+                <span className="text-[11px] text-[#BF1C2C] dark:text-[#E04858] underline underline-offset-4">
                   {isExpanded ? 'بستن مراحل' : 'مشاهده سرفصل‌ها'}
                 </span>
               </button>
 
               {isExpanded && (
-                <div className="mt-3 space-y-2 bg-[#FBF9F6]/90 dark:bg-[#0B0909]/80 p-3.5 rounded-xl border border-[#E5DDD2] dark:border-[#C29B53]/25 animate-in fade-in duration-200">
-                  {course.milestones.map((m, idx) => (
-                    <div key={m.id} className="flex items-start gap-2 text-[12px] text-[#0B0909] dark:text-[#E2DCD5]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C29B53] shrink-0 mt-0.5" />
-                      <span>
-                        <strong>مرحله {idx + 1}:</strong> {m.title}
-                      </span>
+                <div className="mt-3 space-y-2.5 bg-[#FBF9F6] dark:bg-[#0B0909] p-3.5 rounded-xl border border-[#E5DDD2] dark:border-white/10">
+                  {milestonesList.map((m, idx) => (
+                    <div key={m.id || idx} className="flex items-start gap-2 text-[12px] text-[#141414] dark:text-[#f5f0ea]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858] shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold block">{m.title}</span>
+                        {m.desc && (
+                          <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6] block mt-0.5">
+                            {m.desc}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -190,22 +157,22 @@ const CourseCard: React.FC<CourseCardProps> = ({
       </div>
 
       {/* Card Footer CTA */}
-      <div className="relative z-10 p-4 sm:p-5 bg-[#F4EFE6]/75 dark:bg-[#0B0909]/60 border-t border-[#E5DDD2] dark:border-[#C29B53]/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 bg-[#FBF9F6] dark:bg-[#0B0909]/60 border-t border-[#E5DDD2] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="text-right w-full sm:w-auto">
           <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6] block">
-            شهریه هر ترم ({course.sessionCount || 8} جلسه):
+            شهریه هر ترم ({(course.sessionCount || 10).toLocaleString('fa-IR')} جلسه)
           </span>
-          <span className="text-[15px] font-extrabold text-[#8E1B26] dark:text-[#E2BE7E]">
-            {(course.tuitionFee || 1650000).toLocaleString('fa-IR')}{' '}
-            <span className="text-[11px] font-normal text-[#544D49] dark:text-[#B8B0A6]">تومان</span>
+          <span className="text-[16px] font-black text-[#141414] dark:text-[#f5f0ea] tabular-nums">
+            {(course.tuitionFee || 2450000).toLocaleString('fa-IR')}{' '}
+            <span className="text-[11px] font-normal text-[#5C534B] dark:text-[#B8B0A6]">تومان</span>
           </span>
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
           <button
             type="button"
-            onClick={() => onConsultationClick(course.title)}
-            className="px-3.5 py-2 rounded-full border border-[#D5C6B8] dark:border-[#C29B53]/30 hover:border-[#C29B53] hover:bg-[#C29B53]/10 text-[12px] font-semibold text-[#0B0909] dark:text-[#F7F4F0] transition-all duration-200"
+            onClick={() => onConsultationClick(`${course.title} (${branchLabel})`)}
+            className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[12px] font-bold text-[#141414] dark:text-[#f5f0ea] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             مشاوره حضوری
           </button>
@@ -213,10 +180,10 @@ const CourseCard: React.FC<CourseCardProps> = ({
           <button
             type="button"
             onClick={() => onPayTuition(course)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8E1B26] hover:bg-[#74141E] active:scale-95 text-white text-[12px] font-bold transition-all duration-200 shadow-sm hover:shadow-md"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] active:scale-98 text-white text-[12px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <span>ثبت‌نام و پرداخت آنلاین</span>
-            <ArrowLeft className="w-3 h-3 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            <span>ثبت‌نام آنلاین</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -224,84 +191,123 @@ const CourseCard: React.FC<CourseCardProps> = ({
   );
 };
 
-export const Courses: React.FC<CoursesProps> = ({ courses = COURSES_DATA, onSelectCourse, onPayTuition }) => {
+export const Courses: React.FC<CoursesProps> = ({
+  courses,
+  onSelectCourse,
+  onPayTuition,
+}) => {
+  const config = useSiteConfig();
+  const { isAdminLoggedIn, openCmsTab } = useSiteConfigActions();
+  const {
+    activeBranch,
+    setActiveBranch,
+    khorramshahrCourses,
+    abadanCourses,
+  } = useBranchData();
   const sectionRef = useRevealOnScroll<HTMLElement>();
+
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [expandedCourseId, setExpandedCourseId] = useState<string | null>(null);
 
+  const allCourses = courses && courses.length > 0 ? courses : config.courses;
+  const cms = config.coursesCMS;
+
+  const khorramshahrCount =
+    courses && courses.length > 0
+      ? filterCoursesByBranch(courses, 'khorramshahr').length
+      : khorramshahrCourses.length;
+  const abadanCount =
+    courses && courses.length > 0
+      ? filterCoursesByBranch(courses, 'abadan').length
+      : abadanCourses.length;
+
+  const branchFilteredCourses = filterCoursesByBranch(allCourses, activeBranch);
+
   const filterTabs = [
-    { id: 'all', label: 'همه دوره‌ها' },
+    { id: 'all', label: 'همه دوره‌های این شعبه' },
     { id: 'keyboard', label: 'پیانو و کیبورد' },
-    { id: 'string', label: 'تار، سه‌تار و سنتی' },
+    { id: 'string', label: 'تار، سه‌تار، سنتور و عود' },
     { id: 'guitar', label: 'گیتار' },
-    { id: 'violin', label: 'ویولن' },
-    { id: 'vocal', label: 'آواز و صدا' },
-    { id: 'child', label: 'کودک (ارف)' },
-    { id: 'percussion', label: 'کوبه‌ای (دف و تنبک)' },
+    { id: 'violin', label: 'ویولن و زهی' },
+    { id: 'vocal', label: 'آواز و سولفژ' },
+    { id: 'child', label: 'موسیقی کودک (ارف)' },
+    { id: 'percussion', label: 'کوبه‌ای (تنبک و دف)' },
   ];
 
-  const filteredCourses = selectedFilter === 'all' 
-    ? courses 
-    : courses.filter(c => c.instrumentType === selectedFilter);
-
-  const handleConsultationClick = (courseTitle: string) => {
-    onSelectCourse(courseTitle);
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        const nameField = document.getElementById('full-name');
-        if (nameField) nameField.focus();
-      }, 500);
-    }
-  };
+  const filteredCourses =
+    selectedFilter === 'all'
+      ? branchFilteredCourses
+      : branchFilteredCourses.filter((c) => c.instrumentType === selectedFilter);
 
   return (
-    <section 
-      ref={sectionRef} 
-      id="courses" 
-      className="py-20 lg:py-24 bg-[#FBF9F6] dark:bg-[#0B0909] border-b border-[#E5DDD2] dark:border-white/10 transition-colors"
+    <section
+      ref={sectionRef}
+      id="courses"
+      className="py-14 lg:py-20 bg-[#FBF9F6] dark:bg-[#0B0909] transition-colors"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6 text-right">
           <div>
-            <div className="inline-flex items-center gap-2 text-[13px] font-bold text-[#8E1B26] dark:text-[#E2BE7E] mb-2">
-              <span className="font-mono text-[14px]">۰۱</span>
-              <span>/</span>
-              <Music2 className="w-3.5 h-3.5 text-[#C29B53]" />
-              <span>دپارتمان‌های تخصصی ساز و آواز</span>
+            <div className="flex items-center gap-3 mb-1.5">
+              <span className="text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858]">
+                ۰۱ · {cms.eyebrow}
+              </span>
+              {isAdminLoggedIn && (
+                <button
+                  type="button"
+                  onClick={() => openCmsTab('courses')}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#141414] text-[#E5C787] text-[11px] font-bold hover:bg-[#BF1C2C] hover:text-white transition-colors cursor-pointer"
+                >
+                  <Settings2 className="w-3 h-3" />
+                  <span>ویرایش دوره‌های شعب در پیشخوان</span>
+                </button>
+              )}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0B0909] dark:text-white tracking-tight leading-[1.15]">
-              مسیر آموزشی ساز خود را انتخاب کنید
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-black text-[#141414] dark:text-[#f5f0ea] tracking-[-0.02em] leading-tight [text-wrap:balance]">
+              {cms.titleLine1}{' '}
+              <span className="text-[#BF1C2C] dark:text-[#E04858]">{cms.titleAccent}</span>
             </h2>
-            <p className="text-[16px] text-[#544D49] dark:text-[#B8B0A6] mt-2 max-w-2xl">
-              آموزش گام‌به‌گام از سطح مقدماتی تا عالی بر اساس متدهای استاندارد کنسرواتواری به همراه امکان پرداخت آنلاین شهریه یا رزرو مشاوره حضوری.
+            <p className="text-[15px] text-[#5C534B] dark:text-[#B8B0A6] mt-2 max-w-2xl leading-relaxed">
+              {cms.description}
             </p>
           </div>
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#151211] border border-[#E5DDD2] dark:border-[#C29B53]/30 hover:border-[#C29B53] text-[14px] font-semibold text-[#0B0909] dark:text-white hover:text-[#8E1B26] dark:hover:text-[#E2BE7E] transition-all active:scale-95 shadow-sm self-start md:self-auto shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] transition-colors self-start md:self-auto whitespace-nowrap shrink-0"
           >
             <span>مشاوره تعیین سطح رایگان</span>
-            <ArrowLeft className="w-3.5 h-3.5 text-[#C29B53]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858]" />
           </a>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none select-none">
-          <Filter className="w-4 h-4 text-[#C29B53] shrink-0 mr-1 hidden sm:inline" />
+        {/* ================= BRANCH SWITCHER (ABADAN / KHORRAMSHAHR) ================= */}
+        <BranchSwitcher
+          activeBranch={activeBranch}
+          onBranchChange={(branch) => {
+            setActiveBranch(branch);
+            setSelectedFilter('all');
+          }}
+          khorramshahrCount={khorramshahrCount}
+          abadanCount={abadanCount}
+          countUnitLabel="دوره"
+          khorramshahrDescription={cms.khorramshahrBio}
+          abadanDescription={cms.abadanBio}
+          sectionLabel="سازها و دوره‌های"
+        />
+
+        {/* Clean Segmented Instrument Filter Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 scrollbar-none select-none">
           {filterTabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setSelectedFilter(tab.id)}
-              className={`px-4 py-2 rounded-full text-[13px] font-bold whitespace-nowrap transition-all active:scale-95 ${
+              className={`px-4 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 selectedFilter === tab.id
-                  ? 'bg-[#8E1B26] text-white shadow-sm ring-2 ring-[#C29B53]/40'
-                  : 'bg-white dark:bg-[#151211] text-[#544D49] dark:text-[#B8B0A6] border border-[#E5DDD2] dark:border-white/10 hover:border-[#C29B53]/60'
+                  ? 'bg-[#141414] dark:bg-white text-white dark:text-[#141414]'
+                  : 'bg-white dark:bg-[#141110] text-[#5C534B] dark:text-[#B8B0A6] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] hover:text-[#141414] dark:hover:text-white'
               }`}
             >
               {tab.label}
@@ -310,33 +316,46 @@ export const Courses: React.FC<CoursesProps> = ({ courses = COURSES_DATA, onSele
         </div>
 
         {/* Mobile Swipe Hint */}
-        <div className="md:hidden flex items-center justify-between text-[11px] font-medium text-[#5C534B] dark:text-[#B8B0A6] mb-2.5 px-1">
+        <div className="md:hidden flex items-center justify-between text-[11px] font-medium text-[#5C534B] dark:text-[#B8B0A6] mb-3 px-1">
           <span>برای مشاهده سایر دوره‌ها به طرفین بکشید</span>
-          <span className="text-[#8E1B26] dark:text-[#E2BE7E] font-bold flex items-center gap-1">
-            <span>{filteredCourses.length.toLocaleString('fa-IR')} دوره</span>
-            <ArrowLeft className="w-3 h-3" />
+          <span className="text-[#BF1C2C] dark:text-[#E04858] font-bold tabular-nums">
+            {filteredCourses.length.toLocaleString('fa-IR')} دوره در {activeBranch === 'khorramshahr' ? 'خرمشهر' : 'آبادان'}
           </span>
         </div>
 
-        {/* Courses Horizontal Snap Carousel on Mobile / Multi-Column Grid on Tablet & Desktop */}
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none">
-          {filteredCourses.map((course) => (
-            <CourseCard
-              key={course.id}
-              course={course}
-              isExpanded={expandedCourseId === course.id}
-              onToggleExpand={() =>
-                setExpandedCourseId(expandedCourseId === course.id ? null : course.id)
-              }
-              onConsultationClick={handleConsultationClick}
-              onPayTuition={onPayTuition}
-            />
-          ))}
-        </div>
+        {/* Courses Grid */}
+        {filteredCourses.length === 0 ? (
+          <div className="p-10 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 text-center">
+            <p className="text-[15px] font-bold text-[#141414] dark:text-white mb-2">
+              در این دسته‌بندی برای {activeBranch === 'khorramshahr' ? 'شعبه خرمشهر' : 'شعبه آبادان'} دوره‌ای ثبت نشده است.
+            </p>
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('all')}
+              className="px-4 py-2 rounded-xl bg-[#BF1C2C] text-white text-[13px] font-bold cursor-pointer"
+            >
+              نمایش همه دوره‌های این شعبه
+            </button>
+          </div>
+        ) : (
+          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none">
+            {filteredCourses.map((course) => (
+              <CourseCard
+                key={course.id}
+                course={course}
+                activeBranch={activeBranch}
+                isExpanded={expandedCourseId === course.id}
+                onToggleExpand={() =>
+                  setExpandedCourseId(expandedCourseId === course.id ? null : course.id)
+                }
+                onConsultationClick={onSelectCourse}
+                onPayTuition={onPayTuition}
+              />
+            ))}
+          </div>
+        )}
 
-        {/* Interactive Instrument Matcher & Talent Discovery Tool */}
         <InstrumentMatcher onSelectCourse={onSelectCourse} />
-
       </div>
     </section>
   );

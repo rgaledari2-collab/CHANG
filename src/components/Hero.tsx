@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import {
   Sparkles,
   Music,
@@ -7,13 +8,23 @@ import {
   History,
   BarChart3,
   PhoneCall,
+  Settings2,
+  MapPin,
+  CreditCard,
+  CheckCircle2,
 } from 'lucide-react';
 import type { ConservatoryViewId } from './Header';
+import type { BranchId } from '../types';
 import {
   CHANG_WORDMARK_MASK,
   CHANG_LEFT_NOTE_MASK,
   CHANG_RIGHT_NOTE_MASK,
 } from './changMotionMasks';
+import {
+  useSiteConfig,
+  useSiteConfigActions,
+  useBranchData,
+} from '../config/SiteConfigContext';
 
 interface HeroProps {
   onNavigate?: (view: ConservatoryViewId) => void;
@@ -229,37 +240,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       }
     };
 
-    const handlePointerMove = (e: PointerEvent) => {
-      const x = e.clientX - stageLeft;
-      const y = e.clientY - stageTop;
-      if (W > 0) {
-        px = x / W - 0.5;
-      }
-      if (lx >= 0 && y >= -20 && y <= H + 20) {
-        for (let k = 0; k < 5; k++) {
-          const yy = by(k);
-          if ((ly - yy) * (y - yy) < 0) {
-            pluck(
-              k,
-              Math.max(0.02, Math.min(0.98, x / W)),
-              Math.max(-16, Math.min(16, (y - ly) * 0.75)),
-              yy
-            );
-          }
-        }
-      }
-      lx = x;
-      ly = y;
-    };
-
-    const handlePointerLeave = () => {
-      lx = -1;
-      ly = -1;
-    };
-
-    stageEl.addEventListener('pointermove', handlePointerMove, { passive: true });
-    stageEl.addEventListener('pointerleave', handlePointerLeave);
-
     if (rm) {
       items.forEach((it) => {
         it.el.style.opacity = '1';
@@ -384,8 +364,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     return () => {
       window.removeEventListener('resize', rs);
       window.removeEventListener('scroll', updateMetrics);
-      stageEl.removeEventListener('pointermove', handlePointerMove);
-      stageEl.removeEventListener('pointerleave', handlePointerLeave);
       if (rafId) window.cancelAnimationFrame(rafId);
       timeouts.forEach((t) => window.clearTimeout(t));
     };
@@ -398,62 +376,60 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     }
   };
 
-  const hallPortals: Array<{
-    id: ConservatoryViewId;
-    index: string;
+  const config = useSiteConfig();
+  const { isAdminLoggedIn, openCmsTab } = useSiteConfigActions();
+  const {
+    activeBranch,
+    setActiveBranch,
+    khorramshahrCourses,
+    abadanCourses,
+    khorramshahrTeachers,
+    abadanTeachers,
+  } = useBranchData();
+  const heroCMS = config.heroCMS;
+
+  const branchCards: Array<{
+    id: BranchId;
     title: string;
-    subtitle: string;
-    meta: string;
-    icon: React.ComponentType<{ className?: string }>;
+    address: string;
+    coursesCount: number;
+    teachersCount: number;
   }> = [
     {
-      id: 'courses',
-      index: '۰۱',
-      title: 'سازها و دوره‌ها',
-      subtitle: 'پیانو، تار، ویولن، گیتار، ارف و آواز',
-      meta: '۷ دپارتمان',
-      icon: Music,
+      id: 'abadan',
+      title: config.branches.abadan.name || 'شعبه آبادان',
+      address: config.branches.abadan.address,
+      coursesCount: abadanCourses.length,
+      teachersCount: abadanTeachers.length,
     },
     {
-      id: 'teachers',
-      index: '۰۲',
-      title: 'اساتید و کادر علمی',
-      subtitle: 'رزومه و سوابق اساتید کنسرواتوار',
-      meta: 'کادر مجرب',
-      icon: GraduationCap,
+      id: 'khorramshahr',
+      title: config.branches.khorramshahr.name || 'شعبه خرمشهر',
+      address: config.branches.khorramshahr.address,
+      coursesCount: khorramshahrCourses.length,
+      teachersCount: khorramshahrTeachers.length,
     },
-    {
-      id: 'story',
-      index: '۰۳',
-      title: 'پیشینه و رسالت چنگ',
-      subtitle: 'پنج دهه اصالت هنری از سال ۱۳۵۰',
-      meta: 'تأسیس ۱۳۵۰',
-      icon: History,
-    },
-    {
-      id: 'stats',
-      index: '۰۴',
-      title: 'شاخص‌ها و آمار رسمی',
-      subtitle: 'کارنامه آموزشی و دست‌آوردهای هنرجویان',
-      meta: 'کارنامه رسمی',
-      icon: BarChart3,
-    },
-    {
-      id: 'events',
-      index: '۰۵',
-      title: 'کنسرت‌ها و صحنه اجرا',
-      subtitle: 'گالری ویدیو و تصاویر رسیتال‌های هنرجویی',
-      meta: 'اجرای زنده',
-      icon: Sparkles,
-    },
-    {
-      id: 'contact',
-      index: '۰۶',
-      title: 'تعیین سطح و ثبت‌نام',
-      subtitle: 'مشاوره واتساپ، رزرو حضوری و شهریه',
-      meta: 'پذیرش فعال',
-      icon: PhoneCall,
-    },
+  ];
+
+  const activeBranchTitle =
+    activeBranch === 'abadan'
+      ? config.branches.abadan.name || 'شعبه آبادان'
+      : config.branches.khorramshahr.name || 'شعبه خرمشهر';
+
+  const activeCourseCount =
+    activeBranch === 'abadan' ? abadanCourses.length : khorramshahrCourses.length;
+  const activeTeacherCount =
+    activeBranch === 'abadan' ? abadanTeachers.length : khorramshahrTeachers.length;
+
+  const secondaryPortals: Array<{
+    id: ConservatoryViewId;
+    title: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }> = [
+    { id: 'story', title: 'پیشینه چنگ', icon: History },
+    { id: 'stats', title: 'شاخص‌ها و آمار', icon: BarChart3 },
+    { id: 'events', title: 'کنسرت‌ها و اجراها', icon: Sparkles },
+    { id: 'contact', title: 'مشاوره و تماس', icon: PhoneCall },
   ];
 
   return (
@@ -463,12 +439,25 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       aria-labelledby="hero-heading"
       className="stage-3d-home relative w-full max-w-full min-h-[calc(100vh-74px)] flex flex-col justify-between bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pb-8 lg:pb-10 overflow-hidden select-none transition-colors"
     >
+      {isAdminLoggedIn && (
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 flex justify-end relative z-30">
+          <button
+            type="button"
+            onClick={() => openCmsTab('hero')}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141414] text-[#E5C787] text-[11px] font-bold hover:bg-[#BF1C2C] hover:text-white transition-colors cursor-pointer shadow-sm"
+          >
+            <Settings2 className="w-3.5 h-3.5" />
+            <span>ویرایش هدر و کارت‌های صفحه اول در پیشخوان</span>
+          </button>
+        </div>
+      )}
+
       {/* =========================================================================
           FULL-WIDTH FRAMELESS CHANG MOTION HEADER (چنگ | هدر موشن ۳ — بدون کادر)
           ========================================================================= */}
       <div
         ref={motionStageRef}
-        aria-label="آموزشگاه موسیقی چنگ"
+        aria-label={config.siteName}
         className="relative w-full min-h-[350px] sm:min-h-[420px] lg:min-h-[460px] grid place-items-center overflow-hidden pt-2 pb-3"
       >
         {/* Shared SVG Gradient Definition for the 5 Calm-Sea Staff Lines (#BF1C2C & #C29B53) */}
@@ -635,11 +624,11 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               id="hero-heading"
               className="font-black text-[clamp(26px,5.5vw,60px)] leading-[1.18] tracking-[-0.02em] text-[#141414] dark:text-[#f5f0ea]"
             >
-              آموزشگاه موسیقی
+              {heroCMS.mainTitle || 'آموزشگاه موسیقی'}
             </h1>
             <p className="flex items-center justify-center gap-3.5 font-medium text-[clamp(13px,2vw,21px)] text-[#141414] dark:text-[#f5f0ea]">
               <b className="w-[clamp(24px,5vw,60px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858] inline-block" />
-              <span>خرمشهر · نزدیک به نیم‌قرن آموزش موسیقی</span>
+              <span>{heroCMS.topBadge || 'خرمشهر و آبادان · نزدیک به نیم‌قرن آموزش موسیقی'}</span>
               <b className="w-[clamp(24px,5vw,60px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858] inline-block" />
             </p>
           </div>
@@ -647,98 +636,200 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       </div>
 
       {/* =========================================================================
-          MINIMALIST LOWER SECTION: HARMONIZED ACTIONS & 6 HALL CARDS
+          LOWER SECTION (MATCHING SKETCH):
+          1) Framed Branch Selector Box (شعبه آبادان / شعبه خرمشهر)
+          2) سازها و دوره‌ها (دو شعبه) · اساتید (دو شعبه) · درگاه (زیرخط‌دار و برجسته)
+          3) Quiet Secondary Hall Links
           ========================================================================= */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex flex-col gap-6">
-        {/* Minimalist Action Row & Clean Unboxed Branch Strip */}
+      <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex flex-col gap-5 sm:gap-6">
+        {/* 1) Framed Branch Selection Box */}
         <div
-          className={`flex flex-col items-center gap-3.5 hero-reveal-base ${
+          className={`rounded-3xl bg-white/95 dark:bg-[#141110]/95 border-2 border-[#141414]/15 dark:border-white/15 p-3 sm:p-4 shadow-[0_14px_38px_-18px_rgba(20,20,20,0.14)] hero-reveal-base ${
             isVisible ? 'hero-reveal-active' : ''
           }`}
           style={{ transitionDelay: '0.1s' }}
+          role="region"
+          aria-label="انتخاب شعبه در صفحه اصلی"
         >
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#courses"
-              onClick={(e) => handlePortalClick(e, 'courses')}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] active:scale-98 text-white font-bold text-[14px] sm:text-[15px] shadow-[0_10px_24px_-6px_rgba(191,28,44,0.4)] transition-all cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span>سازها و دوره‌های آموزشی</span>
-              <ChevronLeft className="w-4 h-4" />
-            </a>
-
-            <a
-              href="#contact"
-              onClick={(e) => handlePortalClick(e, 'contact')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-[#151211] text-[#141414] dark:text-[#f5f0ea] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] dark:hover:border-[#E04858] font-bold text-[14px] sm:text-[15px] transition-all cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span>تعیین سطح و مشاوره ثبت‌نام</span>
-            </a>
-          </div>
-
-          {/* Quiet Editorial Branch Line (No Boxes, Clean Separators) */}
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] sm:text-[13px] text-[#544D49] dark:text-[#B8B0A6]">
-            <button
-              type="button"
-              onClick={(e) => handlePortalClick(e, 'contact')}
-              className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
-            >
-              <strong className="font-bold text-[#141414] dark:text-[#f5f0ea]">شعبه خرمشهر:</strong> میدان فرمانداری، مجتمع خلیج فارس
-            </button>
-            <span aria-hidden="true" className="text-[#BF1C2C] dark:text-[#E04858] font-bold">·</span>
-            <button
-              type="button"
-              onClick={(e) => handlePortalClick(e, 'contact')}
-              className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
-            >
-              <strong className="font-bold text-[#141414] dark:text-[#f5f0ea]">شعبه آبادان:</strong> سه‌راه شاملو، نبش زمین چمن
-            </button>
-            <span aria-hidden="true" className="hidden sm:inline text-[#BF1C2C] dark:text-[#E04858] font-bold">·</span>
-            <span className="hidden sm:inline">مجوز رسمی درجه یک وزارت فرهنگ و ارشاد</span>
-          </div>
-        </div>
-
-        {/* 6 Unified Hall Cards (Harmonized with #FBF9F6 / #141414 / #BF1C2C) */}
-        <div
-          className={`pt-4 border-t border-[#141414]/10 dark:border-white/10 hero-reveal-base ${
-            isVisible ? 'hero-reveal-active' : ''
-          }`}
-          style={{ transitionDelay: '0.18s' }}
-        >
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-            {hallPortals.map((portal) => {
-              const Icon = portal.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {branchCards.map((branch) => {
+              const isActive = activeBranch === branch.id;
               return (
                 <button
-                  key={portal.id}
+                  key={branch.id}
                   type="button"
-                  onClick={(e) => handlePortalClick(e, portal.id)}
-                  className="group text-right p-3.5 sm:p-4 rounded-2xl bg-white/90 dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex flex-col justify-between gap-3 transition-all duration-200 hover:-translate-y-1 shadow-[0_6px_20px_-8px_rgba(20,20,20,0.06)] hover:shadow-[0_14px_28px_-10px_rgba(191,28,44,0.16)] cursor-pointer"
+                  onClick={() => setActiveBranch(branch.id)}
+                  aria-pressed={isActive}
+                  className={`relative rounded-2xl p-4 sm:p-5 text-right transition-colors cursor-pointer overflow-hidden flex flex-col justify-between gap-2 ${
+                    isActive
+                      ? 'text-white'
+                      : 'bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]'
+                  }`}
                 >
-                  <div className="flex items-center justify-between w-full">
-                    <div className="w-8 h-8 rounded-lg bg-[#BF1C2C]/8 dark:bg-[#E04858]/15 text-[#BF1C2C] dark:text-[#E04858] group-hover:bg-[#BF1C2C] group-hover:text-white transition-colors flex items-center justify-center">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-[11px] font-medium text-[#5C534B] dark:text-[#B8B0A6] tabular-nums">
-                      {portal.index} <span aria-hidden="true">·</span> {portal.meta}
+                  {isActive && (
+                    <motion.span
+                      layoutId="hero-branch-selector-bg"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 bg-[#BF1C2C] rounded-2xl shadow-[0_10px_24px_-8px_rgba(191,28,44,0.55)]"
+                    />
+                  )}
+
+                  <div className="relative z-10 flex items-center justify-between gap-2 w-full">
+                    <span className="flex items-center gap-2 text-[19px] sm:text-[22px] font-black tracking-tight">
+                      <MapPin
+                        className={`w-5 h-5 shrink-0 ${
+                          isActive ? 'text-[#E5C787]' : 'text-[#BF1C2C] dark:text-[#E04858]'
+                        }`}
+                      />
+                      <span>{branch.title}</span>
                     </span>
+                    {isActive ? (
+                      <CheckCircle2 className="w-5 h-5 text-[#E5C787] shrink-0" />
+                    ) : (
+                      <span className="text-[11px] font-bold text-[#5C534B] dark:text-[#B8B0A6]">
+                        انتخاب شعبه
+                      </span>
+                    )}
                   </div>
 
-                  <div>
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-[14px] sm:text-[15px] font-extrabold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors truncate">
-                        {portal.title}
-                      </span>
-                      <ChevronLeft className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858] opacity-60 group-hover:opacity-100 group-hover:-translate-x-1 transition-all shrink-0" />
-                    </div>
-                    <p className="text-[11px] sm:text-[12px] text-[#5C534B] dark:text-[#B8B0A6] truncate mt-1">
-                      {portal.subtitle}
-                    </p>
+                  <p
+                    className={`relative z-10 text-[12px] sm:text-[13px] truncate ${
+                      isActive
+                        ? 'text-white/90'
+                        : 'text-[#5C534B] dark:text-[#B8B0A6]'
+                    }`}
+                  >
+                    {branch.address}
+                  </p>
+
+                  <div
+                    className={`relative z-10 flex items-center gap-3 text-[11.5px] font-bold tabular-nums pt-1 ${
+                      isActive
+                        ? 'text-[#E5C787]'
+                        : 'text-[#5C534B] dark:text-[#B8B0A6]'
+                    }`}
+                  >
+                    <span>{branch.coursesCount.toLocaleString('fa-IR')} دوره آموزشی</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{branch.teachersCount.toLocaleString('fa-IR')} استاد فعال</span>
                   </div>
                 </button>
               );
             })}
           </div>
+        </div>
+
+        {/* 2) Sketch Primary Actions: سازها و دوره‌ها (دو شعبه) · اساتید (دو شعبه) · درگاه */}
+        <div
+          className={`space-y-3 hero-reveal-base ${
+            isVisible ? 'hero-reveal-active' : ''
+          }`}
+          style={{ transitionDelay: '0.18s' }}
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* سازها و دوره‌ها — دو شعبه */}
+            <button
+              type="button"
+              onClick={(e) => handlePortalClick(e, 'courses')}
+              className="group p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.08)] cursor-pointer text-right"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-11 h-11 rounded-xl bg-[#BF1C2C]/10 dark:bg-[#E04858]/15 text-[#BF1C2C] dark:text-[#E04858] group-hover:bg-[#BF1C2C] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+                  <Music className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[17px] sm:text-[18px] font-black text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors">
+                      سازها و دوره‌ها
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-[#FBF9F6] dark:bg-white/5 border border-[#E5DDD2] dark:border-white/10 text-[11px] font-bold text-[#5C534B] dark:text-[#B8B0A6]">
+                      دو شعبه
+                    </span>
+                  </div>
+                  <p className="text-[12.5px] text-[#5C534B] dark:text-[#B8B0A6] mt-0.5 truncate tabular-nums">
+                    مشاهده {activeCourseCount.toLocaleString('fa-IR')} دوره فعال {activeBranchTitle}
+                  </p>
+                </div>
+              </div>
+              <ChevronLeft className="w-5 h-5 text-[#BF1C2C] dark:text-[#E04858] group-hover:-translate-x-1 transition-transform shrink-0" />
+            </button>
+
+            {/* اساتید — دو شعبه */}
+            <button
+              type="button"
+              onClick={(e) => handlePortalClick(e, 'teachers')}
+              className="group p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.08)] cursor-pointer text-right"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-11 h-11 rounded-xl bg-[#BF1C2C]/10 dark:bg-[#E04858]/15 text-[#BF1C2C] dark:text-[#E04858] group-hover:bg-[#BF1C2C] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+                  <GraduationCap className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[17px] sm:text-[18px] font-black text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors">
+                      اساتید
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-[#FBF9F6] dark:bg-white/5 border border-[#E5DDD2] dark:border-white/10 text-[11px] font-bold text-[#5C534B] dark:text-[#B8B0A6]">
+                      دو شعبه
+                    </span>
+                  </div>
+                  <p className="text-[12.5px] text-[#5C534B] dark:text-[#B8B0A6] mt-0.5 truncate tabular-nums">
+                    آشنایی با {activeTeacherCount.toLocaleString('fa-IR')} استاد مستقر در {activeBranchTitle}
+                  </p>
+                </div>
+              </div>
+              <ChevronLeft className="w-5 h-5 text-[#BF1C2C] dark:text-[#E04858] group-hover:-translate-x-1 transition-transform shrink-0" />
+            </button>
+          </div>
+
+          {/* درگاه (Underlined / Highlighted Centered Payment Gateway Row matching the sketch) */}
+          <button
+            type="button"
+            onClick={(e) => handlePortalClick(e, 'gateway')}
+            className="w-full group p-4 sm:p-5 rounded-2xl bg-[#141414] dark:bg-[#1A1413] hover:bg-[#1F1918] border border-[#141414] dark:border-[#C29B53]/40 text-white flex flex-col sm:flex-row items-center justify-between gap-3 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_12px_28px_-14px_rgba(20,20,20,0.45)] cursor-pointer"
+          >
+            <div className="flex items-center gap-3.5 text-right">
+              <div className="w-11 h-11 rounded-xl bg-[#C29B53]/20 text-[#E5C787] flex items-center justify-center shrink-0">
+                <CreditCard className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="inline-block text-[18px] sm:text-[20px] font-black text-white underline decoration-[#C29B53] decoration-[3px] underline-offset-[6px]">
+                  درگاه
+                </span>
+                <span className="block text-[12px] sm:text-[13px] text-white/75 mt-1">
+                  پرداخت آنلاین شهریه ترم و رزرو تعیین سطح ({activeBranchTitle})
+                </span>
+              </div>
+            </div>
+
+            <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#BF1C2C] group-hover:bg-[#A11624] text-white text-[13px] font-bold transition-colors whitespace-nowrap shrink-0">
+              <span>ورود به درگاه پرداخت</span>
+              <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            </span>
+          </button>
+        </div>
+
+        {/* 3) Quiet Editorial Links for Remaining Sections */}
+        <div
+          className={`pt-3 border-t border-[#141414]/10 dark:border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 hero-reveal-base ${
+            isVisible ? 'hero-reveal-active' : ''
+          }`}
+          style={{ transitionDelay: '0.24s' }}
+        >
+          {secondaryPortals.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={(e) => handlePortalClick(e, item.id)}
+                className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{item.title}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

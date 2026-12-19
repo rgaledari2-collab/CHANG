@@ -1,0 +1,7 @@
+/*
+Theme Name: Chang Music Academy RTL
+*/
+body {
+  direction: rtl;
+  unicode-bidi: embed;
+}

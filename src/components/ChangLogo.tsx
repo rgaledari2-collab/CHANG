@@ -6,14 +6,9 @@ interface ChangLogoProps {
   variant?: 'white' | 'red' | 'dark' | 'currentColor';
 }
 
-/**
- * ChangLogo renders the authentic original logo artwork with transparent background.
- * It uses inlined base64 data URIs so it loads 100% instantly with ZERO network requests,
- * preventing any flash of unstyled content, 404s, or loading delays in any environment.
- */
 export const ChangLogo: React.FC<ChangLogoProps> = ({
   className = 'h-10 w-auto',
-  variant = 'currentColor'
+  variant = 'currentColor',
 }) => {
   return (
     <span className={`inline-flex items-center justify-center relative select-none ${className}`}>
@@ -21,7 +16,7 @@ export const ChangLogo: React.FC<ChangLogoProps> = ({
         <img
           src={CHANG_LOGO_WHITE}
           alt="لوگوی رسمی آموزشگاه موسیقی چنگ"
-          className="w-full h-full max-h-full object-contain filter drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]"
+          className="w-full h-full max-h-full object-contain"
           decoding="sync"
           loading="eager"
         />
@@ -33,21 +28,29 @@ export const ChangLogo: React.FC<ChangLogoProps> = ({
           decoding="sync"
           loading="eager"
         />
+      ) : variant === 'dark' ? (
+        <img
+          src={CHANG_LOGO_WHITE}
+          alt="لوگوی رسمی آموزشگاه موسیقی چنگ"
+          className="w-full h-full max-h-full object-contain brightness-0"
+          decoding="sync"
+          loading="eager"
+        />
       ) : (
         <>
-          {/* Light mode: Red authentic logo */}
+          {/* Light mode: Crisp Black (#141414) matching the Hero Motion Header */}
           <img
-            src={CHANG_LOGO_RED}
-            alt="لوگوی آموزشگاه چنگ"
-            className="w-full h-full max-h-full object-contain dark:hidden"
+            src={CHANG_LOGO_WHITE}
+            alt="لوگوی آموزشگاه موسیقی چنگ"
+            className="w-full h-full max-h-full object-contain brightness-0 opacity-90 dark:hidden"
             decoding="sync"
             loading="eager"
           />
-          {/* Dark mode: White authentic logo */}
+          {/* Dark mode: Crisp White */}
           <img
             src={CHANG_LOGO_WHITE}
-            alt="لوگوی آموزشگاه چنگ"
-            className="w-full h-full max-h-full object-contain hidden dark:block filter drop-shadow-[0_1px_8px_rgba(255,255,255,0.2)]"
+            alt="لوگوی آموزشگاه موسیقی چنگ"
+            className="w-full h-full max-h-full object-contain hidden dark:block"
             decoding="sync"
             loading="eager"
           />

@@ -25,7 +25,7 @@ import {
 import { Course } from '../types';
 import { ZarinPalGatewaySimulator } from './ZarinPalGatewaySimulator';
 import { ConfettiCelebration } from './ConfettiCelebration';
-import { useSiteConfig } from '../config/SiteConfigContext';
+import { useSiteConfig, useBranchData } from '../config/SiteConfigContext';
 
 export type PaymentFlowMode = 'tuition' | 'placement_deposit';
 
@@ -60,11 +60,14 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
   onSuccess
 }) => {
   const config = useSiteConfig();
+  const { activeBranch } = useBranchData();
   const [currentMode, setCurrentMode] = useState<PaymentFlowMode>(mode);
   const [step, setStep] = useState<'info' | 'gateway' | 'result'>('info');
   const [studentName, setStudentName] = useState('');
   const [phone, setPhone] = useState('');
-  const [branch, setBranch] = useState<'خرمشهر' | 'آبادان'>('خرمشهر');
+  const [branch, setBranch] = useState<'خرمشهر' | 'آبادان'>(
+    activeBranch === 'abadan' ? 'آبادان' : 'خرمشهر'
+  );
   const [preferredDate, setPreferredDate] = useState('عصر (۱۷:۰۰ تا ۲۱:۰۰)');
   const [selectedGateway, setSelectedGateway] = useState<'zarinpal' | 'zibal'>('zarinpal');
   const [merchantCode, setMerchantCode] = useState('');
@@ -72,10 +75,18 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<PaymentReceipt | null>(null);
 
-  // Sync mode prop if it changes
+  // Sync mode & branch when props/context change
   React.useEffect(() => {
     setCurrentMode(mode);
   }, [mode]);
+
+  React.useEffect(() => {
+    if (isOpen) {
+      setBranch(activeBranch === 'abadan' ? 'آبادان' : 'خرمشهر');
+      setStep('info');
+      setError(null);
+    }
+  }, [isOpen, activeBranch]);
 
   if (!isOpen) return null;
 

@@ -1,36 +1,62 @@
 import React from 'react';
-import { Quote } from 'lucide-react';
+import { Settings2 } from 'lucide-react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { useSiteConfig, useSiteConfigActions } from '../config/SiteConfigContext';
 
 export const Manifesto: React.FC = () => {
+  const config = useSiteConfig();
+  const { isAdminLoggedIn, openCmsTab } = useSiteConfigActions();
+  const cms = config.manifestoCMS;
   const sectionRef = useRevealOnScroll<HTMLElement>();
 
   return (
-    <section 
+    <section
       ref={sectionRef}
-      className="relative py-24 sm:py-28 bg-[#F3C7CA]/25 dark:bg-[#15080D]/60 text-[#202124] dark:text-[#F3F4F6] border-b border-[#E8DFE0] dark:border-white/10 overflow-hidden select-none"
+      className="py-16 sm:py-20 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] select-none transition-colors"
     >
-      <div className="max-w-[980px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        
-        {/* Quote Mark with Lacquer Red Accent */}
-        <div className="reveal-on-scroll w-12 h-12 rounded-full bg-white dark:bg-[#1E0B12] border border-[#E8DFE0] dark:border-white/10 text-[#B92B3A] dark:text-[#FFB3BA] flex items-center justify-center mx-auto mb-8 shadow-sm">
-          <Quote className="w-6 h-6 text-[#B92B3A] dark:text-[#FFB3BA]" />
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <span className="reveal-on-scroll text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858]">
+            {cms.eyebrow}
+          </span>
+          {isAdminLoggedIn && (
+            <button
+              type="button"
+              onClick={() => openCmsTab('story')}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#141414] text-[#E5C787] text-[11px] font-bold hover:bg-[#BF1C2C] hover:text-white transition-colors cursor-pointer"
+            >
+              <Settings2 className="w-3 h-3" />
+              <span>ویرایش منشور آموزشی</span>
+            </button>
+          )}
         </div>
 
-        {/* Lead Typography - Subtle Staggered Fade-in */}
-        <blockquote className="reveal-on-scroll reveal-delay-1 text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#202124] dark:text-white leading-[1.32] tracking-tight mb-8 [text-wrap:balance]">
-          «موسیقی از یک کلاس، یک ساز و یک نت آغاز می‌شود، <br className="hidden sm:inline" />
-          <span className="text-[#B92B3A] dark:text-[#FFB3BA]">اما در تمام جان و سال‌های زندگی ادامه پیدا می‌کند.»</span>
+        <blockquote className="reveal-on-scroll reveal-delay-1 text-2xl sm:text-3xl lg:text-[34px] font-black text-[#141414] dark:text-[#f5f0ea] leading-[1.35] tracking-[-0.02em] mb-6 [text-wrap:balance] max-w-4xl mx-auto">
+          «{cms.leadQuote}»
         </blockquote>
 
-        {/* Elegant Accent Divider */}
-        <div className="reveal-on-scroll reveal-delay-2 w-16 h-[2px] bg-[#B92B3A] dark:bg-[#FFB3BA] mx-auto mb-6" />
-        
-        {/* Caption & Mission Statement */}
-        <p className="reveal-on-scroll reveal-delay-3 text-[15px] sm:text-[16px] text-[#5a626d] dark:text-[#ABB3C0] font-medium max-w-lg mx-auto leading-relaxed [text-wrap:pretty]">
-          رسالت آموزشی آموزشگاه چنگ؛ پرورش جسارت صحنه، انضباط تمرین و شور بی‌پایان به موسیقی در خرمشهر
-        </p>
+        <div className="reveal-on-scroll reveal-delay-2 w-14 h-[2px] bg-[#BF1C2C] dark:bg-[#E04858] mx-auto mb-8" />
 
+        {cms.pillars && cms.pillars.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-right mt-6">
+            {cms.pillars.map((pillar, idx) => (
+              <div
+                key={pillar.id || idx}
+                className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10"
+              >
+                <div className="text-[12px] font-mono font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1">
+                  {pillar.num} · {pillar.subtitle}
+                </div>
+                <h3 className="text-[17px] font-extrabold text-[#141414] dark:text-white mb-2">
+                  {pillar.title}
+                </h3>
+                <p className="text-[13.5px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
