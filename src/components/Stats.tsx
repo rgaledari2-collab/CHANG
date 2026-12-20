@@ -100,7 +100,7 @@ const CounterCard: React.FC<CounterCardProps> = ({ item, index }) => {
   return (
     <div
       ref={cardRef}
-      className={`bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 select-none ${
+      className={`bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 select-none ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
       }`}
     >
@@ -109,14 +109,14 @@ const CounterCard: React.FC<CounterCardProps> = ({ item, index }) => {
           <div className="w-10 h-10 rounded-xl bg-[#BF1C2C]/10 flex items-center justify-center">
             {item.icon}
           </div>
-          <span className="font-mono tabular-nums text-[12px] font-bold text-[#5C534B] dark:text-[#B8B0A6]">
+          <span className="font-mono tabular-nums text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6]">
             {item.stepNumber}
           </span>
         </div>
 
         <div className="mb-3 flex items-baseline gap-1.5 flex-wrap">
           <span
-            className="text-4xl sm:text-[44px] font-black font-brand-title text-[#141414] dark:text-[#f5f0ea] tracking-tight tabular-nums"
+            className="text-4xl sm:text-[44px] font-black font-brand-title text-[#141414] dark:text-[#f5f0ea] tabular-nums"
             aria-live="polite"
           >
             {formatPersianNumber(currentValue)}
@@ -127,7 +127,7 @@ const CounterCard: React.FC<CounterCardProps> = ({ item, index }) => {
         </div>
 
         <div
-          className="w-full h-1 bg-[#FBF9F6] dark:bg-white/10 rounded-full overflow-hidden mb-4"
+          className="w-full h-1 bg-[#FCFCFB] dark:bg-white/10 rounded-full overflow-hidden mb-4"
           aria-hidden="true"
         >
           <div
@@ -140,12 +140,12 @@ const CounterCard: React.FC<CounterCardProps> = ({ item, index }) => {
           {item.title}
         </h3>
 
-        <p className="text-[13.5px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+        <p className="text-[13.5px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
           {item.description}
         </p>
       </div>
 
-      <div className="mt-5 pt-3.5 border-t border-[#E5DDD2] dark:border-white/10 flex items-center justify-between text-[12px] text-[#5C534B] dark:text-[#B8B0A6]">
+      <div className="mt-5 pt-3.5 border-t border-[#ECEBE8] dark:border-white/10 flex items-center justify-between text-[12px] text-[#525250] dark:text-[#B8B0A6]">
         <span className="inline-flex items-center gap-1.5 font-medium text-[#141414] dark:text-[#f5f0ea]">
           <CheckCircle2 className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858] shrink-0" />
           <span>{item.detail}</span>
@@ -183,7 +183,7 @@ export const Stats: React.FC = () => {
     <section
       id="stats"
       ref={sectionRef}
-      className="py-14 lg:py-20 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors overflow-hidden"
+      className="py-14 lg:py-20 bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors overflow-hidden"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl text-right mb-10 sm:mb-12 reveal-on-scroll">
@@ -203,11 +203,11 @@ export const Stats: React.FC = () => {
             )}
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-black text-[#141414] dark:text-[#f5f0ea] tracking-[-0.02em] leading-tight mb-3 [text-wrap:balance]">
+          <h2 className="text-[22px] sm:text-[30px] lg:text-[36px] font-black text-[#141414] dark:text-[#f5f0ea] leading-[1.42] sm:leading-[1.3] lg:leading-[1.24] mb-3 [text-wrap:balance]">
             {cms.title}
           </h2>
 
-          <p className="text-[15px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+          <p className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] leading-[1.85] sm:leading-[1.72]">
             {cms.subtitle}
           </p>
         </div>

@@ -12,7 +12,7 @@ export const Manifesto: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-16 sm:py-20 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] select-none transition-colors"
+      className="py-16 sm:py-20 bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] select-none transition-colors"
     >
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="flex items-center justify-center gap-3 mb-4">
@@ -31,7 +31,7 @@ export const Manifesto: React.FC = () => {
           )}
         </div>
 
-        <blockquote className="reveal-on-scroll reveal-delay-1 text-2xl sm:text-3xl lg:text-[34px] font-black text-[#141414] dark:text-[#f5f0ea] leading-[1.35] tracking-[-0.02em] mb-6 [text-wrap:balance] max-w-4xl mx-auto">
+        <blockquote className="reveal-on-scroll reveal-delay-1 text-[20px] sm:text-3xl lg:text-[34px] font-black text-[#141414] dark:text-[#f5f0ea] leading-[1.58] sm:leading-[1.4] mb-6 [text-wrap:balance] max-w-4xl mx-auto px-1">
           «{cms.leadQuote}»
         </blockquote>
 
@@ -42,15 +42,15 @@ export const Manifesto: React.FC = () => {
             {cms.pillars.map((pillar, idx) => (
               <div
                 key={pillar.id || idx}
-                className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10"
+                className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10"
               >
                 <div className="text-[12px] font-mono font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1">
                   {pillar.num} · {pillar.subtitle}
                 </div>
-                <h3 className="text-[17px] font-extrabold text-[#141414] dark:text-white mb-2">
+                <h3 className="text-[16.5px] sm:text-[17px] font-extrabold text-[#141414] dark:text-white leading-[1.45] mb-2">
                   {pillar.title}
                 </h3>
-                <p className="text-[13.5px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+                <p className="text-[13.5px] sm:text-[14px] text-[#525250] dark:text-[#B8B0A6] leading-[1.82]">
                   {pillar.description}
                 </p>
               </div>

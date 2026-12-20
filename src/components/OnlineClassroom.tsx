@@ -106,14 +106,14 @@ export const OnlineClassroom: React.FC<OnlineClassroomProps> = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 reveal-on-scroll">
           <div className="max-w-2xl text-right">
-            <div className="inline-flex items-center gap-2 text-[13px] font-bold text-[#B92B3A] dark:text-[#F3C7CA] mb-2 tracking-tight">
+            <div className="inline-flex items-center gap-2 text-[13px] font-bold text-[#B92B3A] dark:text-[#F3C7CA] mb-2">
               <span className="font-mono text-[14px]">۰۲</span>
               <span>/</span>
               <Radio className="w-3.5 h-3.5 text-[#B92B3A] dark:text-[#F3C7CA] animate-pulse" />
               <span>پلتفرم استودیو و کلاس آنلاین اختصاصی</span>
             </div>
             
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#202124] dark:text-white leading-[1.10] tracking-[-0.025em] mb-3 [text-wrap:balance]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#202124] dark:text-white leading-[1.18] mb-3 [text-wrap:balance]">
               ورود سریع با لینک اختصاصی به پنجره کلاس آنلاین.
             </h2>
             

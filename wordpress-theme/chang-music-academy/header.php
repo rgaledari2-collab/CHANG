@@ -16,11 +16,11 @@ $slogan        = ! empty( $chang_payload['slogan'] ) ? $chang_payload['slogan'] 
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 	<meta name="description" content="<?php echo esc_attr( $site_name . ' - ' . $slogan ); ?>" />
-	<meta name="theme-color" content="#FBF9F6" />
+	<meta name="theme-color" content="#FCFCFB" />
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 	<?php wp_head(); ?>
 </head>
-<body <?php body_class( 'bg-[#FBF9F6] text-[#141414] antialiased selection:bg-[#BF1C2C] selection:text-white' ); ?>>
+<body <?php body_class( 'bg-[#FCFCFB] text-[#141414] antialiased selection:bg-[#BF1C2C] selection:text-white' ); ?>>
 <?php wp_body_open(); ?>

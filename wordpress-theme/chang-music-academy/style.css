@@ -50,11 +50,13 @@ h1, h2, h3, h4, h5, h6,
 .font-extrabold:not(.font-mono),
 .font-black:not(.font-mono) {
   font-family: 'Doran', 'Vazirmatn', Tahoma, sans-serif;
+  font-feature-settings: normal;
+  letter-spacing: 0;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #FBF9F6;
+  background-color: #FCFCFB;
   color: #141414;
 }

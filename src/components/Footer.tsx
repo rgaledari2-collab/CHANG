@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ChangLogo } from './ChangLogo';
 import {
   Instagram,
@@ -8,6 +8,7 @@ import {
   Settings2,
   MapPin,
   CreditCard,
+  ChevronDown,
 } from 'lucide-react';
 import {
   useSiteConfig,
@@ -25,6 +26,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
   const { isAdminLoggedIn, openCmsTab } = useSiteConfigActions();
   const { activeBranch, setActiveBranch, currentBranchInfo } = useBranchData();
   const { phone, phoneDisplay, workingHours, branches, socialLinks, footerCMS } = config;
+  const [openSection, setOpenSection] = useState<string | null>('contact');
+
+  const toggleSection = (key: string) => {
+    setOpenSection((prev) => (prev === key ? null : key));
+  };
 
   const handleAdminClick = () => {
     if (onOpenAdmin) {
@@ -51,10 +57,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
       ];
 
   return (
-    <footer className="bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pt-14 pb-24 md:pb-14 border-t border-[#E5DDD2] dark:border-white/10 transition-colors select-none">
+    <footer className="bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pt-12 sm:pt-14 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-14 border-t border-[#ECEBE8] dark:border-white/10 transition-colors select-none">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top About & License Strip */}
-        <div className="mb-10 pb-8 border-b border-[#E5DDD2] dark:border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-right">
+        <div className="mb-10 pb-8 border-b border-[#ECEBE8] dark:border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-right">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1">
               <span>{footerCMS.slogan}</span>
@@ -64,28 +70,45 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
                 <span>شعبه فعال: {currentBranchInfo.name}</span>
               </span>
             </div>
-            <p className="text-[14px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+            <p className="text-[14px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
               {footerCMS.aboutText}
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 shrink-0">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 shrink-0">
             <div className="text-[13px] font-black text-[#141414] dark:text-white">
               {footerCMS.licenseBadgeTitle}
             </div>
-            <div className="text-[11.5px] text-[#5C534B] dark:text-[#B8B0A6] mt-0.5">
+            <div className="text-[11.5px] text-[#525250] dark:text-[#B8B0A6] mt-0.5">
               {footerCMS.licenseBadgeSubtitle}
             </div>
           </div>
         </div>
 
-        {/* Editorial 4-Column Directory Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-[#E5DDD2] dark:border-white/10 text-right">
+        {/* Editorial 4-Column Directory Grid (Collapsible Accordions on Mobile < sm) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 sm:gap-8 pb-8 sm:pb-12 border-b border-[#ECEBE8] dark:border-white/10 text-right divide-y divide-[#ECEBE8] dark:divide-white/10 sm:divide-y-0">
           {/* Col 1 */}
-          <div>
-            <h4 className="text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
+          <div className="py-3 sm:py-0">
+            <button
+              type="button"
+              onClick={() => toggleSection('access')}
+              aria-expanded={openSection === 'access'}
+              className="sm:hidden w-full flex items-center justify-between py-2 text-[14px] font-extrabold text-[#141414] dark:text-white cursor-pointer"
+            >
+              <span>دسترسی و بخش‌ها</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#BF1C2C] transition-transform duration-200 ${
+                  openSection === 'access' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+            <h4 className="hidden sm:block text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
               دسترسی و بخش‌ها
             </h4>
-            <ul className="text-[14px] font-medium leading-[2.3] text-[#5C534B] dark:text-[#B8B0A6]">
+            <ul
+              className={`${
+                openSection === 'access' ? 'block' : 'hidden'
+              } sm:block text-[14px] font-medium leading-[2.3] text-[#525250] dark:text-[#B8B0A6] pt-1 sm:pt-0`}
+            >
               <li>
                 <a href="#courses" className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors">
                   سازها و دوره‌ها ({currentBranchInfo.city})
@@ -126,11 +149,28 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
           </div>
 
           {/* Col 2 — Branch-aware direct navigation */}
-          <div>
-            <h4 className="text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
+          <div className="py-3 sm:py-0">
+            <button
+              type="button"
+              onClick={() => toggleSection('branches')}
+              aria-expanded={openSection === 'branches'}
+              className="sm:hidden w-full flex items-center justify-between py-2 text-[14px] font-extrabold text-[#141414] dark:text-white cursor-pointer"
+            >
+              <span>آموزش به تفکیک شعبه</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#BF1C2C] transition-transform duration-200 ${
+                  openSection === 'branches' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+            <h4 className="hidden sm:block text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
               آموزش به تفکیک شعبه
             </h4>
-            <ul className="text-[14px] font-medium leading-[2.3] text-[#5C534B] dark:text-[#B8B0A6]">
+            <ul
+              className={`${
+                openSection === 'branches' ? 'block' : 'hidden'
+              } sm:block text-[14px] font-medium leading-[2.3] text-[#525250] dark:text-[#B8B0A6] pt-1 sm:pt-0`}
+            >
               <li>
                 <button
                   type="button"
@@ -171,11 +211,28 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
           </div>
 
           {/* Col 3 */}
-          <div>
-            <h4 className="text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
+          <div className="py-3 sm:py-0">
+            <button
+              type="button"
+              onClick={() => toggleSection('about')}
+              aria-expanded={openSection === 'about'}
+              className="sm:hidden w-full flex items-center justify-between py-2 text-[14px] font-extrabold text-[#141414] dark:text-white cursor-pointer"
+            >
+              <span>درباره آموزشگاه چنگ</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#BF1C2C] transition-transform duration-200 ${
+                  openSection === 'about' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+            <h4 className="hidden sm:block text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
               درباره آموزشگاه چنگ
             </h4>
-            <ul className="text-[14px] font-medium leading-[2.3] text-[#5C534B] dark:text-[#B8B0A6]">
+            <ul
+              className={`${
+                openSection === 'about' ? 'block' : 'hidden'
+              } sm:block text-[14px] font-medium leading-[2.3] text-[#525250] dark:text-[#B8B0A6] pt-1 sm:pt-0`}
+            >
               <li>
                 <a href="#story" className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors">
                   تأسیس ۱۳۸۵ تا امروز
@@ -200,11 +257,28 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
           </div>
 
           {/* Col 4 — Active branch placed first & highlighted */}
-          <div>
-            <h4 className="text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
+          <div className="py-3 sm:py-0">
+            <button
+              type="button"
+              onClick={() => toggleSection('contact')}
+              aria-expanded={openSection === 'contact'}
+              className="sm:hidden w-full flex items-center justify-between py-2 text-[14px] font-extrabold text-[#141414] dark:text-white cursor-pointer"
+            >
+              <span>ارتباط و آدرس شعب</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#BF1C2C] transition-transform duration-200 ${
+                  openSection === 'contact' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+            <h4 className="hidden sm:block text-[13px] font-extrabold text-[#141414] dark:text-white mb-3">
               ارتباط و آدرس شعب
             </h4>
-            <div className="text-[14px] font-medium leading-[2.0] text-[#5C534B] dark:text-[#B8B0A6]">
+            <div
+              className={`${
+                openSection === 'contact' ? 'block' : 'hidden'
+              } sm:block text-[14px] font-medium leading-[2.0] text-[#525250] dark:text-[#B8B0A6] pt-2 sm:pt-0`}
+            >
               <p className="mb-2">
                 <a
                   href={`tel:${phone}`}
@@ -233,12 +307,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
                   );
                 })}
               </div>
-              <p className="text-[12px] text-[#5C534B] dark:text-[#B8B0A6] mt-2.5">
+              <p className="text-[12px] text-[#525250] dark:text-[#B8B0A6] mt-2.5">
                 {workingHours}
               </p>
 
               {/* Official Social Links (Active branch Instagram first) */}
-              <div className="mt-3.5 pt-3 border-t border-[#E5DDD2] dark:border-white/10 space-y-1.5">
+              <div className="mt-3.5 pt-3 border-t border-[#ECEBE8] dark:border-white/10 space-y-1.5">
                 {orderedBranches.map(({ id, data }) => {
                   const igUrl =
                     id === 'abadan'
@@ -287,7 +361,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
         </div>
 
         {/* Legal Row */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#5C534B] dark:text-[#B8B0A6]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#525250] dark:text-[#B8B0A6]">
           <div className="flex items-center gap-2.5">
             <span className="h-7 w-12 flex items-center justify-center shrink-0">
               <ChangLogo className="w-full h-full" variant="currentColor" />

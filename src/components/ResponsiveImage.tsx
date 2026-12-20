@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { handleImageError } from '../utils/imageFallback';
-import placeholders from '../assets/placeholders.json';
+import { getResponsiveImageMeta, getImagePlaceholder } from '../utils/responsiveImages';
 
 export interface ResponsiveImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -19,12 +19,12 @@ export interface ResponsiveImageProps extends React.ImgHTMLAttributes<HTMLImageE
 }
 
 /**
- * ResponsiveImage Component with Strict Viewport Lazy Loading & Low-Resolution Blur-up Placeholders
- * 
- * - Pairs solid color warm skeleton with micro-base64 data-URI placeholders
- * - Eliminates layout shift (CLS: 0) with explicit aspect-ratio
- * - Smooth fade-in transition once the WebP image finishes loading
- * - Native decoding="async" and loading="lazy"
+ * ResponsiveImage Component with Viewport Lazy Loading, Responsive SrcSet & LQIP Blur-up
+ *
+ * - Automatically attaches responsive WebP srcset for local hero, teacher portrait & story assets
+ * - Honors `priority` properly: eager + high fetchPriority when above-the-fold/modal, lazy + low otherwise
+ * - Clears stale srcset on error before swapping to fallback URL so browsers never retry broken candidates
+ * - Handles cached images safely and eliminates layout shift (CLS: 0) via aspect-ratio & intrinsic dimensions
  */
 export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
   src,
@@ -38,11 +38,14 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
   className = '',
   containerClassName = '',
   fallbackSrc,
-  rootMargin = '150px 0px',
+  rootMargin = '180px 0px',
   placeholder,
   onError,
   onLoad,
   style,
+  loading,
+  decoding,
+  fetchPriority,
   ...props
 }) => {
   const [isVisible, setIsVisible] = useState(priority);
@@ -50,8 +53,34 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
-  // Retrieve base64 low-resolution placeholder if available
-  const lqip = placeholder || (placeholders as Record<string, string>)[src] || undefined;
+  const meta = getResponsiveImageMeta(src);
+  const lqip = placeholder || getImagePlaceholder(src);
+
+  // Use explicit srcSet first, else resolve from local/CDN responsive registry
+  const computedSrcSet = srcSet ?? meta.srcSet;
+  const computedSizes = sizes || '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px';
+  const resolvedSrc = !srcSet && meta.fallbackSrc ? meta.fallbackSrc : src;
+
+  const computedLoading = loading ?? (priority ? 'eager' : 'lazy');
+  const computedDecoding = decoding ?? 'async';
+  const computedFetchPriority = fetchPriority ?? (priority ? 'high' : 'low');
+
+  // Reset loaded state when source changes (e.g. opening another teacher modal or lightbox item)
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+    } else {
+      setIsLoaded(false);
+    }
+  }, [resolvedSrc, computedSrcSet]);
+
+  // If priority changes to true, make sure it renders immediately
+  useEffect(() => {
+    if (priority && !isVisible) {
+      setIsVisible(true);
+    }
+  }, [priority, isVisible]);
 
   // IntersectionObserver to strictly defer loading until scrolled near viewport
   useEffect(() => {
@@ -87,19 +116,24 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
     };
   }, [priority, isVisible, rootMargin]);
 
-  // Generate responsive srcset if not explicitly provided
-  const computedSrcSet =
-    srcSet ||
-    (src && src.startsWith('https://images.unsplash.com/')
-      ? `${src.split('?')[0]}?auto=format&fit=crop&w=400&q=80 400w, ${src.split('?')[0]}?auto=format&fit=crop&w=800&q=80 800w, ${src.split('?')[0]}?auto=format&fit=crop&w=1200&q=80 1200w`
-      : undefined);
-
-  const computedSizes = sizes || '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px';
+  // Mark cached images as loaded as soon as the <img> mounts
+  useEffect(() => {
+    if (!isVisible) return;
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+    }
+  }, [isVisible]);
 
   const handleError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+    const img = e.currentTarget;
+    // Clear srcset so the browser stops picking failing responsive candidates
+    img.removeAttribute('srcset');
+    img.removeAttribute('sizes');
+
     if (fallbackSrc) {
-      e.currentTarget.onerror = null;
-      e.currentTarget.src = fallbackSrc;
+      img.onerror = null;
+      img.src = fallbackSrc;
     } else {
       handleImageError(e);
     }
@@ -136,19 +170,19 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
         aria-hidden="true"
       />
 
-      {/* 3. Actual high-definition WebP image */}
+      {/* 3. Responsive WebP Image */}
       {isVisible && (
         <img
           ref={imgRef}
-          src={src}
+          src={resolvedSrc}
           srcSet={computedSrcSet}
-          sizes={computedSizes}
+          sizes={computedSrcSet ? computedSizes : undefined}
           alt={alt}
-          width={width}
-          height={height}
-          loading="lazy"
-          decoding="async"
-          fetchPriority={priority ? 'high' : 'low'}
+          width={width ?? meta.intrinsicWidth}
+          height={height ?? meta.intrinsicHeight}
+          loading={computedLoading}
+          decoding={computedDecoding}
+          fetchPriority={computedFetchPriority}
           onError={handleError}
           onLoad={handleImageLoad}
           className={`relative z-10 w-full h-full object-cover transition-opacity duration-500 ease-out ${

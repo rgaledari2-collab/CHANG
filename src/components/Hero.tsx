@@ -145,14 +145,17 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       s: 1,
     });
 
+    const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 640;
+    const activeNP = isMobileViewport ? 48 : NP;
+
     const U: Float32Array[] = [];
     const V: Float32Array[] = [];
     const EK = [0, 0, 0, 0, 0];
     const rings: RippleRing[] = [];
 
     for (let k = 0; k < 5; k++) {
-      U.push(new Float32Array(NP));
-      V.push(new Float32Array(NP));
+      U.push(new Float32Array(activeNP));
+      V.push(new Float32Array(activeNP));
     }
 
     let W = 0;
@@ -181,10 +184,11 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     };
 
     const rs = () => {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      const maxDpr = window.innerWidth < 640 ? 1.35 : 2;
+      dpr = Math.min(maxDpr, window.devicePixelRatio || 1);
       updateMetrics();
-      cv.width = W * dpr;
-      cv.height = H * dpr;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
     };
 
     rs();
@@ -200,9 +204,9 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     };
 
     const pluck = (k: number, f: number, a: number, y: number) => {
-      const c = f * (NP - 1);
-      for (let j = 1; j < NP - 1; j++) {
-        const d = (j - c) / 6;
+      const c = f * (activeNP - 1);
+      for (let j = 1; j < activeNP - 1; j++) {
+        const d = (j - c) / (isMobileViewport ? 3.5 : 6);
         U[k][j] += a * Math.exp(-d * d);
       }
       rings.push({ x: f * W, y, r: 4, a: 1 });
@@ -266,19 +270,19 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         const y0 = logoTop + SY[k] * sc;
         let en = 0;
 
-        for (let s = 0; s < 3; s++) {
-          for (let j = 1; j < NP - 1; j++) {
+        for (let s = 0; s < (isMobileViewport ? 2 : 3); s++) {
+          for (let j = 1; j < activeNP - 1; j++) {
             v[j] = (v[j] + (u[j - 1] + u[j + 1] - 2 * u[j]) * 0.22 - u[j] * 0.0012) * 0.99;
           }
-          for (let j = 1; j < NP - 1; j++) {
+          for (let j = 1; j < activeNP - 1; j++) {
             u[j] += v[j];
           }
         }
 
-        for (let j = 1; j < NP; j++) {
+        for (let j = 1; j < activeNP; j++) {
           en += Math.abs(v[j]) + Math.abs(u[j]) * 0.08;
         }
-        EK[k] = EK[k] * 0.88 + Math.min(1, (en / NP) * 5) * 0.12;
+        EK[k] = EK[k] * 0.88 + Math.min(1, (en / activeNP) * 5) * 0.12;
         totalEnergy += EK[k];
 
         // Only draw plucked string harmonic overlay when actively vibrating
@@ -289,8 +293,8 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           cx.lineWidth = Math.max(1.6, sc * 2.8);
           cx.beginPath();
           cx.moveTo(0, y0);
-          for (let j = 1; j < NP; j++) {
-            cx.lineTo((W * j) / (NP - 1), y0 + u[j]);
+          for (let j = 1; j < activeNP; j++) {
+            cx.lineTo((W * j) / (activeNP - 1), y0 + u[j]);
           }
           cx.stroke();
           cx.restore();
@@ -339,7 +343,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           if (it.t === 'b') {
             const m = Math.sin(T * 0.7) * 0.25 + px * 0.6;
             const od = ix - (NB - 1) / 2;
-            const wob = U[it.k][45] * 0.25;
+            const wob = U[it.k][Math.floor(activeNP / 2)] * 0.25;
             it.el.style.transform = `translate3d(${it.p * 16}%, 0, 0)`;
             it.o.style.transform = `translate3d(${
               m * od * 10 * sc
@@ -436,7 +440,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       id="top"
       role="region"
       aria-labelledby="hero-heading"
-      className="stage-3d-home relative w-full max-w-full min-h-[calc(100vh-74px)] flex flex-col justify-between bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pb-24 md:pb-12 overflow-hidden select-none transition-colors"
+      className="stage-3d-home relative w-full max-w-full min-h-[calc(100vh-74px)] flex flex-col justify-between bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pb-24 md:pb-12 overflow-hidden select-none transition-colors"
     >
       {isAdminLoggedIn && (
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 flex justify-end relative z-30">
@@ -457,7 +461,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       <div
         ref={motionStageRef}
         aria-label={config.siteName}
-        className="relative w-full min-h-[280px] sm:min-h-[400px] lg:min-h-[450px] grid place-items-center overflow-hidden pt-2 pb-4"
+        className="relative w-full min-h-[235px] sm:min-h-[390px] lg:min-h-[440px] grid place-items-center overflow-hidden pt-1 sm:pt-2 pb-3 sm:pb-4"
       >
         {/* Shared SVG Gradient Definition for the 5 Calm-Sea Staff Lines (#BF1C2C & #C29B53) */}
         <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
@@ -547,67 +551,73 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               ))}
             </div>
 
-            {Array.from({ length: NB }).map((_, i) => {
-              const aPct = `${(i * 100) / NB}%`;
-              const bPct = `${100 - ((i + 1) * 100) / NB + 0.3}%`;
-              return (
-                <div
-                  key={i}
-                  ref={(el) => {
-                    bandOuterRefs.current[i] = el;
-                  }}
-                  style={{
-                    clipPath: `inset(${aPct} 0 ${bPct} 0)`,
-                  }}
-                  className="absolute inset-0 will-change-transform z-10"
-                >
-                  <i
+            <div className="absolute inset-0 z-10 pointer-events-none hero-logo-breathe">
+              {Array.from({ length: NB }).map((_, i) => {
+                const aPct = `${(i * 100) / NB}%`;
+                const bPct = `${100 - ((i + 1) * 100) / NB + 0.3}%`;
+                return (
+                  <div
+                    key={i}
                     ref={(el) => {
-                      bandInnerRefs.current[i] = el;
+                      bandOuterRefs.current[i] = el;
                     }}
                     style={{
-                      WebkitMask: `${CHANG_WORDMARK_MASK} center / 100% 100% no-repeat`,
-                      mask: `${CHANG_WORDMARK_MASK} center / 100% 100% no-repeat`,
-                      opacity: 0,
+                      clipPath: `inset(${aPct} 0 ${bPct} 0)`,
                     }}
-                    className="absolute inset-0 block bg-[#141414] dark:bg-[#f5f0ea]"
-                  />
-                </div>
-              );
-            })}
-
-            {/* Left Musical Note (.p.nl) */}
-            <div
-              ref={nlOuterRef}
-              className="absolute inset-0 will-change-transform z-10"
-            >
-              <i
-                ref={nlInnerRef}
-                style={{
-                  WebkitMask: `${CHANG_LEFT_NOTE_MASK} center / 100% 100% no-repeat`,
-                  mask: `${CHANG_LEFT_NOTE_MASK} center / 100% 100% no-repeat`,
-                  transformOrigin: '15% 90%',
-                  opacity: 0,
-                }}
-                className="absolute inset-0 block bg-[#141414] dark:bg-[#f5f0ea]"
-              />
+                    className="absolute inset-0 will-change-transform"
+                  >
+                    <i
+                      ref={(el) => {
+                        bandInnerRefs.current[i] = el;
+                      }}
+                      style={{
+                        WebkitMask: `${CHANG_WORDMARK_MASK} center / 100% 100% no-repeat`,
+                        mask: `${CHANG_WORDMARK_MASK} center / 100% 100% no-repeat`,
+                        opacity: 0,
+                      }}
+                      className="absolute inset-0 block bg-[#141414] dark:bg-[#f5f0ea]"
+                    />
+                  </div>
+                );
+              })}
             </div>
 
-            {/* Right Musical Note (.p.nr) */}
-            <div
-              ref={nrOuterRef}
-              className="absolute inset-0 will-change-transform z-10"
-            >
-              <i
-                ref={nrInnerRef}
-                style={{
-                  WebkitMask: `${CHANG_RIGHT_NOTE_MASK} center / 100% 100% no-repeat`,
-                  mask: `${CHANG_RIGHT_NOTE_MASK} center / 100% 100% no-repeat`,
-                  transformOrigin: '85% 90%',
-                  opacity: 0,
-                }}
-                className="absolute inset-0 block bg-[#141414] dark:bg-[#f5f0ea]"
-              />
+            {/* Left Musical Note (.p.nl) — continuous gentle float */}
+            <div className="absolute inset-0 z-10 pointer-events-none hero-note-float-left">
+              <div
+                ref={nlOuterRef}
+                className="absolute inset-0 will-change-transform"
+              >
+                <i
+                  ref={nlInnerRef}
+                  style={{
+                    WebkitMask: `${CHANG_LEFT_NOTE_MASK} center / 100% 100% no-repeat`,
+                    mask: `${CHANG_LEFT_NOTE_MASK} center / 100% 100% no-repeat`,
+                    transformOrigin: '15% 90%',
+                    opacity: 0,
+                  }}
+                  className="absolute inset-0 block bg-[#141414] dark:bg-[#f5f0ea]"
+                />
+              </div>
+            </div>
+
+            {/* Right Musical Note (.p.nr) — continuous gentle float */}
+            <div className="absolute inset-0 z-10 pointer-events-none hero-note-float-right">
+              <div
+                ref={nrOuterRef}
+                className="absolute inset-0 will-change-transform"
+              >
+                <i
+                  ref={nrInnerRef}
+                  style={{
+                    WebkitMask: `${CHANG_RIGHT_NOTE_MASK} center / 100% 100% no-repeat`,
+                    mask: `${CHANG_RIGHT_NOTE_MASK} center / 100% 100% no-repeat`,
+                    transformOrigin: '85% 90%',
+                    opacity: 0,
+                  }}
+                  className="absolute inset-0 block bg-[#141414] dark:bg-[#f5f0ea]"
+                />
+              </div>
             </div>
           </div>
 
@@ -621,11 +631,11 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           >
             <h1
               id="hero-heading"
-              className="font-black text-[clamp(26px,5.5vw,60px)] leading-[1.18] tracking-[-0.02em] text-[#141414] dark:text-[#f5f0ea]"
+              className="font-black text-[clamp(25px,5.8vw,60px)] leading-[1.35] sm:leading-[1.22] text-[#141414] dark:text-[#f5f0ea]"
             >
               {heroCMS.mainTitle || 'آموزشگاه موسیقی'}
             </h1>
-            <p className="font-display flex items-center justify-center gap-3.5 font-bold text-[clamp(13px,2vw,21px)] leading-relaxed text-[#141414] dark:text-[#f5f0ea] max-w-2xl px-2">
+            <p className="font-display flex items-center justify-center gap-3.5 font-bold text-[clamp(13px,2vw,21px)] leading-[1.72] sm:leading-relaxed text-[#141414] dark:text-[#f5f0ea] max-w-2xl px-3">
               <b className="hidden sm:inline-block shrink-0 w-[clamp(24px,4.5vw,56px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858]" />
               <span>{heroCMS.topBadge || 'خرمشهر و آبادان · نزدیک به نیم‌قرن آموزش موسیقی'}</span>
               <b className="hidden sm:inline-block shrink-0 w-[clamp(24px,4.5vw,56px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858]" />
@@ -642,16 +652,16 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           3) Quiet Secondary Hall Links
           ========================================================================= */}
       <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex flex-col gap-5 sm:gap-6">
-        {/* 1) Framed Branch Selection Box */}
+        {/* 1) Framed Branch Selection Box — Compact Horizontal Segmented Control on Mobile */}
         <div
-          className={`rounded-3xl bg-white/95 dark:bg-[#141110]/95 border-2 border-[#141414]/15 dark:border-white/15 p-3 sm:p-4 shadow-[0_14px_38px_-18px_rgba(20,20,20,0.14)] hero-reveal-base ${
+          className={`rounded-3xl bg-white/95 dark:bg-[#141110]/95 border-2 border-[#141414]/15 dark:border-white/15 p-2.5 sm:p-4 shadow-[0_14px_38px_-18px_rgba(20,20,20,0.14)] hero-reveal-base ${
             isVisible ? 'hero-reveal-active' : ''
           }`}
           style={{ transitionDelay: '0.1s' }}
           role="region"
           aria-label="انتخاب شعبه در صفحه اصلی"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3">
             {branchCards.map((branch) => {
               const isActive = activeBranch === branch.id;
               return (
@@ -660,10 +670,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                   type="button"
                   onClick={() => setActiveBranch(branch.id)}
                   aria-pressed={isActive}
-                  className={`relative rounded-2xl p-4 sm:p-5 text-right transition-colors cursor-pointer overflow-hidden flex flex-col justify-between gap-2 ${
+                  className={`relative rounded-2xl p-3 sm:p-5 text-right transition-transform active:scale-[0.98] cursor-pointer overflow-hidden flex flex-col justify-between gap-1.5 sm:gap-2 min-h-[54px] ${
                     isActive
                       ? 'text-white'
-                      : 'bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]'
+                      : 'bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C]'
                   }`}
                 >
                   {isActive && (
@@ -674,39 +684,49 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                     />
                   )}
 
-                  <div className="relative z-10 flex items-center justify-between gap-2 w-full">
-                    <span className="flex items-center gap-2 text-[19px] sm:text-[22px] font-black tracking-tight">
+                  <div className="relative z-10 flex items-center justify-between gap-1.5 w-full">
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[15px] sm:text-[22px] font-black leading-tight">
                       <MapPin
-                        className={`w-5 h-5 shrink-0 ${
+                        className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${
                           isActive ? 'text-[#E5C787]' : 'text-[#BF1C2C] dark:text-[#E04858]'
                         }`}
                       />
                       <span>{branch.title}</span>
                     </span>
                     {isActive ? (
-                      <CheckCircle2 className="w-5 h-5 text-[#E5C787] shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#E5C787] shrink-0" />
                     ) : (
-                      <span className="text-[11px] font-bold text-[#5C534B] dark:text-[#B8B0A6]">
+                      <span className="hidden sm:inline text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6]">
                         انتخاب شعبه
                       </span>
                     )}
                   </div>
 
+                  {/* Mobile Compact Count */}
+                  <div
+                    className={`sm:hidden relative z-10 text-[11.5px] font-bold tabular-nums ${
+                      isActive ? 'text-[#E5C787]' : 'text-[#525250] dark:text-[#B8B0A6]'
+                    }`}
+                  >
+                    {branch.coursesCount.toLocaleString('fa-IR')} دوره · {branch.teachersCount.toLocaleString('fa-IR')} استاد
+                  </div>
+
+                  {/* Desktop/Tablet Full Card Metadata */}
                   <p
-                    className={`relative z-10 text-[12px] sm:text-[13px] truncate ${
+                    className={`hidden sm:block relative z-10 text-[13px] line-clamp-2 leading-snug ${
                       isActive
                         ? 'text-white/90'
-                        : 'text-[#5C534B] dark:text-[#B8B0A6]'
+                        : 'text-[#525250] dark:text-[#B8B0A6]'
                     }`}
                   >
                     {branch.address}
                   </p>
 
                   <div
-                    className={`relative z-10 flex items-center gap-3 text-[11.5px] font-bold tabular-nums pt-1 ${
+                    className={`hidden sm:flex relative z-10 items-center gap-3 text-[12px] font-bold tabular-nums pt-1 ${
                       isActive
                         ? 'text-[#E5C787]'
-                        : 'text-[#5C534B] dark:text-[#B8B0A6]'
+                        : 'text-[#525250] dark:text-[#B8B0A6]'
                     }`}
                   >
                     <span>{branch.coursesCount.toLocaleString('fa-IR')} دوره آموزشی</span>
@@ -716,6 +736,17 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 </button>
               );
             })}
+          </div>
+
+          {/* Mobile Active Branch Full Address Strip (no awkward ellipsis!) */}
+          <div className="sm:hidden mt-2.5 pt-2.5 px-2 border-t border-[#ECEBE8] dark:border-white/10 flex items-start gap-1.5 text-[12px] text-[#525250] dark:text-[#B8B0A6] leading-snug">
+            <MapPin className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858] shrink-0 mt-0.5" />
+            <span>
+              <strong className="text-[#141414] dark:text-[#f5f0ea]">{activeBranchTitle}:</strong>{' '}
+              {activeBranch === 'abadan'
+                ? config.branches.abadan.address
+                : config.branches.khorramshahr.address}
+            </span>
           </div>
         </div>
 
@@ -731,7 +762,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={(e) => handlePortalClick(e, 'courses')}
-              className="group p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.08)] cursor-pointer text-right"
+              className="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex items-center justify-between gap-3 sm:gap-4 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_8px_24px_-12px_rgba(20,20,20,0.08)] cursor-pointer text-right"
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="w-11 h-11 rounded-xl bg-[#BF1C2C]/10 dark:bg-[#E04858]/15 text-[#BF1C2C] dark:text-[#E04858] group-hover:bg-[#BF1C2C] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
@@ -742,11 +773,11 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                     <span className="text-[17px] sm:text-[18px] font-black text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors">
                       سازها و دوره‌ها
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#FBF9F6] dark:bg-white/5 border border-[#E5DDD2] dark:border-white/10 text-[11px] font-bold text-[#5C534B] dark:text-[#B8B0A6]">
+                    <span className="px-2 py-0.5 rounded-md bg-[#FCFCFB] dark:bg-white/5 border border-[#ECEBE8] dark:border-white/10 text-[11.5px] font-bold text-[#525250] dark:text-[#B8B0A6]">
                       دو شعبه
                     </span>
                   </div>
-                  <p className="text-[12.5px] text-[#5C534B] dark:text-[#B8B0A6] mt-0.5 truncate tabular-nums">
+                  <p className="text-[12.5px] text-[#525250] dark:text-[#B8B0A6] mt-0.5 leading-snug tabular-nums">
                     مشاهده {activeCourseCount.toLocaleString('fa-IR')} دوره فعال {activeBranchTitle}
                   </p>
                 </div>
@@ -758,7 +789,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={(e) => handlePortalClick(e, 'teachers')}
-              className="group p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.08)] cursor-pointer text-right"
+              className="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex items-center justify-between gap-3 sm:gap-4 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_8px_24px_-12px_rgba(20,20,20,0.08)] cursor-pointer text-right"
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="w-11 h-11 rounded-xl bg-[#BF1C2C]/10 dark:bg-[#E04858]/15 text-[#BF1C2C] dark:text-[#E04858] group-hover:bg-[#BF1C2C] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
@@ -769,11 +800,11 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                     <span className="text-[17px] sm:text-[18px] font-black text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors">
                       اساتید
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#FBF9F6] dark:bg-white/5 border border-[#E5DDD2] dark:border-white/10 text-[11px] font-bold text-[#5C534B] dark:text-[#B8B0A6]">
+                    <span className="px-2 py-0.5 rounded-md bg-[#FCFCFB] dark:bg-white/5 border border-[#ECEBE8] dark:border-white/10 text-[11.5px] font-bold text-[#525250] dark:text-[#B8B0A6]">
                       دو شعبه
                     </span>
                   </div>
-                  <p className="text-[12.5px] text-[#5C534B] dark:text-[#B8B0A6] mt-0.5 truncate tabular-nums">
+                  <p className="text-[12.5px] text-[#525250] dark:text-[#B8B0A6] mt-0.5 leading-snug tabular-nums">
                     آشنایی با {activeTeacherCount.toLocaleString('fa-IR')} استاد مستقر در {activeBranchTitle}
                   </p>
                 </div>
@@ -797,7 +828,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 key={item.id}
                 type="button"
                 onClick={(e) => handlePortalClick(e, item.id)}
-                className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{item.title}</span>

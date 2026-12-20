@@ -12,7 +12,7 @@ export const ProofStrip: React.FC = () => {
       : DEFAULT_PROOF_STATS;
 
   return (
-    <section className="bg-[#FBF9F6] dark:bg-[#0B0909] border-b border-[#E5DDD2] dark:border-white/10 py-10 sm:py-12 transition-colors">
+    <section className="bg-[#FCFCFB] dark:bg-[#0B0909] border-b border-[#ECEBE8] dark:border-white/10 py-10 sm:py-12 transition-colors">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {isAdminLoggedIn && (
           <div className="flex justify-end mb-4">
@@ -26,7 +26,7 @@ export const ProofStrip: React.FC = () => {
             </button>
           </div>
         )}
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-[#E5DDD2] dark:divide-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-[#ECEBE8] dark:divide-white/10">
           {stats.map((stat, idx) => (
             <div
               key={stat.id || idx}
@@ -38,7 +38,7 @@ export const ProofStrip: React.FC = () => {
               <h3 className="text-[19px] sm:text-[21px] font-black text-[#141414] dark:text-[#f5f0ea] leading-tight mb-2">
                 {stat.title}
               </h3>
-              <p className="text-[14px] sm:text-[15px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+              <p className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
                 {stat.desc}
               </p>
             </div>

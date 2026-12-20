@@ -369,7 +369,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md"
       dir="rtl"
     >
-      <div className="w-full max-w-[1320px] bg-[#FBF9F6] dark:bg-[#120F0E] border border-[#E5DDD2] dark:border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh] text-[#141414] dark:text-[#f5f0ea]">
+      <div className="w-full max-w-[1320px] bg-[#FCFCFB] dark:bg-[#120F0E] border border-[#ECEBE8] dark:border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh] text-[#141414] dark:text-[#f5f0ea]">
         {/* Top WordPress-Style Admin Header */}
         <div className="px-5 py-3.5 bg-[#141414] text-white border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
@@ -449,10 +449,10 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             <h3 className="text-xl font-black text-[#141414] dark:text-white mb-2">
               ورود به پیشخوان مدیریت سایت (CMS)
             </h3>
-            <p className="text-[13px] text-[#5C534B] dark:text-[#B8B0A6] mb-6 leading-relaxed">
+            <p className="text-[13px] text-[#525250] dark:text-[#B8B0A6] mb-6 leading-relaxed">
               کارفرمای گرامی، برای ویرایش سازها و دوره‌های شعبه خرمشهر و آبادان، اساتید، عکس‌ها و تمامی متون سایت، رمز مدیریت را وارد فرمایید.
               <br />
-              <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded bg-[#E5DDD2]/60 dark:bg-white/10 text-[#141414] dark:text-[#E5C787] font-mono text-[12px]">
+              <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded bg-[#ECEBE8]/60 dark:bg-white/10 text-[#141414] dark:text-[#E5C787] font-mono text-[12px]">
                 رمز پیش‌فرض: chang1403
               </span>
             </p>
@@ -463,7 +463,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
                 placeholder="رمز عبور مدیریت (chang1403)"
-                className="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-black/40 border border-[#E5DDD2] dark:border-white/15 text-[#141414] dark:text-white text-center font-mono text-sm focus:outline-none focus:border-[#BF1C2C]"
+                className="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/15 text-[#141414] dark:text-white text-center font-mono text-sm focus:outline-none focus:border-[#BF1C2C]"
                 autoFocus
               />
               {authError && (
@@ -493,7 +493,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
           /* ================= AUTHENTICATED WORDPRESS CMS LAYOUT ================= */
           <div className="flex flex-col lg:flex-row flex-1 overflow-hidden">
             {/* Right Sidebar Navigation (WordPress Admin Menu) */}
-            <aside className="lg:w-64 bg-white dark:bg-[#181413] border-b lg:border-b-0 lg:border-l border-[#E5DDD2] dark:border-white/10 flex lg:flex-col overflow-x-auto lg:overflow-y-auto shrink-0 p-2.5 gap-1 scrollbar-none">
+            <aside className="lg:w-64 bg-white dark:bg-[#181413] border-b lg:border-b-0 lg:border-l border-[#ECEBE8] dark:border-white/10 flex lg:flex-col overflow-x-auto lg:overflow-y-auto shrink-0 p-2.5 gap-1 scrollbar-none">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
@@ -509,7 +509,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-[12.5px] font-bold whitespace-nowrap transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#BF1C2C] text-white shadow-sm'
-                        : 'text-[#141414] dark:text-[#D5CFC7] hover:bg-[#FBF9F6] dark:hover:bg-white/5'
+                        : 'text-[#141414] dark:text-[#D5CFC7] hover:bg-[#FCFCFB] dark:hover:bg-white/5'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -521,7 +521,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums ${
                           isActive
                             ? 'bg-black/25 text-white'
-                            : 'bg-[#E5DDD2]/70 dark:bg-white/10 text-[#5C534B] dark:text-white/70'
+                            : 'bg-[#ECEBE8]/70 dark:bg-white/10 text-[#525250] dark:text-white/70'
                         }`}
                       >
                         {item.badge}
@@ -537,7 +537,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* ================= TAB 1: OVERVIEW ================= */}
               {activeTab === 'overview' && (
                 <div className="space-y-6">
-                  <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                       <span className="text-[11px] font-bold text-[#BF1C2C]">
                         سیستم مدیریت محتوای اختصاصی (WordPress-Style CMS)
@@ -545,7 +545,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       <h3 className="text-xl font-black text-[#141414] dark:text-white mt-0.5">
                         خوش آمدید؛ کل وب‌سایت چنگ در اختیار شماست
                       </h3>
-                      <p className="text-[13px] text-[#5C534B] dark:text-[#B8B0A6] mt-1">
+                      <p className="text-[13px] text-[#525250] dark:text-[#B8B0A6] mt-1">
                         هر بخش از سایت را که مایلید انتخاب کنید، متن‌ها، عکس‌ها، شهریه‌ها، دوره‌های شعبه خرمشهر و آبادان یا اساتید را ویرایش کنید و دکمه «ذخیره و انتشار تغییرات» را بزنید.
                       </p>
                     </div>
@@ -569,8 +569,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
                   {/* Quick Stats Cards */}
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="p-4 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10">
-                      <span className="text-xs text-[#5C534B] dark:text-[#B8B0A6]">دوره‌های شعبه خرمشهر</span>
+                    <div className="p-4 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10">
+                      <span className="text-xs text-[#525250] dark:text-[#B8B0A6]">دوره‌های شعبه خرمشهر</span>
                       <div className="text-2xl font-black text-[#141414] dark:text-white mt-1">
                         {draftConfig.courses.filter((c) => !c.branch || c.branch === 'khorramshahr' || c.branch === 'both').length} دوره
                       </div>
@@ -586,8 +586,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       </button>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10">
-                      <span className="text-xs text-[#5C534B] dark:text-[#B8B0A6]">دوره‌های شعبه آبادان</span>
+                    <div className="p-4 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10">
+                      <span className="text-xs text-[#525250] dark:text-[#B8B0A6]">دوره‌های شعبه آبادان</span>
                       <div className="text-2xl font-black text-[#141414] dark:text-white mt-1">
                         {draftConfig.courses.filter((c) => c.branch === 'abadan' || c.branch === 'both').length} دوره
                       </div>
@@ -603,8 +603,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       </button>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10">
-                      <span className="text-xs text-[#5C534B] dark:text-[#B8B0A6]">کل اساتید دو شعبه</span>
+                    <div className="p-4 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10">
+                      <span className="text-xs text-[#525250] dark:text-[#B8B0A6]">کل اساتید دو شعبه</span>
                       <div className="text-2xl font-black text-[#141414] dark:text-white mt-1">
                         {draftConfig.teachers.length} استاد
                       </div>
@@ -617,8 +617,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       </button>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10">
-                      <span className="text-xs text-[#5C534B] dark:text-[#B8B0A6]">ثبت‌نام‌ها و تعیین سطح</span>
+                    <div className="p-4 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10">
+                      <span className="text-xs text-[#525250] dark:text-[#B8B0A6]">ثبت‌نام‌ها و تعیین سطح</span>
                       <div className="text-2xl font-black text-[#BF1C2C] mt-1">
                         {leads.length + payments.length} مورد
                       </div>
@@ -645,7 +645,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               key={item.id}
                               type="button"
                               onClick={() => setActiveTab(item.id)}
-                              className="p-4 rounded-xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] text-right flex items-center justify-between transition-all cursor-pointer group"
+                              className="p-4 rounded-xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] text-right flex items-center justify-between transition-all cursor-pointer group"
                             >
                               <div className="flex items-center gap-3">
                                 <div className="w-9 h-9 rounded-lg bg-[#BF1C2C]/10 text-[#BF1C2C] flex items-center justify-center group-hover:bg-[#BF1C2C] group-hover:text-white transition-colors">
@@ -653,7 +653,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 </div>
                                 <span className="text-[13px] font-bold">{item.label}</span>
                               </div>
-                              <Edit3 className="w-4 h-4 text-[#5C534B] group-hover:text-[#BF1C2C]" />
+                              <Edit3 className="w-4 h-4 text-[#525250] group-hover:text-[#BF1C2C]" />
                             </button>
                           );
                         })}
@@ -665,8 +665,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* ================= TAB 2: GENERAL, BRANCHES & PRICING ================= */}
               {activeTab === 'general' && (
                 <form onSubmit={handleSaveAll} className="space-y-6">
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
-                    <h3 className="text-base font-black text-[#BF1C2C] border-b border-[#E5DDD2] dark:border-white/10 pb-2.5">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
+                    <h3 className="text-base font-black text-[#BF1C2C] border-b border-[#ECEBE8] dark:border-white/10 pb-2.5">
                       ۱. هویت برند، تلفن تماس و ساعات کاری
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -676,7 +676,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           type="text"
                           value={draftConfig.siteName}
                           onChange={(e) => setDraftConfig({ ...draftConfig, siteName: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div>
@@ -685,7 +685,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           type="text"
                           value={draftConfig.slogan}
                           onChange={(e) => setDraftConfig({ ...draftConfig, slogan: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div>
@@ -694,7 +694,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           type="text"
                           value={draftConfig.phone}
                           onChange={(e) => setDraftConfig({ ...draftConfig, phone: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-mono dir-ltr text-left"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono dir-ltr text-left"
                         />
                       </div>
                       <div>
@@ -703,7 +703,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           type="text"
                           value={draftConfig.phoneDisplay}
                           onChange={(e) => setDraftConfig({ ...draftConfig, phoneDisplay: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div className="sm:col-span-2">
@@ -712,7 +712,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           type="text"
                           value={draftConfig.workingHours}
                           onChange={(e) => setDraftConfig({ ...draftConfig, workingHours: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                     </div>
@@ -720,7 +720,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
                   {/* Branches */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-3.5">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-3.5">
                       <h4 className="text-sm font-black text-[#BF1C2C] flex items-center gap-1.5">
                         <MapPin className="w-4 h-4" />
                         <span>مشخصات شعبه خرمشهر (مرکزی)</span>
@@ -739,7 +739,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div>
@@ -756,7 +756,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div>
@@ -781,12 +781,12 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-mono dir-ltr text-left"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono dir-ltr text-left"
                         />
                       </div>
                     </div>
 
-                    <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-3.5">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-3.5">
                       <h4 className="text-sm font-black text-[#BF1C2C] flex items-center gap-1.5">
                         <MapPin className="w-4 h-4" />
                         <span>مشخصات شعبه آبادان</span>
@@ -805,7 +805,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div>
@@ -822,7 +822,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div>
@@ -847,14 +847,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-mono dir-ltr text-left"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono dir-ltr text-left"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Pricing & Security */}
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h4 className="text-sm font-black text-[#BF1C2C]">تعرفه‌های پایه و رمز عبور پنل</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
@@ -871,7 +871,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-mono"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono"
                         />
                       </div>
                       <div>
@@ -888,7 +888,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-mono"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono"
                         />
                       </div>
                       <div>
@@ -897,7 +897,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           type="text"
                           value={draftConfig.adminPassword || 'chang1403'}
                           onChange={(e) => setDraftConfig({ ...draftConfig, adminPassword: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-mono dir-ltr text-left"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono dir-ltr text-left"
                         />
                       </div>
                     </div>
@@ -908,7 +908,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* ================= TAB 3: HERO & PORTAL CARDS ================= */}
               {activeTab === 'hero' && (
                 <div className="space-y-6">
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       ویرایش هدر موشن و دکمه‌های صفحه اول (Hero)
                     </h3>
@@ -924,7 +924,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               heroCMS: { ...draftConfig.heroCMS, mainTitle: e.target.value },
                             })
                           }
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div>
@@ -938,7 +938,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               heroCMS: { ...draftConfig.heroCMS, topBadge: e.target.value },
                             })
                           }
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div>
@@ -952,7 +952,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               heroCMS: { ...draftConfig.heroCMS, secondaryCtaText: e.target.value },
                             })
                           }
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                       <div>
@@ -966,14 +966,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               heroCMS: { ...draftConfig.heroCMS, primaryCtaText: e.target.value },
                             })
                           }
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* 6 Portal Cards Editor */}
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h4 className="text-sm font-black text-[#BF1C2C]">
                       ویرایش ۶ کارت دسترسی سریع پایین صفحه اول
                     </h4>
@@ -981,7 +981,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       {draftConfig.heroCMS.portalCards.map((card, idx) => (
                         <div
                           key={card.id || idx}
-                          className="p-4 rounded-xl bg-[#FBF9F6] dark:bg-black/25 border border-[#E5DDD2] dark:border-white/10 space-y-2.5"
+                          className="p-4 rounded-xl bg-[#FCFCFB] dark:bg-black/25 border border-[#ECEBE8] dark:border-white/10 space-y-2.5"
                         >
                           <div className="text-xs font-black text-[#BF1C2C]">
                             کارت شماره {card.num}
@@ -999,7 +999,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   heroCMS: { ...draftConfig.heroCMS, portalCards: updated },
                                 });
                               }}
-                              className="w-full px-3 py-2 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                              className="w-full px-3 py-2 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/15 text-xs"
                             />
                           </div>
                           <div>
@@ -1015,7 +1015,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   heroCMS: { ...draftConfig.heroCMS, portalCards: updated },
                                 });
                               }}
-                              className="w-full px-3 py-2 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                              className="w-full px-3 py-2 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/15 text-xs"
                             />
                           </div>
                           <div>
@@ -1031,7 +1031,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   heroCMS: { ...draftConfig.heroCMS, portalCards: updated },
                                 });
                               }}
-                              className="w-full px-3 py-2 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                              className="w-full px-3 py-2 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/15 text-xs"
                             />
                           </div>
                         </div>
@@ -1045,7 +1045,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {activeTab === 'courses' && (
                 <div className="space-y-6">
                   {/* Section Texts */}
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       تنظیمات سرصفحه بخش سازها و دوره‌ها (شعبه خرمشهر و آبادان)
                     </h3>
@@ -1061,7 +1061,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               coursesCMS: { ...draftConfig.coursesCMS, titleLine1: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                       <div>
@@ -1075,7 +1075,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               coursesCMS: { ...draftConfig.coursesCMS, titleAccent: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                       <div>
@@ -1089,7 +1089,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               coursesCMS: { ...draftConfig.coursesCMS, khorramshahrBio: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                       <div>
@@ -1103,7 +1103,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               coursesCMS: { ...draftConfig.coursesCMS, abadanBio: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                     </div>
@@ -1112,14 +1112,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   {/* Course Editor Modal/Card if editingCourse is active */}
                   {editingCourse ? (
                     <div className="p-6 rounded-2xl bg-white dark:bg-[#181413] border-2 border-[#BF1C2C] space-y-5 shadow-lg">
-                      <div className="flex items-center justify-between border-b border-[#E5DDD2] dark:border-white/10 pb-3">
+                      <div className="flex items-center justify-between border-b border-[#ECEBE8] dark:border-white/10 pb-3">
                         <h4 className="text-base font-black text-[#BF1C2C]">
                           ویرایش / افزودن دوره آموزشی: {editingCourse.title}
                         </h4>
                         <button
                           type="button"
                           onClick={() => setEditingCourse(null)}
-                          className="text-xs font-bold text-[#5C534B] hover:text-[#141414] cursor-pointer"
+                          className="text-xs font-bold text-[#525250] hover:text-[#141414] cursor-pointer"
                         >
                           انصراف و بازگشت به لیست
                         </button>
@@ -1132,7 +1132,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="text"
                             value={editingCourse.title}
                             onChange={(e) => setEditingCourse({ ...editingCourse, title: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-bold"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-bold"
                           />
                         </div>
 
@@ -1146,7 +1146,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 branch: e.target.value as BranchId | 'both',
                               })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-bold"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-bold"
                           >
                             <option value="khorramshahr">فقط شعبه خرمشهر</option>
                             <option value="abadan">فقط شعبه آبادان</option>
@@ -1164,7 +1164,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 instrumentType: e.target.value as any,
                               })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm"
                           >
                             <option value="keyboard">پیانو و کیبورد</option>
                             <option value="string">تار، سه‌تار، سنتور و عود</option>
@@ -1182,7 +1182,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="text"
                             value={editingCourse.instructorName || ''}
                             onChange={(e) => setEditingCourse({ ...editingCourse, instructorName: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
 
@@ -1192,7 +1192,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="text"
                             value={editingCourse.branchSchedule || ''}
                             onChange={(e) => setEditingCourse({ ...editingCourse, branchSchedule: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
 
@@ -1202,7 +1202,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="text"
                             value={editingCourse.category}
                             onChange={(e) => setEditingCourse({ ...editingCourse, category: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
 
@@ -1214,7 +1214,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             onChange={(e) =>
                               setEditingCourse({ ...editingCourse, tuitionFee: Number(e.target.value) || 0 })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs font-mono"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs font-mono"
                           />
                         </div>
 
@@ -1226,7 +1226,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             onChange={(e) =>
                               setEditingCourse({ ...editingCourse, sessionCount: Number(e.target.value) || 8 })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs font-mono"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs font-mono"
                           />
                         </div>
 
@@ -1242,7 +1242,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 ageGroup: e.target.value,
                               })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
 
@@ -1258,7 +1258,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 description: e.target.value,
                               })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
 
@@ -1269,7 +1269,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               type="text"
                               value={editingCourse.image || ''}
                               onChange={(e) => setEditingCourse({ ...editingCourse, image: e.target.value })}
-                              className="flex-1 px-2.5 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs dir-ltr"
+                              className="flex-1 px-2.5 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs dir-ltr"
                             />
                             <label className="px-3 py-2 rounded-xl bg-[#141414] text-[#E5C787] text-xs font-bold cursor-pointer shrink-0 flex items-center gap-1">
                               <Upload className="w-3.5 h-3.5" />
@@ -1289,11 +1289,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex justify-end gap-2 pt-3 border-t border-[#E5DDD2] dark:border-white/10">
+                      <div className="flex justify-end gap-2 pt-3 border-t border-[#ECEBE8] dark:border-white/10">
                         <button
                           type="button"
                           onClick={() => setEditingCourse(null)}
-                          className="px-4 py-2.5 rounded-xl border border-[#E5DDD2] text-xs font-bold cursor-pointer"
+                          className="px-4 py-2.5 rounded-xl border border-[#ECEBE8] text-xs font-bold cursor-pointer"
                         >
                           انصراف
                         </button>
@@ -1308,7 +1308,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     </div>
                   ) : (
                     /* Course List with Branch Filter & Add Buttons */
-                    <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
                           <button
@@ -1317,7 +1317,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
                               courseBranchFilter === 'all'
                                 ? 'bg-[#141414] text-white'
-                                : 'bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/10'
+                                : 'bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/10'
                             }`}
                           >
                             همه دوره‌ها ({draftConfig.courses.length})
@@ -1328,7 +1328,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
                               courseBranchFilter === 'khorramshahr'
                                 ? 'bg-[#BF1C2C] text-white'
-                                : 'bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/10'
+                                : 'bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/10'
                             }`}
                           >
                             شعبه خرمشهر
@@ -1339,7 +1339,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
                               courseBranchFilter === 'abadan'
                                 ? 'bg-[#BF1C2C] text-white'
-                                : 'bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/10'
+                                : 'bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/10'
                             }`}
                           >
                             شعبه آبادان
@@ -1370,12 +1370,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         {filteredAdminCourses.map((course) => (
                           <div
                             key={course.id}
-                            className="p-4 rounded-xl bg-[#FBF9F6] dark:bg-black/25 border border-[#E5DDD2] dark:border-white/10 flex items-center justify-between gap-3"
+                            className="p-4 rounded-xl bg-[#FCFCFB] dark:bg-black/25 border border-[#ECEBE8] dark:border-white/10 flex items-center justify-between gap-3"
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <img
                                 src={course.image || '/images/course-piano.jpg'}
                                 alt={course.title}
+                                width={56}
+                                height={56}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-14 h-14 rounded-xl object-cover shrink-0 bg-black"
                               />
                               <div className="min-w-0">
@@ -1387,12 +1391,12 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                       ? 'هر دو شعبه'
                                       : 'شعبه خرمشهر'}
                                   </span>
-                                  <span className="text-[11px] text-[#5C534B] font-mono">
+                                  <span className="text-[11px] text-[#525250] font-mono">
                                     {(course.tuitionFee || 2450000).toLocaleString('fa-IR')} تومان
                                   </span>
                                 </div>
                                 <h5 className="text-sm font-black truncate">{course.title}</h5>
-                                <p className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6] truncate">
+                                <p className="text-[11px] text-[#525250] dark:text-[#B8B0A6] truncate">
                                   {course.instructorName} · {course.branchSchedule}
                                 </p>
                               </div>
@@ -1402,7 +1406,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setEditingCourse(course)}
-                                className="p-2 rounded-lg bg-white dark:bg-white/10 border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-xs font-bold cursor-pointer"
+                                className="p-2 rounded-lg bg-white dark:bg-white/10 border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] text-xs font-bold cursor-pointer"
                                 title="ویرایش دوره"
                               >
                                 <Edit3 className="w-4 h-4 text-[#BF1C2C]" />
@@ -1410,7 +1414,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleDeleteCourseItem(course.id)}
-                                className="p-2 rounded-lg bg-white dark:bg-white/10 border border-[#E5DDD2] dark:border-white/15 hover:border-red-600 text-xs font-bold cursor-pointer"
+                                className="p-2 rounded-lg bg-white dark:bg-white/10 border border-[#ECEBE8] dark:border-white/15 hover:border-red-600 text-xs font-bold cursor-pointer"
                                 title="حذف دوره"
                               >
                                 <Trash2 className="w-4 h-4 text-red-600" />
@@ -1428,7 +1432,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {activeTab === 'teachers' && (
                 <div className="space-y-6">
                   {/* Section Texts */}
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       تنظیمات سرصفحه بخش اساتید (شعبه خرمشهر و آبادان)
                     </h3>
@@ -1444,7 +1448,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               teachersCMS: { ...draftConfig.teachersCMS, titleLine1: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                       <div>
@@ -1458,7 +1462,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               teachersCMS: { ...draftConfig.teachersCMS, titleAccent: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                       <div>
@@ -1472,7 +1476,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               teachersCMS: { ...draftConfig.teachersCMS, khorramshahrNote: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                       <div>
@@ -1486,7 +1490,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               teachersCMS: { ...draftConfig.teachersCMS, abadanNote: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                     </div>
@@ -1494,14 +1498,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
                   {editingTeacher ? (
                     <div className="p-6 rounded-2xl bg-white dark:bg-[#181413] border-2 border-[#BF1C2C] space-y-5 shadow-lg">
-                      <div className="flex items-center justify-between border-b border-[#E5DDD2] dark:border-white/10 pb-3">
+                      <div className="flex items-center justify-between border-b border-[#ECEBE8] dark:border-white/10 pb-3">
                         <h4 className="text-base font-black text-[#BF1C2C]">
                           ویرایش / افزودن استاد: {editingTeacher.name}
                         </h4>
                         <button
                           type="button"
                           onClick={() => setEditingTeacher(null)}
-                          className="text-xs font-bold text-[#5C534B] hover:text-[#141414] cursor-pointer"
+                          className="text-xs font-bold text-[#525250] hover:text-[#141414] cursor-pointer"
                         >
                           انصراف و بازگشت به لیست
                         </button>
@@ -1514,7 +1518,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="text"
                             value={editingTeacher.name}
                             onChange={(e) => setEditingTeacher({ ...editingTeacher, name: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-bold"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-bold"
                           />
                         </div>
 
@@ -1528,7 +1532,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 branch: e.target.value as BranchId | 'both',
                               })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-bold"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-bold"
                           >
                             <option value="khorramshahr">شعبه خرمشهر</option>
                             <option value="abadan">شعبه آبادان</option>
@@ -1547,7 +1551,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 experienceYears: Number(e.target.value) || 1,
                               })
                             }
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-sm font-mono"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono"
                           />
                         </div>
 
@@ -1557,7 +1561,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="text"
                             value={editingTeacher.role}
                             onChange={(e) => setEditingTeacher({ ...editingTeacher, role: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
 
@@ -1567,7 +1571,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="text"
                             value={editingTeacher.specialty}
                             onChange={(e) => setEditingTeacher({ ...editingTeacher, specialty: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
 
@@ -1577,7 +1581,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="text"
                             value={editingTeacher.attendanceDays || ''}
                             onChange={(e) => setEditingTeacher({ ...editingTeacher, attendanceDays: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
 
@@ -1587,7 +1591,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             type="text"
                             value={editingTeacher.education || ''}
                             onChange={(e) => setEditingTeacher({ ...editingTeacher, education: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
 
@@ -1598,7 +1602,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               type="text"
                               value={editingTeacher.image}
                               onChange={(e) => setEditingTeacher({ ...editingTeacher, image: e.target.value })}
-                              className="flex-1 px-2.5 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs dir-ltr"
+                              className="flex-1 px-2.5 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs dir-ltr"
                             />
                             <label className="px-3 py-2 rounded-xl bg-[#141414] text-[#E5C787] text-xs font-bold cursor-pointer shrink-0 flex items-center gap-1">
                               <Upload className="w-3.5 h-3.5" />
@@ -1623,16 +1627,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             rows={2}
                             value={editingTeacher.pedagogy || ''}
                             onChange={(e) => setEditingTeacher({ ...editingTeacher, pedagogy: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                           />
                         </div>
                       </div>
 
-                      <div className="flex justify-end gap-2 pt-3 border-t border-[#E5DDD2] dark:border-white/10">
+                      <div className="flex justify-end gap-2 pt-3 border-t border-[#ECEBE8] dark:border-white/10">
                         <button
                           type="button"
                           onClick={() => setEditingTeacher(null)}
-                          className="px-4 py-2.5 rounded-xl border border-[#E5DDD2] text-xs font-bold cursor-pointer"
+                          className="px-4 py-2.5 rounded-xl border border-[#ECEBE8] text-xs font-bold cursor-pointer"
                         >
                           انصراف
                         </button>
@@ -1646,7 +1650,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       </div>
                     </div>
                   ) : (
-                    <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
                           <button
@@ -1655,7 +1659,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
                               teacherBranchFilter === 'all'
                                 ? 'bg-[#141414] text-white'
-                                : 'bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/10'
+                                : 'bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/10'
                             }`}
                           >
                             همه اساتید ({draftConfig.teachers.length})
@@ -1666,7 +1670,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
                               teacherBranchFilter === 'khorramshahr'
                                 ? 'bg-[#BF1C2C] text-white'
-                                : 'bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/10'
+                                : 'bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/10'
                             }`}
                           >
                             اساتید شعبه خرمشهر
@@ -1677,7 +1681,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
                               teacherBranchFilter === 'abadan'
                                 ? 'bg-[#BF1C2C] text-white'
-                                : 'bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/10'
+                                : 'bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/10'
                             }`}
                           >
                             اساتید شعبه آبادان
@@ -1708,12 +1712,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         {filteredAdminTeachers.map((teacher) => (
                           <div
                             key={teacher.id}
-                            className="p-4 rounded-xl bg-[#FBF9F6] dark:bg-black/25 border border-[#E5DDD2] dark:border-white/10 flex items-center justify-between gap-3"
+                            className="p-4 rounded-xl bg-[#FCFCFB] dark:bg-black/25 border border-[#ECEBE8] dark:border-white/10 flex items-center justify-between gap-3"
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <img
                                 src={teacher.image}
                                 alt={teacher.name}
+                                width={56}
+                                height={56}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-14 h-14 rounded-xl object-cover shrink-0 bg-black"
                               />
                               <div className="min-w-0">
@@ -1725,12 +1733,12 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                       ? 'هر دو شعبه'
                                       : 'شعبه خرمشهر'}
                                   </span>
-                                  <span className="text-[11px] text-[#5C534B]">
+                                  <span className="text-[11px] text-[#525250]">
                                     {teacher.experienceYears} سال سابقه
                                   </span>
                                 </div>
                                 <h5 className="text-sm font-black truncate">{teacher.name}</h5>
-                                <p className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6] truncate">
+                                <p className="text-[11px] text-[#525250] dark:text-[#B8B0A6] truncate">
                                   {teacher.specialty} · {teacher.attendanceDays}
                                 </p>
                               </div>
@@ -1740,7 +1748,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setEditingTeacher(teacher)}
-                                className="p-2 rounded-lg bg-white dark:bg-white/10 border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-xs font-bold cursor-pointer"
+                                className="p-2 rounded-lg bg-white dark:bg-white/10 border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] text-xs font-bold cursor-pointer"
                                 title="ویرایش استاد"
                               >
                                 <Edit3 className="w-4 h-4 text-[#BF1C2C]" />
@@ -1748,7 +1756,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleDeleteTeacherItem(teacher.id)}
-                                className="p-2 rounded-lg bg-white dark:bg-white/10 border border-[#E5DDD2] dark:border-white/15 hover:border-red-600 text-xs font-bold cursor-pointer"
+                                className="p-2 rounded-lg bg-white dark:bg-white/10 border border-[#ECEBE8] dark:border-white/15 hover:border-red-600 text-xs font-bold cursor-pointer"
                                 title="حذف استاد"
                               >
                                 <Trash2 className="w-4 h-4 text-red-600" />
@@ -1765,7 +1773,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* ================= TAB 6: STORY, TIMELINE & MANIFESTO ================= */}
               {activeTab === 'story' && (
                 <div className="space-y-6">
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       ویرایش بخش پیشینه و تاریخچه آموزشگاه (Story)
                     </h3>
@@ -1781,7 +1789,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               storyCMS: { ...draftConfig.storyCMS, titleLine1: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                       <div>
@@ -1795,7 +1803,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               storyCMS: { ...draftConfig.storyCMS, titleAccent: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                       <div className="sm:col-span-2">
@@ -1809,7 +1817,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               storyCMS: { ...draftConfig.storyCMS, leadParagraph: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                       <div className="sm:col-span-2">
@@ -1823,19 +1831,19 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               storyCMS: { ...draftConfig.storyCMS, secondParagraph: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                         />
                       </div>
                     </div>
 
                     {/* Timeline Editor */}
-                    <div className="pt-4 border-t border-[#E5DDD2] dark:border-white/10 space-y-3">
+                    <div className="pt-4 border-t border-[#ECEBE8] dark:border-white/10 space-y-3">
                       <h4 className="text-xs font-black text-[#BF1C2C]">مراحل خط زمانی (Timeline):</h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {draftConfig.storyCMS.timeline.map((step, idx) => (
                           <div
                             key={step.id || idx}
-                            className="p-3.5 rounded-xl bg-[#FBF9F6] dark:bg-black/25 border border-[#E5DDD2] dark:border-white/10 space-y-2"
+                            className="p-3.5 rounded-xl bg-[#FCFCFB] dark:bg-black/25 border border-[#ECEBE8] dark:border-white/10 space-y-2"
                           >
                             <div className="flex gap-2">
                               <input
@@ -1850,7 +1858,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   });
                                 }}
                                 placeholder="سال"
-                                className="w-24 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs font-bold"
+                                className="w-24 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs font-bold"
                               />
                               <input
                                 type="text"
@@ -1864,7 +1872,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   });
                                 }}
                                 placeholder="عنوان"
-                                className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs font-bold"
+                                className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs font-bold"
                               />
                             </div>
                             <textarea
@@ -1878,7 +1886,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   storyCMS: { ...draftConfig.storyCMS, timeline: updated },
                                 });
                               }}
-                              className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs"
+                              className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
                             />
                           </div>
                         ))}
@@ -1887,7 +1895,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   </div>
 
                   {/* Manifesto Editor */}
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       ویرایش منشور آموزشی چنگ (Manifesto)
                     </h3>
@@ -1902,7 +1910,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             manifestoCMS: { ...draftConfig.manifestoCMS, leadQuote: e.target.value },
                           })
                         }
-                        className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] dark:border-white/15 text-xs font-bold"
+                        className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs font-bold"
                       />
                     </div>
                   </div>
@@ -1913,7 +1921,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {activeTab === 'stats' && (
                 <div className="space-y-6">
                   {/* Top 3 Proof Stats */}
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       ویرایش ۳ شاخص بالای صفحه سازها (Proof Strip)
                     </h3>
@@ -1921,7 +1929,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       {draftConfig.proofStats.map((st, idx) => (
                         <div
                           key={st.id || idx}
-                          className="p-4 rounded-xl bg-[#FBF9F6] dark:bg-black/25 border border-[#E5DDD2] dark:border-white/10 space-y-2"
+                          className="p-4 rounded-xl bg-[#FCFCFB] dark:bg-black/25 border border-[#ECEBE8] dark:border-white/10 space-y-2"
                         >
                           <input
                             type="text"
@@ -1931,7 +1939,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               updated[idx] = { ...st, num: e.target.value };
                               setDraftConfig({ ...draftConfig, proofStats: updated });
                             }}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs font-bold text-[#BF1C2C]"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs font-bold text-[#BF1C2C]"
                           />
                           <input
                             type="text"
@@ -1941,7 +1949,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               updated[idx] = { ...st, title: e.target.value };
                               setDraftConfig({ ...draftConfig, proofStats: updated });
                             }}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs font-bold"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs font-bold"
                           />
                           <textarea
                             rows={2}
@@ -1951,7 +1959,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               updated[idx] = { ...st, desc: e.target.value };
                               setDraftConfig({ ...draftConfig, proofStats: updated });
                             }}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs"
+                            className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
                           />
                         </div>
                       ))}
@@ -1959,7 +1967,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   </div>
 
                   {/* 4 Animated Counters */}
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       ویرایش ۴ شمارنده آماری رسمی آموزشگاه (Stats)
                     </h3>
@@ -1967,7 +1975,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       {draftConfig.statsCMS.items.map((item, idx) => (
                         <div
                           key={item.id || idx}
-                          className="p-4 rounded-xl bg-[#FBF9F6] dark:bg-black/25 border border-[#E5DDD2] dark:border-white/10 space-y-2.5"
+                          className="p-4 rounded-xl bg-[#FCFCFB] dark:bg-black/25 border border-[#ECEBE8] dark:border-white/10 space-y-2.5"
                         >
                           <div className="grid grid-cols-2 gap-2">
                             <div>
@@ -1983,7 +1991,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                     statsCMS: { ...draftConfig.statsCMS, items: updated },
                                   });
                                 }}
-                                className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs font-mono font-bold"
+                                className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs font-mono font-bold"
                               />
                             </div>
                             <div>
@@ -1999,7 +2007,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                     statsCMS: { ...draftConfig.statsCMS, items: updated },
                                   });
                                 }}
-                                className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs"
+                                className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
                               />
                             </div>
                           </div>
@@ -2016,7 +2024,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   statsCMS: { ...draftConfig.statsCMS, items: updated },
                                 });
                               }}
-                              className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs font-bold"
+                              className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs font-bold"
                             />
                           </div>
                           <div>
@@ -2032,7 +2040,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   statsCMS: { ...draftConfig.statsCMS, items: updated },
                                 });
                               }}
-                              className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs"
+                              className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
                             />
                           </div>
                         </div>
@@ -2045,7 +2053,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* ================= TAB 8: EVENTS, CONCERT POSTER & GALLERY ================= */}
               {activeTab === 'events' && (
                 <div className="space-y-6">
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       ویرایش کنسرت و رویداد اصلی (Featured Event)
                     </h3>
@@ -2061,7 +2069,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               eventsCMS: { ...draftConfig.eventsCMS, featuredTitle: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs font-bold"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs font-bold"
                         />
                       </div>
                       <div>
@@ -2075,7 +2083,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               eventsCMS: { ...draftConfig.eventsCMS, featuredDate: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                       <div>
@@ -2089,7 +2097,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               eventsCMS: { ...draftConfig.eventsCMS, featuredLocation: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                       <div>
@@ -2104,7 +2112,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 eventsCMS: { ...draftConfig.eventsCMS, featuredImage: e.target.value },
                               })
                             }
-                            className="flex-1 px-2.5 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs dir-ltr"
+                            className="flex-1 px-2.5 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs dir-ltr"
                           />
                           <label className="px-3 py-2 rounded-xl bg-[#141414] text-[#E5C787] text-xs font-bold cursor-pointer shrink-0 flex items-center gap-1">
                             <Upload className="w-3.5 h-3.5" />
@@ -2136,14 +2144,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               eventsCMS: { ...draftConfig.eventsCMS, featuredDescription: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Gallery Items Editor */}
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <div className="flex items-center justify-between">
                       <h4 className="text-sm font-black text-[#BF1C2C]">
                         مدیریت تصاویر گالری اجراهای صحنه‌ای
@@ -2178,7 +2186,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       {draftConfig.eventsCMS.galleryItems.map((gItem, idx) => (
                         <div
                           key={gItem.id || idx}
-                          className="p-3.5 rounded-xl bg-[#FBF9F6] dark:bg-black/25 border border-[#E5DDD2] dark:border-white/10 space-y-2"
+                          className="p-3.5 rounded-xl bg-[#FCFCFB] dark:bg-black/25 border border-[#ECEBE8] dark:border-white/10 space-y-2"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <input
@@ -2192,7 +2200,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
                                 });
                               }}
-                              className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs font-bold"
+                              className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs font-bold"
                             />
                             <button
                               type="button"
@@ -2221,7 +2229,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 });
                               }}
                               placeholder="شعبه / مکان"
-                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs"
+                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
                             />
                             <input
                               type="text"
@@ -2235,7 +2243,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 });
                               }}
                               placeholder="تاریخ"
-                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs"
+                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
                             />
                           </div>
                           <div className="flex items-center gap-2">
@@ -2250,7 +2258,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
                                 });
                               }}
-                              className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#E5DDD2] text-xs dir-ltr"
+                              className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs dir-ltr"
                             />
                             <label className="px-2.5 py-1.5 rounded-lg bg-[#141414] text-[#E5C787] text-[11px] font-bold cursor-pointer shrink-0">
                               <span>آپلود عکس</span>
@@ -2281,7 +2289,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               {/* ================= TAB 9: CONTACT & FOOTER TEXTS ================= */}
               {activeTab === 'contact' && (
                 <div className="space-y-6">
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       ویرایش متون صفحه ثبت‌نام و تماس (Contact)
                     </h3>
@@ -2297,7 +2305,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               contactCMS: { ...draftConfig.contactCMS, titleLine1: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                       <div>
@@ -2311,7 +2319,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               contactCMS: { ...draftConfig.contactCMS, titleAccent: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                       <div className="sm:col-span-2">
@@ -2325,13 +2333,13 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               contactCMS: { ...draftConfig.contactCMS, description: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-4">
+                  <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
                     <h3 className="text-base font-black text-[#BF1C2C]">
                       ویرایش متون فوتر و مجوز رسمی (Footer)
                     </h3>
@@ -2347,7 +2355,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               footerCMS: { ...draftConfig.footerCMS, aboutText: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                       <div>
@@ -2361,7 +2369,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               footerCMS: { ...draftConfig.footerCMS, licenseBadgeTitle: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                       <div>
@@ -2375,7 +2383,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               footerCMS: { ...draftConfig.footerCMS, licenseBadgeSubtitle: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                       <div className="sm:col-span-2">
@@ -2389,7 +2397,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               footerCMS: { ...draftConfig.footerCMS, copyrightText: e.target.value },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FBF9F6] dark:bg-black/30 border border-[#E5DDD2] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                         />
                       </div>
                     </div>
@@ -2417,7 +2425,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   </div>
 
                   {leads.length === 0 ? (
-                    <div className="p-12 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 text-center text-sm text-[#5C534B]">
+                    <div className="p-12 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 text-center text-sm text-[#525250]">
                       هنوز درخواستی ثبت نشده است.
                     </div>
                   ) : (
@@ -2425,7 +2433,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       {leads.map((lead, idx) => (
                         <div
                           key={idx}
-                          className="p-4 rounded-xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                          className="p-4 rounded-xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div className="space-y-1">
                             <div className="flex items-center gap-2 flex-wrap">
@@ -2438,7 +2446,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               </span>
                             </div>
                             {lead.message && (
-                              <p className="text-xs text-[#5C534B] dark:text-[#B8B0A6]">
+                              <p className="text-xs text-[#525250] dark:text-[#B8B0A6]">
                                 توضیحات: {lead.message}
                               </p>
                             )}
@@ -2477,7 +2485,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   </div>
 
                   {payments.length === 0 ? (
-                    <div className="p-12 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 text-center text-sm text-[#5C534B]">
+                    <div className="p-12 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 text-center text-sm text-[#525250]">
                       هنوز تراکنشی ثبت نشده است.
                     </div>
                   ) : (
@@ -2485,14 +2493,14 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                       {payments.map((p, idx) => (
                         <div
                           key={idx}
-                          className="p-4 rounded-xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                          className="p-4 rounded-xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div>
                             <span className="font-black text-sm">{p.studentName}</span>
                             <span className="text-xs text-[#BF1C2C] font-bold mr-2">
                               ({p.courseTitle})
                             </span>
-                            <div className="text-xs text-[#5C534B] mt-1 font-mono">
+                            <div className="text-xs text-[#525250] mt-1 font-mono">
                               کد رهگیری: {p.trackingCode} · موبایل: {p.studentPhone}
                             </div>
                           </div>
@@ -2508,11 +2516,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
               {/* ================= TAB 12: BACKUP & EXPORT ================= */}
               {activeTab === 'backup' && (
-                <div className="p-6 rounded-2xl bg-white dark:bg-[#181413] border border-[#E5DDD2] dark:border-white/10 space-y-5">
+                <div className="p-6 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-5">
                   <h3 className="text-base font-black text-[#BF1C2C]">
                     پشتیبان‌گیری کامل، انتقال به هاست و بازنشانی تنظیمات
                   </h3>
-                  <p className="text-xs text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+                  <p className="text-xs text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
                     شما می‌توانید از تمامی تغییراتی که در دوره‌های شعبه خرمشهر و آبادان، اساتید، عکس‌ها و متن‌های سایت ایجاد کرده‌اید یک فایل پشتیبان (`JSON`) دانلود کنید یا فایل پشتیبان قبلی را بارگذاری نمایید.
                   </p>
 

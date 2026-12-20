@@ -251,10 +251,10 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
   };
 
   return (
-    <div className="mt-14 pt-10 border-t border-[#E5DDD2] dark:border-white/10 select-none">
-      <div className="bg-white dark:bg-[#141110] rounded-2xl border border-[#E5DDD2] dark:border-white/10 p-6 sm:p-8 lg:p-10">
+    <div className="mt-14 pt-10 border-t border-[#ECEBE8] dark:border-white/10 select-none">
+      <div className="bg-white dark:bg-[#141110] rounded-2xl border border-[#ECEBE8] dark:border-white/10 p-6 sm:p-8 lg:p-10">
         {/* Header Strip */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E5DDD2] dark:border-white/10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#ECEBE8] dark:border-white/10">
           <div className="flex items-start sm:items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-[#BF1C2C]/10 text-[#BF1C2C] dark:text-[#E04858] flex items-center justify-center shrink-0">
               <Compass className="w-5 h-5" />
@@ -266,7 +266,7 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
               <h3 className="text-xl sm:text-2xl font-black text-[#141414] dark:text-[#f5f0ea]">
                 آزمون استعدادیابی و انتخاب ساز
               </h3>
-              <p className="text-[13px] sm:text-[14px] text-[#5C534B] dark:text-[#B8B0A6] mt-0.5">
+              <p className="text-[13px] sm:text-[14px] text-[#525250] dark:text-[#B8B0A6] mt-0.5">
                 بر اساس ارگونومی دست، علاقه شنیداری و سبک زندگی، ساز متناسب خود را بشناسید.
               </p>
             </div>
@@ -276,7 +276,7 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12px] font-bold text-[#141414] dark:text-[#f5f0ea] bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] transition-colors self-start sm:self-auto cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12px] font-bold text-[#141414] dark:text-[#f5f0ea] bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors self-start sm:self-auto cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[#BF1C2C]" />
               <span>شروع مجدد آزمون</span>
@@ -287,11 +287,11 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
         {/* Quiz Flow */}
         {!result ? (
           <div>
-            <div className="flex items-center justify-between text-[12px] text-[#5C534B] dark:text-[#B8B0A6] mb-2 font-mono tabular-nums">
+            <div className="flex items-center justify-between text-[12px] text-[#525250] dark:text-[#B8B0A6] mb-2 font-mono tabular-nums">
               <span>گام ۰{currentStep + 1} از ۰{QUESTIONS.length}</span>
               <span>{Math.round((currentStep / QUESTIONS.length) * 100)}٪ تکمیل شده</span>
             </div>
-            <div className="w-full h-1.5 bg-[#FBF9F6] dark:bg-[#0B0909] rounded-full overflow-hidden mb-6 border border-[#E5DDD2] dark:border-white/10">
+            <div className="w-full h-1.5 bg-[#FCFCFB] dark:bg-[#0B0909] rounded-full overflow-hidden mb-6 border border-[#ECEBE8] dark:border-white/10">
               <div
                 className="h-full bg-[#BF1C2C] rounded-full transition-all duration-300"
                 style={{ width: `${((currentStep + 1) / QUESTIONS.length) * 100}%` }}
@@ -302,7 +302,7 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
               <h4 className="text-lg sm:text-xl font-extrabold text-[#141414] dark:text-[#f5f0ea] mb-1">
                 {QUESTIONS[currentStep].title}
               </h4>
-              <p className="text-[13px] text-[#5C534B] dark:text-[#B8B0A6]">
+              <p className="text-[13px] text-[#525250] dark:text-[#B8B0A6]">
                 {QUESTIONS[currentStep].subtitle}
               </p>
             </div>
@@ -313,21 +313,21 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
                   key={idx}
                   type="button"
                   onClick={() => handleSelectOption(option.points)}
-                  className="p-5 rounded-2xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] transition-colors text-right group flex flex-col justify-between cursor-pointer"
+                  className="p-5 rounded-2xl bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] transition-colors text-right group flex flex-col justify-between cursor-pointer"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 flex items-center justify-center mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 flex items-center justify-center mb-4">
                       {option.icon}
                     </div>
                     <span className="block font-extrabold text-[15px] text-[#141414] dark:text-[#f5f0ea] mb-1.5 leading-snug">
                       {option.label}
                     </span>
-                    <span className="block text-[12px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+                    <span className="block text-[12px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
                       {option.description}
                     </span>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#E5DDD2] dark:border-white/10 flex items-center justify-between text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858]">
+                  <div className="mt-4 pt-3 border-t border-[#ECEBE8] dark:border-white/10 flex items-center justify-between text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858]">
                     <span>انتخاب این گزینه</span>
                     <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
                   </div>
@@ -337,8 +337,8 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
           </div>
         ) : (
           <div className="text-right">
-            <div className="bg-[#FBF9F6] dark:bg-[#0B0909] rounded-2xl border border-[#E5DDD2] dark:border-white/10 p-6 sm:p-8">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E5DDD2] dark:border-white/10">
+            <div className="bg-[#FCFCFB] dark:bg-[#0B0909] rounded-2xl border border-[#ECEBE8] dark:border-white/10 p-6 sm:p-8">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#ECEBE8] dark:border-white/10">
                 <div>
                   <div className="text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1.5">
                     نتیجه ارزیابی · دپارتمان {result.category}
@@ -349,7 +349,7 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
                   </h4>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-[13px] text-[#5C534B] dark:text-[#B8B0A6]">
+                <div className="flex flex-wrap items-center gap-4 text-[13px] text-[#525250] dark:text-[#B8B0A6]">
                   <span>
                     سن پیشنهادی: <strong className="text-[#141414] dark:text-white">{result.recommendedAge}</strong>
                   </span>
@@ -372,7 +372,7 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
                   {result.advantages.map((adv, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 text-[13px] text-[#141414] dark:text-[#f5f0ea] font-medium"
+                      className="p-3.5 rounded-xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 text-[13px] text-[#141414] dark:text-[#f5f0ea] font-medium"
                     >
                       <span className="text-[#BF1C2C] font-bold ml-1.5">·</span>
                       <span>{adv}</span>
@@ -381,21 +381,21 @@ export const InstrumentMatcher: React.FC<InstrumentMatcherModalProps> = ({ onSel
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-[#E5DDD2] dark:border-white/10">
+              <div className="flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-[#ECEBE8] dark:border-white/10">
                 <button
                   type="button"
                   onClick={handleBookConsultation}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] text-white font-bold text-[14px] transition-colors cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] text-white font-bold text-[13.5px] sm:text-[14px] text-center leading-snug transition-colors cursor-pointer"
                 >
-                  <CalendarCheck className="w-4 h-4" />
+                  <CalendarCheck className="w-4 h-4 shrink-0" />
                   <span>رزرو نوبت تعیین سطح برای «{result.instrumentTitle}»</span>
-                  <ArrowLeft className="w-4 h-4" />
+                  <ArrowLeft className="w-4 h-4 shrink-0" />
                 </button>
 
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] hover:border-[#BF1C2C] transition-colors cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] hover:border-[#BF1C2C] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>آزمودن ساز دیگر</span>

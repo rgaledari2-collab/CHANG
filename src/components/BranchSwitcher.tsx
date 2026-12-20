@@ -40,7 +40,7 @@ export const BranchSwitcher: React.FC<BranchSwitcherProps> = ({
 
   return (
     <div
-      className="mb-8 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141110] border-2 border-[#E5DDD2] dark:border-white/15 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.06)] transition-colors"
+      className="mb-8 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141110] border-2 border-[#ECEBE8] dark:border-white/15 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.06)] transition-colors"
       role="region"
       aria-label="انتخاب شعبه آموزشگاه"
     >
@@ -66,7 +66,7 @@ export const BranchSwitcher: React.FC<BranchSwitcherProps> = ({
                 className={`relative flex items-center justify-between sm:justify-start gap-2.5 px-5 py-3.5 rounded-xl text-[14px] sm:text-[15px] font-black transition-colors cursor-pointer overflow-hidden ${
                   isActive
                     ? 'text-white'
-                    : 'bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]'
+                    : 'bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C]'
                 }`}
               >
                 {isActive && (
@@ -92,7 +92,7 @@ export const BranchSwitcher: React.FC<BranchSwitcherProps> = ({
                       className={`px-2 py-0.5 rounded-md text-[11px] font-bold tabular-nums transition-colors ${
                         isActive
                           ? 'bg-black/25 text-white'
-                          : 'bg-[#E5DDD2]/60 dark:bg-white/10 text-[#5C534B] dark:text-[#B8B0A6]'
+                          : 'bg-[#ECEBE8]/60 dark:bg-white/10 text-[#525250] dark:text-[#B8B0A6]'
                       }`}
                     >
                       {count.toLocaleString('fa-IR')} {countUnitLabel}
@@ -108,7 +108,7 @@ export const BranchSwitcher: React.FC<BranchSwitcherProps> = ({
         </div>
 
         {/* Active Branch Info & Description with Smooth Cross-Fade */}
-        <div className="text-right lg:max-w-xl border-t lg:border-t-0 pt-3 lg:pt-0 border-[#E5DDD2] dark:border-white/10 overflow-hidden">
+        <div className="text-right min-w-0 lg:max-w-xl border-t lg:border-t-0 pt-3 lg:pt-0 border-[#ECEBE8] dark:border-white/10 overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeBranch}
@@ -126,13 +126,13 @@ export const BranchSwitcher: React.FC<BranchSwitcherProps> = ({
                   </strong>
                 </span>
                 {currentBranchInfo?.address && (
-                  <span className="text-[#5C534B] dark:text-[#B8B0A6] font-normal">
+                  <span className="text-[#525250] dark:text-[#B8B0A6] font-normal">
                     — {currentBranchInfo.address}
                   </span>
                 )}
               </div>
               {activeDescription && (
-                <p className="text-[12.5px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+                <p className="text-[12.5px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
                   {activeDescription}
                 </p>
               )}

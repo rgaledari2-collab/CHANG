@@ -18,10 +18,10 @@ $data = function_exists( 'chang_get_full_site_payload' ) ? chang_get_full_site_p
 <div id="root">
 	<!-- Server-Side Rendered SEO & Noscript Fallback from WordPress Database -->
 	<main class="max-w-[1360px] mx-auto px-4 py-10" dir="rtl">
-		<header class="text-center py-10 border-b border-[#E5DDD2]">
+		<header class="text-center py-10 border-b border-[#ECEBE8]">
 			<h1 class="text-3xl font-black"><?php echo esc_html( $data['heroCMS']['mainTitle'] ?? get_bloginfo( 'name' ) ); ?></h1>
 			<p class="mt-2 text-base"><?php echo esc_html( $data['heroCMS']['topBadge'] ?? get_bloginfo( 'description' ) ); ?></p>
-			<p class="mt-2 text-sm text-[#5C534B]">
+			<p class="mt-2 text-sm text-[#525250]">
 				<strong><?php echo esc_html( $data['branches']['khorramshahr']['name'] ?? 'شعبه خرمشهر' ); ?>:</strong>
 				<?php echo esc_html( $data['branches']['khorramshahr']['address'] ?? '' ); ?>
 				|
@@ -31,13 +31,13 @@ $data = function_exists( 'chang_get_full_site_payload' ) ? chang_get_full_site_p
 		</header>
 
 		<?php if ( ! empty( $data['courses'] ) ) : ?>
-			<section id="courses" class="py-10 border-b border-[#E5DDD2]">
+			<section id="courses" class="py-10 border-b border-[#ECEBE8]">
 				<h2 class="text-2xl font-bold mb-4">
 					<?php echo esc_html( ( $data['coursesCMS']['titleLine1'] ?? 'سازها و دوره‌های' ) . ' ' . ( $data['coursesCMS']['titleAccent'] ?? 'آموزشی به تفکیک شعبه' ) ); ?>
 				</h2>
 				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 					<?php foreach ( $data['courses'] as $course ) : ?>
-						<article class="p-5 rounded-2xl border border-[#E5DDD2] bg-white">
+						<article class="p-5 rounded-2xl border border-[#ECEBE8] bg-white">
 							<span class="text-xs font-bold text-[#BF1C2C]">
 								<?php echo ( isset( $course['branch'] ) && 'abadan' === $course['branch'] ) ? 'شعبه آبادان' : 'شعبه خرمشهر'; ?>
 							</span>
@@ -56,13 +56,13 @@ $data = function_exists( 'chang_get_full_site_payload' ) ? chang_get_full_site_p
 		<?php endif; ?>
 
 		<?php if ( ! empty( $data['teachers'] ) ) : ?>
-			<section id="teachers" class="py-10 border-b border-[#E5DDD2]">
+			<section id="teachers" class="py-10 border-b border-[#ECEBE8]">
 				<h2 class="text-2xl font-bold mb-4">
 					<?php echo esc_html( ( $data['teachersCMS']['titleLine1'] ?? 'اساتید برجسته' ) . ' ' . ( $data['teachersCMS']['titleAccent'] ?? 'شعبه خرمشهر و آبادان' ) ); ?>
 				</h2>
 				<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
 					<?php foreach ( $data['teachers'] as $teacher ) : ?>
-						<article class="p-5 rounded-2xl border border-[#E5DDD2] bg-white">
+						<article class="p-5 rounded-2xl border border-[#ECEBE8] bg-white">
 							<span class="text-xs font-bold text-[#BF1C2C]">
 								<?php echo ( isset( $teacher['branch'] ) && 'abadan' === $teacher['branch'] ) ? 'شعبه آبادان' : 'شعبه خرمشهر'; ?>
 							</span>

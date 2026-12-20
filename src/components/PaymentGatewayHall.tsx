@@ -91,7 +91,7 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
   return (
     <section
       id="gateway"
-      className="py-14 lg:py-20 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors"
+      className="py-14 lg:py-20 bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors overflow-x-clip"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Intro & Security Trust Line */}
@@ -101,18 +101,18 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
               <ShieldCheck className="w-4 h-4" />
               <span>درگاه پرداخت رسمی · دو شعبه آبادان و خرمشهر</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-black tracking-[-0.02em] leading-tight [text-wrap:balance]">
+            <h2 className="text-[22px] sm:text-[30px] lg:text-[36px] font-black leading-[1.45] sm:leading-[1.32] lg:leading-[1.24] [text-wrap:balance]">
               درگاه پرداخت{' '}
               <span className="text-[#BF1C2C] dark:text-[#E04858] underline decoration-[#C29B53] decoration-[3px] underline-offset-8">
                 شهریه و رزرو
               </span>
             </h2>
-            <p className="text-[15px] text-[#5C534B] dark:text-[#B8B0A6] mt-3 leading-relaxed">
+            <p className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] mt-3.5 leading-[1.85] sm:leading-[1.72]">
               ابتدا شعبه خود را انتخاب کنید، سپس می‌توانید شهریه ترم دوره‌های همان شعبه یا بیعانه رزرو جلسه تعیین سطح را به‌صورت آنلاین پرداخت نمایید.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-[12px] font-bold text-[#5C534B] dark:text-[#B8B0A6] bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 px-4 py-2.5 rounded-xl shrink-0">
+          <div className="flex items-center gap-2 text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 px-4 py-2.5 rounded-xl shrink-0">
             <CheckCircle2 className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858] shrink-0" />
             <span>صدور آنی کد پیگیری و رسید رسمی</span>
           </div>
@@ -131,7 +131,7 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
         />
 
         {/* Gateway Mode Tabs */}
-        <div className="flex w-full sm:w-auto sm:inline-flex p-1.5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 mb-8 gap-1.5">
+        <div className="flex w-full sm:w-auto sm:inline-flex p-1.5 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 mb-8 gap-1.5">
           {[
             {
               id: 'tuition' as PaymentFlowMode,
@@ -151,10 +151,10 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setGatewayMode(tab.id)}
-                className={`relative flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-xl text-[12px] sm:text-[14px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`relative flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-5 py-2.5 rounded-xl text-[11.5px] sm:text-[14px] font-bold text-center leading-snug transition-colors cursor-pointer ${
                   isActive
                     ? 'text-white'
-                    : 'text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
+                    : 'text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
                 }`}
               >
                 {isActive && (
@@ -164,7 +164,7 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
                     className="absolute inset-0 rounded-xl bg-[#141414] dark:bg-[#BF1C2C]"
                   />
                 )}
-                <Icon className="relative z-10 w-4 h-4" />
+                <Icon className="relative z-10 w-4 h-4 shrink-0" />
                 <span className="relative z-10">{tab.label}</span>
               </button>
             );
@@ -185,12 +185,12 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
               {branchCourses.map((course) => (
                 <div
                   key={course.id}
-                  className="bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.06)]"
+                  className="bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.06)]"
                 >
                   <div className="text-right">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#BF1C2C] dark:text-[#E04858] mb-2">
                       <span>{course.category}</span>
-                      <span className="text-[#5C534B] dark:text-[#B8B0A6]">
+                      <span className="text-[#525250] dark:text-[#B8B0A6]">
                         {branchLabel}
                       </span>
                     </div>
@@ -198,26 +198,26 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
                       {course.title}
                     </h3>
                     {course.instructorName && (
-                      <p className="text-[12.5px] text-[#5C534B] dark:text-[#B8B0A6]">
+                      <p className="text-[12.5px] text-[#525250] dark:text-[#B8B0A6]">
                         مدرس: {course.instructorName}
                       </p>
                     )}
                     {course.branchSchedule && (
-                      <div className="flex items-center gap-1.5 text-[12px] text-[#5C534B] dark:text-[#B8B0A6] mt-1.5">
+                      <div className="flex items-center gap-1.5 text-[12px] text-[#525250] dark:text-[#B8B0A6] mt-1.5">
                         <Clock className="w-3.5 h-3.5 text-[#C29B53] shrink-0" />
                         <span>{course.branchSchedule}</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-[#E5DDD2] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-[#ECEBE8] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                     <div className="text-right">
-                      <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6] block">
+                      <span className="text-[11px] text-[#525250] dark:text-[#B8B0A6] block">
                         شهریه {(course.sessionCount || 10).toLocaleString('fa-IR')} جلسه
                       </span>
                       <span className="text-[17px] font-black text-[#141414] dark:text-[#f5f0ea] tabular-nums">
                         {(course.tuitionFee || 2450000).toLocaleString('fa-IR')}{' '}
-                        <span className="text-[11px] font-normal text-[#5C534B] dark:text-[#B8B0A6]">
+                        <span className="text-[11px] font-normal text-[#525250] dark:text-[#B8B0A6]">
                           تومان
                         </span>
                       </span>
@@ -242,7 +242,7 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               <div className="lg:col-span-7 text-right space-y-4">
                 <div className="inline-flex items-center gap-2 text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858]">
@@ -252,7 +252,7 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
                 <h3 className="text-xl sm:text-2xl font-black text-[#141414] dark:text-[#f5f0ea]">
                   رزرو آنلاین جلسه معارفه و تعیین سطح در {branchLabel}
                 </h3>
-                <p className="text-[14px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+                <p className="text-[14px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
                   مبلغ بیعانه تعیین سطح پس از ثبت‌نام قطعی به‌طور کامل از شهریه ترم اول شما کسر می‌شود. ساز یا دوره مدنظرتان را انتخاب کنید و وارد درگاه شوید.
                 </p>
 
@@ -267,7 +267,7 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
                     id="gateway-course-select"
                     value={selectedCourseId}
                     onChange={(e) => setSelectedCourseId(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/15 focus:border-[#BF1C2C] focus:outline-none text-[14px] font-bold text-[#141414] dark:text-[#f5f0ea]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/15 focus:border-[#BF1C2C] focus:outline-none text-[14px] font-bold text-[#141414] dark:text-[#f5f0ea]"
                   >
                     {branchCourses.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -278,20 +278,20 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/10 rounded-2xl p-6 text-right space-y-5">
-                <div className="flex items-center justify-between border-b border-[#E5DDD2] dark:border-white/10 pb-4">
-                  <span className="text-[13px] font-bold text-[#5C534B] dark:text-[#B8B0A6]">
+              <div className="lg:col-span-5 bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/10 rounded-2xl p-6 text-right space-y-5">
+                <div className="flex items-center justify-between border-b border-[#ECEBE8] dark:border-white/10 pb-4">
+                  <span className="text-[13px] font-bold text-[#525250] dark:text-[#B8B0A6]">
                     بیعانه رزرو تعیین سطح
                   </span>
                   <span className="text-2xl font-black text-[#141414] dark:text-[#f5f0ea] tabular-nums">
                     {placementFee.toLocaleString('fa-IR')}{' '}
-                    <span className="text-[12px] font-normal text-[#5C534B] dark:text-[#B8B0A6]">
+                    <span className="text-[12px] font-normal text-[#525250] dark:text-[#B8B0A6]">
                       تومان
                     </span>
                   </span>
                 </div>
 
-                <ul className="space-y-2 text-[13px] text-[#5C534B] dark:text-[#B8B0A6]">
+                <ul className="space-y-2 text-[13px] text-[#525250] dark:text-[#B8B0A6]">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#BF1C2C] shrink-0" />
                     <span>قابل کسر کامل از شهریه ترم نخست</span>
@@ -322,7 +322,7 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
 
         {/* Recent Receipts if any exist */}
         {receipts.length > 0 && (
-          <div className="mt-10 pt-8 border-t border-[#E5DDD2] dark:border-white/10">
+          <div className="mt-10 pt-8 border-t border-[#ECEBE8] dark:border-white/10">
             <div className="flex items-center gap-2 text-[14px] font-black text-[#141414] dark:text-[#f5f0ea] mb-4">
               <Receipt className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
               <span>سوابق پرداخت‌های اخیر در این دستگاه</span>
@@ -331,7 +331,7 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
               {receipts.map((rec, idx) => (
                 <div
                   key={rec.refId || idx}
-                  className="p-4 rounded-xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 text-right flex flex-col gap-1"
+                  className="p-4 rounded-xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 text-right flex flex-col gap-1"
                 >
                   <div className="flex items-center justify-between text-[12px]">
                     <span className="font-bold text-[#141414] dark:text-[#f5f0ea] truncate">
@@ -341,7 +341,7 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
                       {rec.trackingCode}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-[11.5px] text-[#5C534B] dark:text-[#B8B0A6]">
+                  <div className="flex items-center justify-between text-[11.5px] text-[#525250] dark:text-[#B8B0A6]">
                     <span>{rec.branch || branchLabel} · {rec.date}</span>
                     <span className="font-bold text-[#141414] dark:text-[#f5f0ea] tabular-nums">
                       {Number(rec.amount || 0).toLocaleString('fa-IR')} تومان

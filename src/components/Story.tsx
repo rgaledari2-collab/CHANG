@@ -14,13 +14,13 @@ export const Story: React.FC = () => {
     <section
       id="story"
       ref={sectionRef}
-      className="py-14 lg:py-20 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors overflow-hidden"
+      className="py-14 lg:py-20 bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors overflow-hidden"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Archival Photography Column */}
           <div className="lg:col-span-5 reveal-on-scroll space-y-4">
-            <figure className="rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 p-3">
+            <figure className="rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 p-3">
               <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#141414]">
                 <ResponsiveImage
                   src={cms.mainImage || 'story_instruments.webp'}
@@ -29,16 +29,17 @@ export const Story: React.FC = () => {
                   height={750}
                   aspectRatio="4/5"
                   sizes="(max-width: 640px) 94vw, (max-width: 1024px) 44vw, 500px"
+                  containerClassName="w-full h-full"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <figcaption className="pt-3 px-1 flex items-center justify-between text-[12px] text-[#5C534B] dark:text-[#B8B0A6]">
+              <figcaption className="pt-3 px-1 flex items-center justify-between text-[12px] text-[#525250] dark:text-[#B8B0A6]">
                 <span>{cms.imageCaptionTitle}</span>
                 <span className="font-mono tabular-nums text-[#BF1C2C] dark:text-[#E04858]">۱۳۸۵—۱۴۰۴</span>
               </figcaption>
             </figure>
 
-            <figure className="rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 p-3">
+            <figure className="rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 p-3">
               <div className="aspect-[16/9] rounded-xl overflow-hidden bg-[#141414]">
                 <ResponsiveImage
                   src="story_practice.webp"
@@ -47,10 +48,11 @@ export const Story: React.FC = () => {
                   height={338}
                   aspectRatio="16/9"
                   sizes="(max-width: 640px) 94vw, 480px"
+                  containerClassName="w-full h-full"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <figcaption className="pt-3 px-1 text-[12px] text-[#5C534B] dark:text-[#B8B0A6] text-right">
+              <figcaption className="pt-3 px-1 text-[12px] text-[#525250] dark:text-[#B8B0A6] text-right">
                 {cms.imageCaptionSub}
               </figcaption>
             </figure>
@@ -75,24 +77,24 @@ export const Story: React.FC = () => {
                 )}
               </div>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-black text-[#141414] dark:text-[#f5f0ea] leading-[1.18] tracking-[-0.02em] mb-4 [text-wrap:balance]">
+              <h2 className="text-[22px] sm:text-[30px] lg:text-[38px] font-black text-[#141414] dark:text-[#f5f0ea] leading-[1.42] sm:leading-[1.3] lg:leading-[1.22] mb-4 [text-wrap:balance]">
                 {cms.titleLine1}{' '}
                 <span className="text-[#BF1C2C] dark:text-[#E04858]">
                   {cms.titleAccent}
                 </span>
               </h2>
 
-              <p className="text-[17px] sm:text-[19px] text-[#141414] dark:text-[#f5f0ea] font-bold mb-4 leading-relaxed">
+              <p className="text-[15.5px] sm:text-[19px] text-[#141414] dark:text-[#f5f0ea] font-bold mb-4 leading-[1.82] sm:leading-relaxed">
                 {cms.leadParagraph}
               </p>
 
-              <p className="text-[15px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed mb-8">
+              <p className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] leading-[1.88] sm:leading-[1.75] mb-8">
                 {cms.secondParagraph}
               </p>
             </div>
 
             {/* Clean Editorial Timeline */}
-            <div className="space-y-6 border-r border-[#E5DDD2] dark:border-white/15 pr-6 mb-8 reveal-on-scroll reveal-delay-2">
+            <div className="space-y-6 border-r border-[#ECEBE8] dark:border-white/15 pr-6 mb-8 reveal-on-scroll reveal-delay-2">
               {cms.timeline.map((step, idx) => (
                 <div key={step.id || idx} className="relative">
                   <span
@@ -103,10 +105,10 @@ export const Story: React.FC = () => {
                   <div className="text-[11px] font-mono tabular-nums font-bold text-[#BF1C2C] dark:text-[#E04858] mb-0.5">
                     سال {step.year}
                   </div>
-                  <h3 className="text-[16px] font-extrabold text-[#141414] dark:text-white mb-1">
+                  <h3 className="text-[15.5px] sm:text-[16px] font-extrabold text-[#141414] dark:text-white leading-[1.45] mb-1.5">
                     {step.title}
                   </h3>
-                  <p className="text-[14px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+                  <p className="text-[13.5px] sm:text-[14px] text-[#525250] dark:text-[#B8B0A6] leading-[1.82] sm:leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
@@ -114,7 +116,7 @@ export const Story: React.FC = () => {
             </div>
 
             {/* Educational Commitment Card */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 flex items-start gap-4 reveal-on-scroll reveal-delay-3 text-right">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 flex items-start gap-4 reveal-on-scroll reveal-delay-3 text-right">
               <div className="w-10 h-10 rounded-xl bg-[#BF1C2C]/10 flex items-center justify-center shrink-0 text-[#BF1C2C] dark:text-[#E04858]">
                 <HeartHandshake className="w-5 h-5" />
               </div>
@@ -122,7 +124,7 @@ export const Story: React.FC = () => {
                 <h4 className="text-[15px] font-extrabold text-[#141414] dark:text-white mb-1">
                   {cms.timelineTitle}
                 </h4>
-                <p className="text-[13.5px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+                <p className="text-[13.5px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
                   {cms.timelineSubtitle}
                 </p>
               </div>

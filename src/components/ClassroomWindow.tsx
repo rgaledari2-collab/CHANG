@@ -249,7 +249,11 @@ export const ClassroomWindow: React.FC<ClassroomWindowProps> = ({
             {/* Teacher Video Feed */}
             <div className="relative rounded-2xl overflow-hidden bg-black/60 border border-white/10 flex flex-col justify-between p-3 group aspect-video sm:aspect-auto">
               <img 
-                src="teacher_negar.webp" 
+                src="teacher_negar_400.webp" 
+                srcSet="teacher_negar_240.webp 240w, teacher_negar_400.webp 400w, teacher_negar.webp 600w"
+                sizes="(max-width: 640px) 100vw, 480px"
+                width={600}
+                height={750}
                 alt="استاد نگار احمدی"
                 loading="lazy"
                 decoding="async"

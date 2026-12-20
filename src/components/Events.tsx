@@ -11,14 +11,12 @@ import {
 } from 'lucide-react';
 import { GalleryPerformanceItem } from '../types';
 import { LightboxData } from './Lightbox';
+import { ResponsiveImage } from './ResponsiveImage';
 import { useSiteConfig, useSiteConfigActions, useBranchData } from '../config/SiteConfigContext';
 
 interface EventsProps {
   onOpenLightbox?: (data: LightboxData) => void;
 }
-
-const LQIP_DATA =
-  'data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBACdASogAA8APzmGuVOvKSWisAgB4CcJagCuHGjseX1BEjxGm+3gyAD+9pcsznLxBx8dqsabof5CTs1ohUfvjoZw5nCg+fLoqUHkbt56WemACf6lNcpATqpDa/vQr66GEOo8kdVFkTIfWKinfu1Zv7cf9mqUWGx/HEtYGOIgiTbItNvBKSV4Bl7BSj2JcP8DlcTlAAkgAA==';
 
 export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
   const config = useSiteConfig();
@@ -33,9 +31,16 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
   });
 
   const [isInViewport, setIsInViewport] = useState(false);
-  const [imageLoaded, setImageLoaded] = useState(false);
   const [isPlayingVideo, setIsPlayingVideo] = useState(false);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
+  const isCompactMobile =
+    typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 639px)').matches;
+  const resolvedVideoPoster =
+    cms.videoPosterImage && cms.videoPosterImage !== 'IMG_0549_1100.webp'
+      ? cms.videoPosterImage
+      : isCompactMobile
+      ? 'IMG_0549_640.webp'
+      : 'IMG_0549_1100.webp';
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -73,7 +78,7 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
   const handleOpenEventLightbox = () => {
     if (onOpenLightbox) {
       onOpenLightbox({
-        src: cms.featuredImage || 'IMG_0549_optimized.webp',
+        src: cms.featuredImage || 'IMG_0549_1600.webp',
         title: cms.featuredTitle,
         subtitle: `${cms.featuredDate} · ${cms.featuredLocation} · ${config.siteName}`,
         badge: cms.featuredBadge1,
@@ -123,7 +128,7 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
     <section
       ref={sectionRef}
       id="events"
-      className="py-14 lg:py-20 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors"
+      className="py-14 lg:py-20 bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors overflow-x-clip"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Editorial Section Header */}
@@ -143,17 +148,17 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
               </button>
             )}
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-black text-[#141414] dark:text-[#f5f0ea] leading-tight tracking-[-0.02em] mb-2.5 [text-wrap:balance]">
+          <h2 className="text-[22px] sm:text-[30px] lg:text-[36px] font-black text-[#141414] dark:text-[#f5f0ea] leading-[1.42] sm:leading-[1.3] lg:leading-[1.24] mb-3 [text-wrap:balance]">
             {cms.titleLine1}{' '}
             <span className="text-[#BF1C2C] dark:text-[#E04858]">{cms.titleAccent}</span>
           </h2>
-          <p className="text-[15px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+          <p className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] leading-[1.85] sm:leading-[1.72]">
             {cms.description}
           </p>
         </div>
 
         {/* Lead Stage Poster */}
-        <div className="rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 group">
+        <div className="rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 group">
           <div
             className="aspect-[16/8] sm:aspect-[16/7] w-full overflow-hidden bg-[#141414] relative cursor-zoom-in group/poster"
             onClick={handleOpenEventLightbox}
@@ -167,26 +172,17 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
             }}
             title="مشاهده تصویر صحنه با وضوح بالا"
           >
-            <div
-              className={`absolute inset-0 bg-cover bg-center filter blur-lg transition-opacity duration-500 scale-105 pointer-events-none ${
-                imageLoaded ? 'opacity-0' : 'opacity-100'
-              }`}
-              style={{ backgroundImage: `url("${LQIP_DATA}")` }}
+            <ResponsiveImage
+              src={cms.featuredImage || 'IMG_0549_1600.webp'}
+              alt={cms.featuredTitle}
+              width={1600}
+              height={765}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 94vw, 1296px"
+              referrerPolicy="no-referrer"
+              rootMargin="250px 0px"
+              containerClassName="w-full h-full"
+              className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700 ease-out"
             />
-
-            {isInViewport && (
-              <img
-                src={cms.featuredImage || 'IMG_0549_1600.webp'}
-                alt={cms.featuredTitle}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                onLoad={() => setImageLoaded(true)}
-                className={`w-full h-full object-cover object-center group-hover:scale-102 transition-all duration-700 ease-out ${
-                  imageLoaded ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            )}
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
 
@@ -201,11 +197,11 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
 
           <div className="p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 text-right min-w-0">
-              <div className="w-full sm:w-auto text-right sm:text-center pb-4 sm:pb-0 sm:pl-6 border-b sm:border-b-0 sm:border-l border-[#E5DDD2] dark:border-white/15 shrink-0">
+              <div className="w-full sm:w-auto text-right sm:text-center pb-4 sm:pb-0 sm:pl-6 border-b sm:border-b-0 sm:border-l border-[#ECEBE8] dark:border-white/15 shrink-0">
                 <span className="text-lg sm:text-xl font-black text-[#BF1C2C] dark:text-[#E04858] leading-snug block mb-1 tabular-nums">
                   {cms.featuredDate}
                 </span>
-                <span className="text-[12px] text-[#5C534B] dark:text-[#B8B0A6] font-bold block">
+                <span className="text-[12px] text-[#525250] dark:text-[#B8B0A6] font-bold block">
                   {cms.featuredBadge2}
                 </span>
               </div>
@@ -220,7 +216,7 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                 >
                   {cms.featuredTitle}
                 </h3>
-                <p className="text-[14px] text-[#5C534B] dark:text-[#B8B0A6] max-w-2xl leading-relaxed">
+                <p className="text-[14px] text-[#525250] dark:text-[#B8B0A6] max-w-2xl leading-relaxed">
                   {cms.featuredDescription}
                 </p>
                 <div className="flex items-center gap-1.5 text-[12px] sm:text-[13px] text-[#141414] dark:text-[#f5f0ea] mt-2 font-bold">
@@ -232,33 +228,33 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
 
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] text-white text-[14px] font-bold transition-colors shrink-0 self-start lg:self-auto whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] text-white text-[14px] font-bold transition-colors shrink-0 self-stretch sm:self-start lg:self-auto text-center"
             >
               <span>ثبت‌نام در دوره‌ها و اجراها</span>
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
             </a>
           </div>
         </div>
 
         {/* Real Video Reel & Recital Photography Gallery */}
-        <div className="pt-8 border-t border-[#E5DDD2] dark:border-white/10">
+        <div className="pt-8 border-t border-[#ECEBE8] dark:border-white/10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <div className="text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1">
                 {cms.galleryEyebrow}
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-[#141414] dark:text-white tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-black text-[#141414] dark:text-white">
                 {cms.galleryTitle}
               </h3>
             </div>
-            <p className="text-[13px] text-[#5C534B] dark:text-[#B8B0A6]">
+            <p className="text-[13px] text-[#525250] dark:text-[#B8B0A6]">
               {cms.gallerySubtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Interactive Real Video Frame */}
-            <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 flex flex-col justify-between group">
+            <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 flex flex-col justify-between group">
               <div
                 onClick={toggleVideoPlay}
                 role="button"
@@ -274,7 +270,7 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                 {isInViewport && (
                   <video
                     ref={videoRef}
-                    poster={cms.videoPosterImage || 'IMG_0549_1100.webp'}
+                    poster={resolvedVideoPoster}
                     muted={isVideoMuted}
                     loop
                     playsInline
@@ -318,14 +314,14 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                 </div>
               </div>
 
-              <div className="p-5 border-t border-[#E5DDD2] dark:border-white/10">
+              <div className="p-5 border-t border-[#ECEBE8] dark:border-white/10">
                 <div className="text-[11px] text-[#BF1C2C] dark:text-[#E04858] font-bold mb-1">
                   {cms.videoBadge} · {cms.videoDuration}
                 </div>
                 <h4 className="text-[16px] font-extrabold text-[#141414] dark:text-white mb-1">
                   {cms.videoTitle}
                 </h4>
-                <p className="text-[13px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed">
+                <p className="text-[13px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
                   {cms.videoSubtitle}
                 </p>
               </div>
@@ -351,15 +347,19 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                   className={`group rounded-2xl overflow-hidden bg-white dark:bg-[#141110] border hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex flex-col justify-between transition-all cursor-zoom-in ${
                     isBranchMatch
                       ? 'border-[#BF1C2C]/45 dark:border-[#E04858]/45'
-                      : 'border-[#E5DDD2] dark:border-white/10'
+                      : 'border-[#ECEBE8] dark:border-white/10'
                   }`}
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141414]">
-                    <img
+                    <ResponsiveImage
                       src={item.image}
                       alt={item.title}
-                      loading="lazy"
+                      width={640}
+                      height={400}
+                      aspectRatio="16/10"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 46vw, 380px"
                       referrerPolicy="no-referrer"
+                      containerClassName="w-full h-full"
                       className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
@@ -381,7 +381,7 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                       <h4 className="text-[14px] sm:text-[15px] font-extrabold text-[#141414] dark:text-white group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors mb-1">
                         {item.title}
                       </h4>
-                      <p className="text-[12px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed line-clamp-2">
+                      <p className="text-[12px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed line-clamp-2">
                         {item.category}
                       </p>
                     </div>

@@ -170,7 +170,7 @@ export const ZarinPalGatewaySimulator: React.FC<ZarinPalGatewaySimulatorProps> =
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-[16px] sm:text-[18px] font-black tracking-tight text-white">
+              <h3 className="text-[16px] sm:text-[18px] font-black text-white">
                 درگاه پرداخت اینترنتی زرین‌پال
               </h3>
               <span className="bg-white/20 text-[11px] font-mono px-2 py-0.5 rounded text-amber-300">

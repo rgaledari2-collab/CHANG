@@ -219,7 +219,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
   return (
     <section
       id="contact"
-      className="py-14 lg:py-20 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors"
+      className="py-14 lg:py-20 bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] transition-colors overflow-x-clip"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -241,26 +241,26 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
               )}
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-black text-[#141414] dark:text-[#f5f0ea] leading-tight tracking-[-0.02em] mb-3.5 [text-wrap:balance]">
+            <h2 className="text-[22px] sm:text-[30px] lg:text-[36px] font-black text-[#141414] dark:text-[#f5f0ea] leading-[1.42] sm:leading-[1.3] lg:leading-[1.24] mb-3.5 [text-wrap:balance]">
               {contactCMS.titleLine1}{' '}
               <span className="text-[#BF1C2C] dark:text-[#E04858]">{contactCMS.titleAccent}</span>
             </h2>
-            <p className="text-[15px] text-[#5C534B] dark:text-[#B8B0A6] leading-relaxed mb-8">
+            <p className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] leading-[1.85] sm:leading-[1.72] mb-8">
               {contactCMS.description}
             </p>
 
             <dl className="space-y-4">
               {/* Direct Phone & Quick WhatsApp Row */}
-              <div className="p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 flex flex-col gap-4">
+              <div className="p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 flex flex-col gap-4">
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#BF1C2C]/10 text-[#BF1C2C] dark:text-[#E04858] flex items-center justify-center shrink-0">
                     <PhoneCall className="w-5 h-5" />
                   </div>
                   <div className="flex-1">
-                    <dt className="text-[12px] text-[#5C534B] dark:text-[#B8B0A6] font-medium mb-0.5">
+                    <dt className="text-[12px] text-[#525250] dark:text-[#B8B0A6] font-medium mb-0.5">
                       شماره تماس مستقیم و مشاوره
                     </dt>
-                    <dd className="text-[18px] font-black text-[#141414] dark:text-white flex items-center justify-between">
+                    <dd className="text-[17px] sm:text-[18px] font-black text-[#141414] dark:text-white flex flex-wrap items-center justify-between gap-2">
                       <a
                         href={`tel:${configPhone}`}
                         className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors dir-ltr font-mono tabular-nums"
@@ -269,7 +269,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                       </a>
                       <a
                         href={`tel:${configPhone}`}
-                        className="inline-flex items-center gap-1 text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858] hover:underline"
+                        className="inline-flex items-center gap-1 text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858] hover:underline whitespace-nowrap"
                       >
                         <span>تماس تلفنی</span>
                         <ArrowLeft className="w-3.5 h-3.5" />
@@ -278,7 +278,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                   </div>
                 </div>
 
-                <div className="pt-3.5 border-t border-[#E5DDD2] dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="pt-3.5 border-t border-[#ECEBE8] dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5">
                   {orderedBranches.map((bKey) => {
                     const branch = branches[bKey];
                     const isSelected = preferredBranch === bKey;
@@ -290,15 +290,15 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border text-[12px] font-bold transition-colors whitespace-nowrap ${
+                        className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border text-[12px] font-bold text-center leading-snug transition-colors ${
                           isSelected
                             ? 'bg-[#BF1C2C]/8 dark:bg-[#BF1C2C]/15 border-[#BF1C2C] text-[#141414] dark:text-white'
-                            : 'bg-[#FBF9F6] dark:bg-[#0B0909] border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[#141414] dark:text-white'
+                            : 'bg-[#FCFCFB] dark:bg-[#0B0909] border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] text-[#141414] dark:text-white'
                         }`}
                       >
-                        <MessageSquare className="w-3.5 h-3.5 text-[#BF1C2C]" />
+                        <MessageSquare className="w-3.5 h-3.5 text-[#BF1C2C] shrink-0" />
                         <span>واتساپ مشاور {branch.city}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#5C534B]" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#525250] shrink-0" />
                       </a>
                     );
                   })}
@@ -316,7 +316,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                     className={`p-5 rounded-2xl bg-white dark:bg-[#141110] border flex items-start gap-3.5 transition-colors ${
                       isSelected
                         ? 'border-[#BF1C2C] dark:border-[#E04858]'
-                        : 'border-[#E5DDD2] dark:border-white/10'
+                        : 'border-[#ECEBE8] dark:border-white/10'
                     }`}
                   >
                     <div
@@ -337,7 +337,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                           className={`text-[11px] font-bold ${
                             isSelected
                               ? 'text-[#BF1C2C] dark:text-[#E04858]'
-                              : 'text-[#5C534B] dark:text-[#B8B0A6]'
+                              : 'text-[#525250] dark:text-[#B8B0A6]'
                           }`}
                         >
                           {isSelected ? 'شعبه فعال انتخابی' : branch.isMain ? 'دفتر مرکزی' : 'شعبه فعال'}
@@ -351,7 +351,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                           href={branch.instagram}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#BF1C2C] dark:hover:text-[#E04858]"
+                          className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#BF1C2C] dark:hover:text-[#E04858]"
                         >
                           <Instagram className="w-3.5 h-3.5" />
                           <span>
@@ -366,12 +366,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
               })}
 
               {/* Working Hours */}
-              <div className="p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 flex items-center gap-3.5">
+              <div className="p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 flex items-center gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-[#BF1C2C]/10 text-[#BF1C2C] dark:text-[#E04858] flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <dt className="text-[12px] text-[#5C534B] dark:text-[#B8B0A6] font-medium mb-0.5">
+                  <dt className="text-[12px] text-[#525250] dark:text-[#B8B0A6] font-medium mb-0.5">
                     ساعات فعالیت و پذیرش
                   </dt>
                   <dd className="text-[14px] font-bold text-[#141414] dark:text-white">
@@ -383,9 +383,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
           </div>
 
           {/* Form Card */}
-          <div className="lg:col-span-7 bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/10 rounded-2xl p-5 sm:p-8 lg:p-10">
+          <div className="lg:col-span-7 bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 rounded-2xl p-5 sm:p-8 lg:p-10">
             {/* Header Mode Switcher */}
-            <div className="mb-6 p-1.5 bg-[#FBF9F6] dark:bg-[#0B0909] rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 border border-[#E5DDD2] dark:border-white/10">
+            <div className="mb-6 p-1.5 bg-[#FCFCFB] dark:bg-[#0B0909] rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 border border-[#ECEBE8] dark:border-white/10">
               <button
                 type="button"
                 onClick={() => {
@@ -395,7 +395,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                 className={`flex-1 py-2.5 px-3 rounded-lg text-[12.5px] sm:text-[14px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
                   activeTab === 'registration'
                     ? 'bg-[#BF1C2C] text-white'
-                    : 'text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
+                    : 'text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
                 }`}
               >
                 <CreditCard className="w-4 h-4 shrink-0" />
@@ -411,7 +411,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                 className={`flex-1 py-2.5 px-3 rounded-lg text-[12.5px] sm:text-[14px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
                   activeTab === 'consultation'
                     ? 'bg-[#141414] dark:bg-[#f5f0ea] text-white dark:text-[#141414]'
-                    : 'text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
+                    : 'text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white'
                 }`}
               >
                 <CalendarCheck className="w-4 h-4 shrink-0" />
@@ -439,7 +439,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                         className={`p-3.5 rounded-xl border text-right transition-colors flex flex-col justify-between cursor-pointer ${
                           isSelected
                             ? 'border-[#BF1C2C] bg-[#BF1C2C]/5 dark:bg-[#BF1C2C]/15 text-[#141414] dark:text-white'
-                            : 'border-[#E5DDD2] dark:border-white/10 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#5C534B] dark:text-[#B8B0A6]'
+                            : 'border-[#ECEBE8] dark:border-white/10 bg-[#FCFCFB] dark:bg-[#0B0909] text-[#525250] dark:text-[#B8B0A6]'
                         }`}
                       >
                         <div className="flex items-center justify-between w-full mb-1">
@@ -448,7 +448,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                             className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center ${
                               isSelected
                                 ? 'border-[#BF1C2C] bg-[#BF1C2C]'
-                                : 'border-[#5C534B]'
+                                : 'border-[#525250]'
                             }`}
                           >
                             {isSelected && (
@@ -456,7 +456,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                             )}
                           </span>
                         </div>
-                        <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6]">
+                        <span className="text-[11px] text-[#525250] dark:text-[#B8B0A6]">
                           {branch.address}
                         </span>
                       </button>
@@ -471,20 +471,22 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                   نام و نام‌خانوادگی هنرجو <span className="text-[#BF1C2C]">*</span>
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#5C534B] dark:text-[#B8B0A6]">
+                  <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#525250] dark:text-[#B8B0A6]">
                     <User className="w-4 h-4" />
                   </div>
                   <input
                     ref={nameInputRef}
                     id="full-name"
                     type="text"
+                    autoComplete="name"
+                    enterKeyHint="next"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="مثلاً: مریم احمدی"
-                    className={`w-full pr-10 pl-4 py-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border text-[15px] text-[#141414] dark:text-white transition-colors focus:outline-none focus:ring-2 ${
+                    className={`w-full pr-10 pl-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] border text-[15px] text-[#141414] dark:text-white transition-colors focus:outline-none focus:ring-2 ${
                       nameError
                         ? 'border-red-500 focus:ring-red-500/20'
-                        : 'border-[#E5DDD2] dark:border-white/15 focus:border-[#BF1C2C] focus:ring-[#BF1C2C]/20'
+                        : 'border-[#ECEBE8] dark:border-white/15 focus:border-[#BF1C2C] focus:ring-[#BF1C2C]/20'
                     }`}
                     required
                   />
@@ -503,7 +505,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                   شماره موبایل برای تماس و هماهنگی <span className="text-[#BF1C2C]">*</span>
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#5C534B] dark:text-[#B8B0A6]">
+                  <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#525250] dark:text-[#B8B0A6]">
                     <Phone className="w-4 h-4" />
                   </div>
                   <input
@@ -511,13 +513,16 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                     id="phone"
                     type="tel"
                     inputMode="tel"
+                    autoComplete="tel"
+                    enterKeyHint="next"
+                    dir="ltr"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="مثال: ۰۹۳۵۹۳۵۲۷۳۸"
-                    className={`w-full pr-10 pl-4 py-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border text-[15px] text-[#141414] dark:text-white transition-colors focus:outline-none focus:ring-2 ${
+                    placeholder="09359352738"
+                    className={`w-full pr-10 pl-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] border text-[15px] text-right text-[#141414] dark:text-white transition-colors focus:outline-none focus:ring-2 ${
                       phoneError
                         ? 'border-red-500 focus:ring-red-500/20'
-                        : 'border-[#E5DDD2] dark:border-white/15 focus:border-[#BF1C2C] focus:ring-[#BF1C2C]/20'
+                        : 'border-[#ECEBE8] dark:border-white/15 focus:border-[#BF1C2C] focus:ring-[#BF1C2C]/20'
                     }`}
                     required
                   />
@@ -537,14 +542,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                     ساز یا دوره مورد نظر
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#5C534B] dark:text-[#B8B0A6]">
+                    <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#525250] dark:text-[#B8B0A6]">
                       <Music2 className="w-4 h-4" />
                     </div>
                     <select
                       id="course-select"
                       value={course}
                       onChange={(e) => setCourse(e.target.value)}
-                      className="w-full pr-10 pl-4 py-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/15 text-[14px] text-[#141414] dark:text-white focus:outline-none focus:border-[#BF1C2C] focus:ring-2 focus:ring-[#BF1C2C]/20"
+                      className="w-full pr-10 pl-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/15 text-[14px] text-[#141414] dark:text-white focus:outline-none focus:border-[#BF1C2C] focus:ring-2 focus:ring-[#BF1C2C]/20"
                     >
                       <option value="">هنوز تصمیم نگرفته‌ام (مشاوره کلی {currentBranchInfo.name})</option>
                       {branchCourses.length > 0 && (
@@ -574,25 +579,27 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                     سن هنرجو (سال)
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#5C534B] dark:text-[#B8B0A6]">
+                    <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#525250] dark:text-[#B8B0A6]">
                       <Calendar className="w-4 h-4" />
                     </div>
                     <input
                       id="student-age"
                       type="number"
+                      inputMode="numeric"
+                      enterKeyHint="next"
                       min="3"
                       max="99"
                       value={studentAge}
                       onChange={(e) => setStudentAge(e.target.value)}
                       placeholder="مثلاً: ۱۲"
-                      className="w-full pr-10 pl-4 py-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/15 text-[14px] text-[#141414] dark:text-white focus:outline-none focus:border-[#BF1C2C] focus:ring-2 focus:ring-[#BF1C2C]/20"
+                      className="w-full pr-10 pl-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/15 text-[14px] text-[#141414] dark:text-white focus:outline-none focus:border-[#BF1C2C] focus:ring-2 focus:ring-[#BF1C2C]/20"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Dynamic Payment Option Box */}
-              <div className="p-4 rounded-2xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/10 space-y-2.5">
+              <div className="p-4 rounded-2xl bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/10 space-y-2.5">
                 <label className="block text-[13px] font-bold text-[#141414] dark:text-white">
                   شیوه ثبت درخواست و پرداخت در شاپرک:
                 </label>
@@ -603,13 +610,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                     className={`cursor-pointer p-3.5 rounded-xl border flex items-center justify-between transition-colors ${
                       paymentChoice === 'tuition'
                         ? 'border-[#BF1C2C] bg-white dark:bg-[#141110]'
-                        : 'border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]/50'
+                        : 'border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C]/50'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <div
                         className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                          paymentChoice === 'tuition' ? 'border-[#BF1C2C]' : 'border-[#5C534B]'
+                          paymentChoice === 'tuition' ? 'border-[#BF1C2C]' : 'border-[#525250]'
                         }`}
                       >
                         {paymentChoice === 'tuition' && (
@@ -620,7 +627,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                         <span className="text-[13px] font-bold text-[#141414] dark:text-white block">
                           پرداخت مستقیم شهریه دوره (ثبت‌نام قطعی)
                         </span>
-                        <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6]">
+                        <span className="text-[11px] text-[#525250] dark:text-[#B8B0A6]">
                           شهریه مصوب ترم {activeSessionCount.toLocaleString('fa-IR')} جلسه‌ای
                         </span>
                       </div>
@@ -635,13 +642,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                     className={`cursor-pointer p-3.5 rounded-xl border flex items-center justify-between transition-colors ${
                       paymentChoice === 'placement_deposit'
                         ? 'border-[#BF1C2C] bg-white dark:bg-[#141110]'
-                        : 'border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]/50'
+                        : 'border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C]/50'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <div
                         className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                          paymentChoice === 'placement_deposit' ? 'border-[#BF1C2C]' : 'border-[#5C534B]'
+                          paymentChoice === 'placement_deposit' ? 'border-[#BF1C2C]' : 'border-[#525250]'
                         }`}
                       >
                         {paymentChoice === 'placement_deposit' && (
@@ -652,7 +659,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                         <span className="text-[13px] font-bold text-[#141414] dark:text-white block">
                           بیعانه رزرو نوبت تعیین سطح تخصصی
                         </span>
-                        <span className="text-[11px] text-[#5C534B] dark:text-[#B8B0A6]">
+                        <span className="text-[11px] text-[#525250] dark:text-[#B8B0A6]">
                           کسر کامل از شهریه پس از ثبت‌نام
                         </span>
                       </div>
@@ -667,19 +674,19 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                     className={`cursor-pointer p-3 rounded-xl border flex items-center gap-2.5 transition-colors ${
                       paymentChoice === 'none'
                         ? 'border-[#141414] dark:border-white bg-white dark:bg-[#141110]'
-                        : 'border-[#E5DDD2] dark:border-white/10 hover:border-[#BF1C2C]/50'
+                        : 'border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C]/50'
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                        paymentChoice === 'none' ? 'border-[#141414] dark:border-white' : 'border-[#5C534B]'
+                        paymentChoice === 'none' ? 'border-[#141414] dark:border-white' : 'border-[#525250]'
                       }`}
                     >
                       {paymentChoice === 'none' && (
                         <div className="w-2 h-2 rounded-full bg-[#141414] dark:bg-white" />
                       )}
                     </div>
-                    <span className="text-[12px] text-[#5C534B] dark:text-[#B8B0A6]">
+                    <span className="text-[12px] text-[#525250] dark:text-[#B8B0A6]">
                       فقط تماس تلفنی و هماهنگی حضوری (بدون پرداخت آنلاین در این مرحله)
                     </span>
                   </label>
@@ -697,14 +704,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="تجربه قبلی موسیقی، زمان ترجیحی تماس یا کلاس و..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#FBF9F6] dark:bg-[#0B0909] border border-[#E5DDD2] dark:border-white/15 text-[14px] text-[#141414] dark:text-white focus:outline-none focus:border-[#BF1C2C] focus:ring-2 focus:ring-[#BF1C2C]/20 resize-y"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/15 text-[14px] text-[#141414] dark:text-white focus:outline-none focus:border-[#BF1C2C] focus:ring-2 focus:ring-[#BF1C2C]/20 resize-y"
                 />
               </div>
 
               {/* Status Message */}
               {formStatus && (
                 <div
-                  className="p-4 rounded-xl flex items-start gap-3 bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-white border border-[#BF1C2C]"
+                  className="p-4 rounded-xl flex items-start gap-3 bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-white border border-[#BF1C2C]"
                   role="status"
                   aria-live="polite"
                 >
@@ -738,7 +745,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                 )}
               </button>
 
-              <div className="flex items-center justify-center gap-2 pt-2 text-[12px] text-[#5C534B] dark:text-[#B8B0A6]">
+              <div className="flex items-center justify-center gap-2 pt-2 text-[12px] text-[#525250] dark:text-[#B8B0A6]">
                 <ShieldCheck className="w-4 h-4 text-[#BF1C2C]" />
                 <span>اطلاعات تماس شما به صورت محرمانه نزد آموزشگاه چنگ محفوظ است.</span>
               </div>

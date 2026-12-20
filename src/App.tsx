@@ -62,11 +62,11 @@ const PaymentGatewayHall = lazy(() =>
 function SectionFallback() {
   return (
     <div
-      className="w-full py-28 flex flex-col items-center justify-center gap-3 bg-[#FBF9F6] dark:bg-[#0B0909]"
+      className="w-full py-28 flex flex-col items-center justify-center gap-3 bg-[#FCFCFB] dark:bg-[#0B0909]"
       aria-hidden="true"
     >
-      <div className="w-8 h-8 rounded-full border-2 border-[#E5DDD2] dark:border-white/15 border-t-[#BF1C2C] animate-spin" />
-      <span className="text-[12px] font-bold text-[#5C534B] dark:text-[#B8B0A6]">
+      <div className="w-8 h-8 rounded-full border-2 border-[#ECEBE8] dark:border-white/15 border-t-[#BF1C2C] animate-spin" />
+      <span className="text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6]">
         در حال بارگذاری بخش...
       </span>
     </div>
@@ -306,7 +306,7 @@ function MainApp() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen w-full max-w-[100vw] overflow-x-hidden flex flex-col bg-[#FBF9F6] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] selection:bg-[#BF1C2C] selection:text-white transition-colors"
+      className="min-h-screen w-full max-w-[100vw] overflow-x-hidden flex flex-col bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] selection:bg-[#BF1C2C] selection:text-white transition-colors"
     >
       <a
         href="#main-content"
@@ -422,7 +422,7 @@ function MainApp() {
               className="stage-3d-portal w-full will-change-[transform,opacity,filter]"
             >
               {/* Frameless Editorial Sub-Hall Header Strip */}
-              <div className="relative border-b border-[#E5DDD2] dark:border-white/10 bg-[#FBF9F6] dark:bg-[#0B0909]">
+              <div className="relative border-b border-[#ECEBE8] dark:border-white/10 bg-[#FCFCFB] dark:bg-[#0B0909]">
                 {/* Animated Hall Progress Line */}
                 <div className="absolute bottom-[-1px] right-0 left-0 h-[2px] bg-transparent overflow-hidden pointer-events-none" aria-hidden="true">
                   <motion.div
@@ -444,10 +444,10 @@ function MainApp() {
                     <div className="text-[12px] font-medium text-[#BF1C2C] dark:text-[#E04858] mb-1.5">
                       {HALL_METADATA[activeView].kicker}
                     </div>
-                    <h1 className="font-black text-2xl sm:text-3xl lg:text-[34px] text-[#141414] dark:text-[#f5f0ea] tracking-[-0.02em] leading-tight">
+                    <h1 className="font-black text-2xl sm:text-3xl lg:text-[34px] text-[#141414] dark:text-[#f5f0ea] leading-tight">
                       {HALL_METADATA[activeView].title}
                     </h1>
-                    <p className="text-[14px] sm:text-[15px] text-[#5C534B] dark:text-[#B8B0A6] mt-1.5 max-w-2xl">
+                    <p className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] mt-1.5 max-w-2xl">
                       {HALL_METADATA[activeView].subtitle}
                     </p>
                   </motion.div>
@@ -462,7 +462,7 @@ function MainApp() {
                     <button
                       type="button"
                       onClick={() => handleNavigate('home')}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-all active:scale-97 cursor-pointer whitespace-nowrap"
                     >
                       <Home className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
                       <span>بازگشت به صفحه اصلی</span>
@@ -472,7 +472,7 @@ function MainApp() {
                       <button
                         type="button"
                         onClick={() => handleNavigate(prevHall)}
-                        className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-all active:scale-97 cursor-pointer whitespace-nowrap"
                         title={`بخش قبلی: ${HALL_METADATA[prevHall].title}`}
                       >
                         <ChevronRight className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
@@ -482,7 +482,7 @@ function MainApp() {
                       <button
                         type="button"
                         onClick={() => handleNavigate(nextHall)}
-                        className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#5C534B] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-all active:scale-97 cursor-pointer whitespace-nowrap"
                         title={`بخش بعدی: ${HALL_METADATA[nextHall].title}`}
                       >
                         <span className="hidden sm:inline">بخش بعدی</span>
@@ -540,7 +540,7 @@ function MainApp() {
               </motion.div>
 
               {/* Clean Bottom Editorial Chapter Switcher */}
-              <div className="border-t border-[#E5DDD2] dark:border-white/10 bg-[#FBF9F6] dark:bg-[#0B0909]">
+              <div className="border-t border-[#ECEBE8] dark:border-white/10 bg-[#FCFCFB] dark:bg-[#0B0909]">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
                   <button
                     type="button"
@@ -555,7 +555,7 @@ function MainApp() {
                     <button
                       type="button"
                       onClick={() => handleNavigate(prevHall)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141110] text-[#141414] dark:text-[#f5f0ea] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[12px] font-bold transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141110] text-[#141414] dark:text-[#f5f0ea] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] text-[12px] font-bold transition-all active:scale-97 cursor-pointer whitespace-nowrap"
                     >
                       <ChevronRight className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
                       <span>{HALL_METADATA[prevHall].title}</span>
@@ -564,7 +564,7 @@ function MainApp() {
                     <button
                       type="button"
                       onClick={() => handleNavigate(nextHall)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141110] text-[#141414] dark:text-[#f5f0ea] border border-[#E5DDD2] dark:border-white/15 hover:border-[#BF1C2C] text-[12px] font-bold transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141110] text-[#141414] dark:text-[#f5f0ea] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] text-[12px] font-bold transition-all active:scale-97 cursor-pointer whitespace-nowrap"
                     >
                       <span>{HALL_METADATA[nextHall].title}</span>
                       <ChevronLeft className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
@@ -579,7 +579,11 @@ function MainApp() {
 
       <Footer onOpenAdmin={() => openCmsTab('overview')} />
       <BackToTop />
-      <QuickActionBar onOpenConsultation={() => handleNavigate('contact')} />
+      <QuickActionBar
+        activeView={activeView}
+        onNavigate={handleNavigate}
+        onOpenConsultation={() => handleNavigate('contact')}
+      />
 
       <Suspense fallback={null}>
         {Boolean(payingCourse) && (
