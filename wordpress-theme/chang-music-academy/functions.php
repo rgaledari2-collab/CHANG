@@ -277,7 +277,7 @@ function chang_get_teachers_from_wp() {
 	foreach ( $posts as $p ) {
 		$thumb_url = get_the_post_thumbnail_url( $p->ID, 'large' );
 		if ( ! $thumb_url ) {
-			$thumb_url = get_post_meta( $p->ID, '_chang_teacher_image_fallback', true ) ?: '/images/teacher-piano.jpg';
+			$thumb_url = get_post_meta( $p->ID, '_chang_teacher_image_fallback', true ) ?: 'images/teacher-siavash.webp';
 		}
 
 		$raw_records = get_post_meta( $p->ID, '_chang_teacher_records', true );
@@ -323,7 +323,7 @@ function chang_get_gallery_from_wp() {
 				'category' => 'موسیقی کلاسیک',
 				'date'     => 'پاییز ۱۴۰۳',
 				'location' => 'شعبه خرمشهر',
-				'image'    => '/images/gallery-1.jpg',
+				'image'    => 'images/event-piano-strings.webp',
 			),
 			array(
 				'id'       => 'gal-2',
@@ -331,7 +331,7 @@ function chang_get_gallery_from_wp() {
 				'category' => 'موسیقی دستگاهی ایران',
 				'date'     => 'تابستان ۱۴۰۳',
 				'location' => 'شعبه خرمشهر',
-				'image'    => '/images/gallery-2.jpg',
+				'image'    => 'images/event-persian-ensemble.webp',
 			),
 			array(
 				'id'       => 'gal-3',
@@ -339,7 +339,7 @@ function chang_get_gallery_from_wp() {
 				'category' => 'دپارتمان کودک',
 				'date'     => 'بهار ۱۴۰۳',
 				'location' => 'شعبه آبادان و خرمشهر',
-				'image'    => '/images/gallery-3.jpg',
+				'image'    => 'images/event-kids-orff.webp',
 			),
 			array(
 				'id'       => 'gal-4',
@@ -347,14 +347,14 @@ function chang_get_gallery_from_wp() {
 				'category' => 'دپارتمان گیتار',
 				'date'     => 'زمستان ۱۴۰۲',
 				'location' => 'شعبه آبادان',
-				'image'    => '/images/gallery-4.jpg',
+				'image'    => 'images/event-guitar-quartet.webp',
 			),
 		);
 	}
 
 	$items = array();
 	foreach ( $posts as $p ) {
-		$thumb_url = get_the_post_thumbnail_url( $p->ID, 'large' ) ?: '/images/gallery-1.jpg';
+		$thumb_url = get_the_post_thumbnail_url( $p->ID, 'large' ) ?: 'images/event-piano-strings.webp';
 		$items[]   = array(
 			'id'       => 'wp-gal-' . $p->ID,
 			'title'    => $p->post_title,
@@ -380,7 +380,7 @@ function chang_get_full_site_payload() {
 	$portal_defs  = array(
 		1 => array( 'سازها و دوره‌های آموزشی', 'برنامه کلاسی مجزای شعبه خرمشهر و شعبه آبادان + استعلام شهریه', '۱۲ دپارتمان فعال در دو شعبه' ),
 		2 => array( 'اساتید و هیئت علمی', 'معرفی اساتید شعبه خرمشهر و شعبه آبادان، روزهای حضور و سوابق صحنه‌ای', '۲۵+ استاد برجسته دانشگاهی' ),
-		3 => array( 'درگاه پرداخت آنلاین', 'پرداخت شهریه ترم و واریز بیعانه تعیین سطح به تفکیک شعبه', 'درگاه امن شاپرک' ),
+		3 => array( 'پرداخت آنلاین شهریه', 'پرداخت شهریه ترم و واریز بیعانه تعیین سطح به تفکیک شعبه', 'پرداخت امن شاپرک' ),
 		4 => array( 'پیشینه، منشور و آمار چنگ', 'روایت ۱۹ سال فعالیت مستمر از ۱۳۸۵ تا امروز و استانداردهای آموزشی ما', 'تأسیس ۱۳۸۵ • خرمشهر و آبادان' ),
 		5 => array( 'شاخص‌ها و آمار رسمی', 'کارنامه آموزشی و دست‌آوردهای هنرجویان در دو شعبه', 'کارنامه رسمی' ),
 		6 => array( 'کنسرت‌ها و گالری اجراها', 'تقویم رسیتال‌های فصلی، ویدیوی صحنه و آرشیو تصویری اجرای هنرجویان', 'بیش از ۴۵ رسیتال رسمی' ),
@@ -520,7 +520,7 @@ function chang_get_full_site_payload() {
 			'titleLine1' => 'چرا چنگ انتخاب اول',
 			'titleAccent'=> 'خانواده‌ها و هنرمندان است؟',
 			'leadQuote'  => get_theme_mod( 'chang_manifesto_quote', 'ما معتقدیم یادگیری موسیقی زمانی به ثمر می‌نشیند که سه ضلع «استاد صاحب‌سبک»، «سیلابس مدون ترمی» و «تجربه واقعی اجرای روی صحنه» در کنار هم قرار گیرند.' ),
-			'image'      => '/images/gallery-1.jpg',
+			'image'      => 'images/event-piano-strings.webp',
 			'imageBadgeYear' => 'EST. 2006',
 			'imageCaption'   => 'آموزش تک‌به‌تک همراه با کارگاه‌های گروه‌نوازی',
 			'pillars'    => array(),
@@ -548,7 +548,7 @@ function chang_get_full_site_payload() {
 			'videoSubtitle'       => get_theme_mod( 'chang_ev_video_sub', 'کیفیت صدابرداری زنده از اجرای هنرجویان دوره‌های متوسطه و عالی بر روی صحنه' ),
 			'videoDuration'       => '۰۴:۱۸ دقیقه',
 			'videoEmbedUrl'       => '',
-			'videoPosterImage'    => '/images/gallery-1.jpg',
+			'videoPosterImage'    => 'images/event-piano-strings.webp',
 			'galleryEyebrow'      => 'قاب‌های ماندگار از دو شعبه',
 			'galleryTitle'        => 'آلبوم تصویری اجراها و کارگاه‌ها',
 			'gallerySubtitle'     => 'برای مشاهده تصویر در ابعاد بزرگ‌تر روی عکس کلیک کنید.',

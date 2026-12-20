@@ -35,14 +35,14 @@ export const Manifesto: React.FC = () => {
           «{cms.leadQuote}»
         </blockquote>
 
-        <div className="reveal-on-scroll reveal-delay-2 w-14 h-[2px] bg-[#BF1C2C] dark:bg-[#E04858] mx-auto mb-8" />
+        <div className="editorial-rule editorial-rule-center reveal-delay-2 w-14 h-[2px] bg-[#BF1C2C] dark:bg-[#E04858] mx-auto mb-8" />
 
         {cms.pillars && cms.pillars.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-right mt-6">
             {cms.pillars.map((pillar, idx) => (
               <div
                 key={pillar.id || idx}
-                className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10"
+                className={`reveal-on-scroll reveal-delay-${Math.min(6, idx + 1)} p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10`}
               >
                 <div className="text-[12px] font-mono font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1">
                   {pillar.num} · {pillar.subtitle}

@@ -293,7 +293,7 @@ function chang_get_default_teachers_seed() {
 			'specialty'       => 'پیانو کلاسیک، هارمونی و آهنگسازی',
 			'branch'          => 'khorramshahr',
 			'attendanceDays'  => 'شنبه، دوشنبه و چهارشنبه (شعبه خرمشهر)',
-			'image'           => '/images/teacher-piano.jpg',
+			'image'           => 'images/teacher-siavash.webp',
 			'experienceYears' => 18,
 			'education'       => 'کارشناسی ارشد نوازندگی پیانو از دانشگاه هنر تهران',
 			'stageRecords'    => array(
@@ -310,7 +310,7 @@ function chang_get_default_teachers_seed() {
 			'specialty'       => 'تار، سه‌تار و ردیف‌نوازی ایرانی',
 			'branch'          => 'khorramshahr',
 			'attendanceDays'  => 'یکشنبه، سه‌شنبه و پنج‌شنبه (شعبه خرمشهر)',
-			'image'           => '/images/teacher-tar.jpg',
+			'image'           => 'images/teacher-sohrab.webp',
 			'experienceYears' => 22,
 			'education'       => 'فارغ‌التحصیل ممتاز هنرستان عالی موسیقی و کارشناس نوازندگی ایرانی',
 			'stageRecords'    => array(
@@ -327,7 +327,7 @@ function chang_get_default_teachers_seed() {
 			'specialty'       => 'سنتور، کمانچه و گروه‌نوازی ایرانی',
 			'branch'          => 'khorramshahr',
 			'attendanceDays'  => 'شنبه و سه‌شنبه (شعبه خرمشهر)',
-			'image'           => '/images/teacher-santoor.jpg',
+			'image'           => 'images/teacher-arghavan.webp',
 			'experienceYears' => 14,
 			'education'       => 'کارشناسی نوازندگی ساز ایرانی از دانشگاه فرهنگ و هنر',
 			'stageRecords'    => array(
@@ -344,7 +344,7 @@ function chang_get_default_teachers_seed() {
 			'specialty'       => 'موسیقی کودک (متد کارل اُرف)، بلز و فلوت ریکوردر',
 			'branch'          => 'khorramshahr',
 			'attendanceDays'  => 'شنبه، دوشنبه و چهارشنبه (شعبه خرمشهر)',
-			'image'           => '/images/teacher-orff.jpg',
+			'image'           => 'images/teacher-mahsa.webp',
 			'experienceYears' => 11,
 			'education'       => 'دارای گواهینامه بین‌المللی پداگوژی اُرف-شول‌ورک و روان‌شناسی تربیتی کودک',
 			'stageRecords'    => array(
@@ -363,7 +363,7 @@ function chang_get_default_teachers_seed() {
 			'specialty'       => 'گیتار فلامنکو، کلاسیک و آکوستیک',
 			'branch'          => 'abadan',
 			'attendanceDays'  => 'شنبه، دوشنبه و چهارشنبه (شعبه آبادان)',
-			'image'           => '/images/teacher-guitar.jpg',
+			'image'           => 'images/teacher-ramin.webp',
 			'experienceYears' => 16,
 			'education'       => 'کارشناس موسیقی و پژوهشگر سبک‌های فلامنکو و کلاسیک اسپانیا',
 			'stageRecords'    => array(
@@ -380,7 +380,7 @@ function chang_get_default_teachers_seed() {
 			'specialty'       => 'پیانو کلاسیک، نئوکلاسیک و تربیت شنوایی',
 			'branch'          => 'abadan',
 			'attendanceDays'  => 'یکشنبه، سه‌شنبه و پنج‌شنبه (شعبه آبادان)',
-			'image'           => '/images/teacher-piano.jpg',
+			'image'           => 'images/teacher-niloufar.webp',
 			'experienceYears' => 13,
 			'education'       => 'کارشناسی نوازندگی ساز جهانی (پیانو) از دانشگاه هنر',
 			'stageRecords'    => array(
@@ -397,7 +397,7 @@ function chang_get_default_teachers_seed() {
 			'specialty'       => 'ویولن کلاسیک، ویولن ایرانی و ویولنسل',
 			'branch'          => 'abadan',
 			'attendanceDays'  => 'دوشنبه و پنج‌شنبه (آبادان) | یکشنبه و چهارشنبه (خرمشهر)',
-			'image'           => '/images/teacher-violin.jpg',
+			'image'           => 'images/teacher-kianoush.webp',
 			'experienceYears' => 19,
 			'education'       => 'کارشناسی ارشد نوازندگی ویولن و رهبری آنسامبل زهی',
 			'stageRecords'    => array(
@@ -414,7 +414,7 @@ function chang_get_default_teachers_seed() {
 			'specialty'       => 'تنبک، دف، کاخون و ریتم‌شناسی ادواری',
 			'branch'          => 'abadan',
 			'attendanceDays'  => 'شنبه و چهارشنبه (شعبه آبادان)',
-			'image'           => '/images/teacher-tar.jpg',
+			'image'           => 'images/teacher-farzad.webp',
 			'experienceYears' => 15,
 			'education'       => 'فارغ‌التحصیل نوازندگی سازهای کوبه‌ای و شاگرد ارشد مکتب بهمن رجبی',
 			'stageRecords'    => array(

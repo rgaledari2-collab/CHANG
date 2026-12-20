@@ -189,7 +189,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
       if (paymentChoice !== 'none' && onOpenPayment && selectedCourseObj) {
         setFormStatus({
           success: true,
-          text: `اطلاعات هنرجو ${fullName.trim()} با موفقیت ثبت شد. در حال هدایت به درگاه شاپرک جهت ${
+          text: `اطلاعات هنرجو ${fullName.trim()} با موفقیت ثبت شد. در حال انتقال به صفحه پرداخت آنلاین جهت ${
             paymentChoice === 'tuition' ? 'پرداخت شهریه دوره' : 'واریز بیعانه رزرو نوبت تعیین سطح'
           }...`,
           isPaymentTriggered: true,
@@ -263,7 +263,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                     <dd className="text-[17px] sm:text-[18px] font-black text-[#141414] dark:text-white flex flex-wrap items-center justify-between gap-2">
                       <a
                         href={`tel:${configPhone}`}
-                        className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors dir-ltr font-mono tabular-nums"
+                        dir="ltr"
+                        className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors font-mono tabular-nums"
                       >
                         {phoneDisplay}
                       </a>
@@ -732,7 +733,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
                   <>
                     <span>
                       {paymentChoice === 'tuition'
-                        ? 'انتقال به درگاه زرین‌پال و پرداخت شهریه'
+                        ? 'انتقال به صفحه پرداخت زرین‌پال'
                         : `واریز بیعانه ${placementDepositAmount.toLocaleString('fa-IR')} تومانی تعیین سطح در شاپرک`}
                     </span>
                     <ArrowLeft className="w-4 h-4" />

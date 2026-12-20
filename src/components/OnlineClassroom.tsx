@@ -142,7 +142,7 @@ export const OnlineClassroom: React.FC<OnlineClassroomProps> = () => {
               </div>
               <div>
                 <h3 className="text-[18px] sm:text-[20px] font-bold text-[#202124] dark:text-white">
-                  درگاه اتصال به اتاق جلسه با لینک اختصاصی
+                  ورودی اتصال به اتاق جلسه با لینک اختصاصی
                 </h3>
                 <p className="text-[13px] text-[#8996A6] dark:text-[#9ca3af]">
                   لینک کلاس پس از ثبت‌نام پیامک شده یا از استاد دریافت می‌گردد.

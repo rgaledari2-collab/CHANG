@@ -41,6 +41,9 @@
     --color-accent-primary: #BF1C2C;
     --color-accent-brass: #C29B53;
     --color-border-subtle: #ECEBE8;
+    --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-curtain: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-reveal: 0.78s;
   }
 
   h1, h2, h3, h4, h5, h6,
@@ -205,11 +208,88 @@
   transform: scaleX(1);
 }
 
+/* Modern floating hover choreography for instrument/course cards */
+.course-card-modern {
+  position: relative;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+  will-change: transform, box-shadow;
+}
+
+.course-card-modern .course-media-img {
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.course-card-modern .course-media-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgba(229, 199, 135, 0.16) 46%,
+    rgba(255, 255, 255, 0.14) 52%,
+    transparent 76%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.course-card-modern .course-accent-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #C29B53 0%, #BF1C2C 60%, #E04858 100%);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .course-card-modern:hover {
+    transform: translate3d(0, -7px, 0);
+    box-shadow:
+      0 22px 42px -18px rgba(191, 28, 44, 0.2),
+      0 10px 22px -12px rgba(20, 20, 20, 0.12);
+  }
+
+  .dark .course-card-modern:hover {
+    box-shadow:
+      0 24px 48px -18px rgba(224, 72, 88, 0.22),
+      0 12px 24px -12px rgba(0, 0, 0, 0.65);
+  }
+
+  .course-card-modern:hover .course-media-img {
+    transform: scale(1.06) translate3d(0, -2px, 0);
+  }
+
+  .course-card-modern:hover .course-media-sheen {
+    transform: translate3d(120%, 0, 0);
+  }
+
+  .course-card-modern:hover .course-accent-bar {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .teacher-card-modern,
   .teacher-card-modern .teacher-portrait-img,
   .teacher-card-modern .teacher-portrait-sheen,
-  .teacher-card-modern .teacher-accent-bar {
+  .teacher-card-modern .teacher-accent-bar,
+  .course-card-modern,
+  .course-card-modern .course-media-img,
+  .course-card-modern .course-media-sheen,
+  .course-card-modern .course-accent-bar {
     transition: none !important;
     transform: none !important;
   }
@@ -221,43 +301,137 @@
 }
 
 /* =========================================================================
-   SCROLL & SECTION REVEAL ANIMATIONS
+   MUSEUM-EDITORIAL SCROLL, PLATE & HAIRLINE REVEAL ANIMATIONS
+   Weighted gallery deceleration — compositor-only transform & opacity
    ========================================================================= */
-@keyframes sectionFadeIn {
+@keyframes galleryReveal {
   0% {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translate3d(0, 14px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes galleryPlateSettle {
+  0% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes galleryRuleDraw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
   }
 }
 
 .teacher-card,
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translate3d(0, 14px, 0);
   will-change: opacity, transform;
 }
 
 .teacher-card.is-visible,
 .reveal-on-scroll.is-visible {
-  animation: sectionFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: galleryReveal var(--duration-reveal) var(--ease-gallery) forwards;
 }
 
-.teacher-card:nth-child(1), .reveal-delay-1 { animation-delay: 0.05s; }
-.teacher-card:nth-child(2), .reveal-delay-2 { animation-delay: 0.1s; }
-.teacher-card:nth-child(3), .reveal-delay-3 { animation-delay: 0.15s; }
-.teacher-card:nth-child(4), .reveal-delay-4 { animation-delay: 0.2s; }
-.reveal-delay-5 { animation-delay: 0.25s; }
+/* Framed archival / recital plate reveal with calm optical settle */
+.editorial-plate {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  will-change: opacity, transform;
+}
+
+.editorial-plate.is-visible {
+  animation: galleryReveal 0.85s var(--ease-gallery) forwards;
+}
+
+.editorial-plate .editorial-plate-media {
+  overflow: hidden;
+}
+
+.editorial-plate.is-visible .editorial-plate-media img {
+  animation: galleryPlateSettle 1.05s var(--ease-gallery) backwards;
+}
+
+/* Architectural horizontal hairline drawing right-to-left (RTL) */
+.editorial-rule {
+  transform: scaleX(0);
+  transform-origin: right center;
+  opacity: 0.35;
+  will-change: transform, opacity;
+}
+
+.editorial-rule.is-visible {
+  animation: galleryRuleDraw 0.9s var(--ease-gallery) forwards;
+}
+
+.editorial-rule-center {
+  transform-origin: center;
+}
+
+/* Calm editorial staggered delays */
+.teacher-card:nth-child(1), .reveal-delay-1 { animation-delay: 0.06s; }
+.teacher-card:nth-child(2), .reveal-delay-2 { animation-delay: 0.13s; }
+.teacher-card:nth-child(3), .reveal-delay-3 { animation-delay: 0.2s; }
+.teacher-card:nth-child(4), .reveal-delay-4 { animation-delay: 0.27s; }
+.teacher-card:nth-child(5), .reveal-delay-5 { animation-delay: 0.34s; }
+.teacher-card:nth-child(6), .reveal-delay-6 { animation-delay: 0.41s; }
+
+/* Subtle hairline underline glide for editorial links */
+.editorial-link-hover {
+  position: relative;
+}
+
+.editorial-link-hover::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s var(--ease-gallery);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .editorial-link-hover:hover::after {
+    transform: scaleX(1);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .teacher-card,
-  .reveal-on-scroll {
+  .reveal-on-scroll,
+  .editorial-plate,
+  .editorial-rule {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  .editorial-plate .editorial-plate-media img {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .editorial-link-hover::after {
+    transition: none !important;
   }
 }
 
@@ -475,28 +649,18 @@
 
 /* =========================================================================
    HALL & SECTION REVEAL POLISH (coordinated with Motion AnimatePresence)
+   Pure compositor-only transform & opacity — zero full-page blur jank
    ========================================================================= */
-.stage-3d-portal {
-  will-change: transform, opacity, filter;
-}
-
+.stage-3d-portal,
 .stage-3d-home {
-  will-change: transform, opacity, filter;
-}
-
-.stage-3d-portal .teacher-card,
-.stage-3d-portal .reveal-on-scroll {
-  animation: sectionFadeIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stage-3d-portal,
-  .stage-3d-home,
-  .stage-3d-portal .teacher-card,
-  .stage-3d-portal .reveal-on-scroll {
+  .stage-3d-home {
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;
-    filter: none !important;
   }
 }

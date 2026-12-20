@@ -102,22 +102,97 @@ const LOCAL_RESPONSIVE_REGISTRY: Record<string, ResponsiveImageMeta> = {
     intrinsicHeight: 750,
   },
 
-  // Archival Story Photos
-  'story_instruments.webp': {
+  // Restored Archival Story Monograph Plates
+  'images/story-archive-hall.webp': {
     srcSet:
-      'story_instruments_400.webp 400w, story_instruments_600.webp 600w, story_instruments.webp 800w',
-    fallbackSrc: 'story_instruments_600.webp',
-    placeholderKey: 'story_instruments.webp',
-    intrinsicWidth: 800,
-    intrinsicHeight: 1000,
+      'images/story-archive-hall_480.webp 480w, images/story-archive-hall.webp 900w',
+    fallbackSrc: 'images/story-archive-hall.webp',
+    placeholderKey: 'images/story-archive-hall.webp',
+    intrinsicWidth: 900,
+    intrinsicHeight: 1200,
   },
-  'story_practice.webp': {
-    srcSet: 'story_practice_400.webp 400w, story_practice.webp 600w',
-    fallbackSrc: 'story_practice_400.webp',
-    placeholderKey: 'story_practice.webp',
-    intrinsicWidth: 600,
-    intrinsicHeight: 800,
+  'images/story-archive-ensemble.webp': {
+    srcSet:
+      'images/story-archive-ensemble_640.webp 640w, images/story-archive-ensemble.webp 1280w',
+    fallbackSrc: 'images/story-archive-ensemble.webp',
+    placeholderKey: 'images/story-archive-ensemble.webp',
+    intrinsicWidth: 1280,
+    intrinsicHeight: 720,
   },
+  'images/story-archive-manuscript.webp': {
+    srcSet:
+      'images/story-archive-manuscript_480.webp 480w, images/story-archive-manuscript.webp 960w',
+    fallbackSrc: 'images/story-archive-manuscript.webp',
+    placeholderKey: 'images/story-archive-manuscript.webp',
+    intrinsicWidth: 960,
+    intrinsicHeight: 720,
+  },
+
+  // Real Instrument Course Photography (800x500 + 480x300 responsive WebP)
+  ...Object.fromEntries(
+    [
+      'course-piano',
+      'course-tar',
+      'course-santoor',
+      'course-violin',
+      'course-orff',
+      'course-vocal',
+      'course-guitar',
+      'course-percussion',
+      'course-oud',
+    ].map((slug) => [
+      `images/${slug}.webp`,
+      {
+        srcSet: `images/${slug}_480.webp 480w, images/${slug}.webp 800w`,
+        fallbackSrc: `images/${slug}.webp`,
+        placeholderKey: `images/${slug}.webp`,
+        intrinsicWidth: 800,
+        intrinsicHeight: 500,
+      },
+    ])
+  ),
+
+  // Editorial Conservatory Teacher Portraits (600x800 + 400x533 responsive WebP)
+  ...Object.fromEntries(
+    [
+      'teacher-siavash',
+      'teacher-sohrab',
+      'teacher-arghavan',
+      'teacher-mahsa',
+      'teacher-ramin',
+      'teacher-niloufar',
+      'teacher-kianoush',
+      'teacher-farzad',
+    ].map((slug) => [
+      `images/${slug}.webp`,
+      {
+        srcSet: `images/${slug}_400.webp 400w, images/${slug}.webp 600w`,
+        fallbackSrc: `images/${slug}.webp`,
+        placeholderKey: `images/${slug}.webp`,
+        intrinsicWidth: 600,
+        intrinsicHeight: 800,
+      },
+    ])
+  ),
+
+  // Editorial Events Recital Archive Gallery (960x540 + 480x270 responsive WebP)
+  ...Object.fromEntries(
+    [
+      'event-piano-strings',
+      'event-persian-ensemble',
+      'event-kids-orff',
+      'event-guitar-quartet',
+    ].map((slug) => [
+      `images/${slug}.webp`,
+      {
+        srcSet: `images/${slug}_480.webp 480w, images/${slug}.webp 960w`,
+        fallbackSrc: `images/${slug}.webp`,
+        placeholderKey: `images/${slug}.webp`,
+        intrinsicWidth: 960,
+        intrinsicHeight: 540,
+      },
+    ])
+  ),
 };
 
 const PLACEHOLDER_MAP = placeholders as Record<string, string>;

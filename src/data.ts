@@ -41,7 +41,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: رپرتوار رمانتیک، آثار شوپن و قطعات پیانویی استاد جواد معروفی', desc: 'تفسیر موزیکال، کنترل داینامیک پیشرفته و اجرای صحنه‌ای در کنسرت فصلی' }
     ],
     description: 'آموزش جامع پیانو از تکنیک‌های پایه انگشت‌گذاری تا اجرای قطعات رپرتوار کلاسیک و معاصر.',
-    image: '/images/course-piano.jpg',
+    image: 'images/course-piano.webp',
     ageGroup: 'نوجوانان و بزرگسالان',
     instrumentType: 'keyboard',
     level: 'مقدماتی تا عالی',
@@ -71,7 +71,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: ردیف‌نوازی میرزاعبدالله و تکنیک‌های جواب‌آواز و بداهه‌نوازی', desc: 'تحلیل جمله‌بندی ردیف و آمادگی جهت تکنوازی و گروه‌نوازی' }
     ],
     description: 'آموزش تخصصی تار و سه‌تار بر پایه متد هنرستان و ردیف‌نوازی اصیل ایرانی.',
-    image: '/images/course-tar.jpg',
+    image: 'images/course-tar.webp',
     ageGroup: 'نوجوانان و بزرگسالان',
     instrumentType: 'string',
     level: 'مقدماتی تا عالی',
@@ -101,7 +101,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: قطعات کنسرتینو، تکنوازی پیشرفته و همنوازی ارکسترال', desc: 'تکنیک‌های سرعت، پاساژهای ترکیبی و اجرای صحنه‌ای' }
     ],
     description: 'آموزش سنتور بر پایه دستور سنتور استاد پایور و کمانچه‌نوازی اصیل.',
-    image: '/images/course-santoor.jpg',
+    image: 'images/course-santoor.webp',
     ageGroup: 'نوجوانان و بزرگسالان',
     instrumentType: 'string',
     level: 'مقدماتی تا عالی',
@@ -131,7 +131,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: کنسرتوهای باخ و موتسارت / ردیف ویولن ابوالحسن صبا', desc: 'تکنوازی با همراهی پیانو در سالن اجرای چنگ خرمشهر' }
     ],
     description: 'آموزش آکادمیک ویولن و ویولنسل با تمرکز بر تربیت شنوایی دقیق.',
-    image: '/images/course-violin.jpg',
+    image: 'images/course-violin.webp',
     ageGroup: 'همه سنین',
     instrumentType: 'violin',
     level: 'مقدماتی تا عالی',
@@ -161,7 +161,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'دوره فلوت ریکوردر و استعدادیابی ساز تخصصی (۷ تا ۹ سال)', desc: 'تنفس صحیح، انگشت‌گذاری فلوت و مشاوره انتخاب ساز تخصصی آینده' }
     ],
     description: 'آموزش تخصصی موسیقی کودک به روش کارل اُرف در شعبه خرمشهر.',
-    image: '/images/course-orff.jpg',
+    image: 'images/course-orff.webp',
     ageGroup: 'کودکان (۳ تا ۹ سال)',
     instrumentType: 'child',
     level: 'مقدماتی تا پیشرفته کودک',
@@ -191,7 +191,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: آواز دستگاهی، مرکب‌خوانی و اجرای زنده با همراهی ساز', desc: 'همنوازی و جواب‌آواز زنده با اساتید تار، کمانچه و سنتور آموزشگاه' }
     ],
     description: 'آموزش صداسازی علمی، آواز اصیل ایرانی و سولفژ تخصصی در شعبه خرمشهر.',
-    image: '/images/course-vocal.jpg',
+    image: 'images/course-vocal.webp',
     ageGroup: 'بزرگسالان و نوجوانان',
     instrumentType: 'vocal',
     level: 'مقدماتی تا عالی',
@@ -223,7 +223,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: اجرای قطعات کنسرتی پاکو د لوسیا، ویلالوبوس و تنظیم‌های پلی‌فونیک', desc: 'آمادگی کامل جهت تکنوازی و اجرای گروهی در کنسرت فصلی آبادان' }
     ],
     description: 'آموزش تخصصی گیتار کلاسیک، فلامنکو و پاپ در شعبه آبادان.',
-    image: '/images/course-guitar.jpg',
+    image: 'images/course-guitar.webp',
     ageGroup: 'نوجوانان و بزرگسالان',
     instrumentType: 'guitar',
     level: 'مقدماتی تا عالی',
@@ -253,7 +253,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: اتودهای شوپن، قطعات ایرانی و بداهه‌نوازی بر اساس چرخه آکورد', desc: 'اجرای رسمی در رسیتال پیانو آموزشگاه موسیقی چنگ' }
     ],
     description: 'آموزش تخصصی پیانو کلاسیک و معاصر در شعبه آبادان.',
-    image: '/images/course-piano.jpg',
+    image: 'images/course-piano.webp',
     ageGroup: 'همه سنین',
     instrumentType: 'keyboard',
     level: 'مقدماتی تا عالی',
@@ -283,7 +283,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: ریتم‌های لنگ ادواری، تکنوازی کنسرتی و همراهی با سازهای ملودیک', desc: 'آمادگی جهت اجرای صحنه‌ای در گروه کوبه‌ای چنگ' }
     ],
     description: 'آموزش تنبک، دف و سازهای کوبه‌ای در شعبه آبادان.',
-    image: '/images/course-percussion.jpg',
+    image: 'images/course-percussion.webp',
     ageGroup: 'همه سنین',
     instrumentType: 'percussion',
     level: 'مقدماتی تا عالی',
@@ -313,7 +313,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: رپرتوار پیشرفته کلاسیک و ایرانی', desc: 'تکنوازی صحنه‌ای در سالن اصلی آموزشگاه چنگ' }
     ],
     description: 'آموزش تخصصی ویولن در شعبه آبادان.',
-    image: '/images/course-violin.jpg',
+    image: 'images/course-violin.webp',
     ageGroup: 'همه سنین',
     instrumentType: 'violin',
     level: 'مقدماتی تا عالی',
@@ -343,7 +343,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'سطح ۳: فلوت ریکوردر، گروه‌نوازی ارف و هدایت به سمت ساز تخصصی', desc: 'ویژه سنین ۷ تا ۹ سال' }
     ],
     description: 'دپارتمان تخصصی موسیقی کودک در شعبه آبادان.',
-    image: '/images/course-orff.jpg',
+    image: 'images/course-orff.webp',
     ageGroup: 'کودکان (۳ تا ۹ سال)',
     instrumentType: 'child',
     level: 'مقدماتی تا پیشرفته کودک',
@@ -373,7 +373,7 @@ export const COURSES_DATA: Course[] = [
       { id: 'm3', title: 'ترم ۶ به بالا: بداهه‌نوازی، تقاسیم عود و تکنوازی پیشرفته', desc: 'همنوازی در آنسامبل سنتی شعبه آبادان' }
     ],
     description: 'آموزش تخصصی عود (بربط) و سه‌تار در شعبه آبادان.',
-    image: '/images/course-tar.jpg',
+    image: 'images/course-oud.webp',
     ageGroup: 'نوجوانان و بزرگسالان',
     instrumentType: 'string',
     level: 'مقدماتی تا عالی',
@@ -390,7 +390,7 @@ export const TEACHERS_DATA: Teacher[] = [
     specialty: 'پیانو کلاسیک، هارمونی و آهنگسازی',
     branch: 'khorramshahr',
     attendanceDays: 'شنبه، دوشنبه و چهارشنبه (شعبه خرمشهر)',
-    image: '/images/teacher-piano.jpg',
+    image: 'images/teacher-siavash.webp',
     experienceYears: 18,
     education: 'کارشناسی ارشد نوازندگی پیانو از دانشگاه هنر تهران',
     stageRecords: [
@@ -410,7 +410,7 @@ export const TEACHERS_DATA: Teacher[] = [
     specialty: 'تار، سه‌تار و ردیف‌نوازی ایرانی',
     branch: 'khorramshahr',
     attendanceDays: 'یکشنبه، سه‌شنبه و پنج‌شنبه (شعبه خرمشهر)',
-    image: '/images/teacher-tar.jpg',
+    image: 'images/teacher-sohrab.webp',
     experienceYears: 22,
     education: 'فارغ‌التحصیل ممتاز هنرستان عالی موسیقی و کارشناس نوازندگی ایرانی',
     stageRecords: [
@@ -430,7 +430,7 @@ export const TEACHERS_DATA: Teacher[] = [
     specialty: 'سنتور، کمانچه و گروه‌نوازی ایرانی',
     branch: 'khorramshahr',
     attendanceDays: 'شنبه و سه‌شنبه (شعبه خرمشهر)',
-    image: '/images/teacher-santoor.jpg',
+    image: 'images/teacher-arghavan.webp',
     experienceYears: 14,
     education: 'کارشناسی نوازندگی ساز ایرانی از دانشگاه فرهنگ و هنر',
     stageRecords: [
@@ -450,7 +450,7 @@ export const TEACHERS_DATA: Teacher[] = [
     specialty: 'موسیقی کودک (متد کارل اُرف)، بلز و فلوت ریکوردر',
     branch: 'khorramshahr',
     attendanceDays: 'شنبه، دوشنبه و چهارشنبه (شعبه خرمشهر)',
-    image: '/images/teacher-orff.jpg',
+    image: 'images/teacher-mahsa.webp',
     experienceYears: 11,
     education: 'دارای گواهینامه بین‌المللی پداگوژی اُرف-شول‌ورک و روان‌شناسی تربیتی کودک',
     stageRecords: [
@@ -472,7 +472,7 @@ export const TEACHERS_DATA: Teacher[] = [
     specialty: 'گیتار فلامنکو، کلاسیک و آکوستیک',
     branch: 'abadan',
     attendanceDays: 'شنبه، دوشنبه و چهارشنبه (شعبه آبادان)',
-    image: '/images/teacher-guitar.jpg',
+    image: 'images/teacher-ramin.webp',
     experienceYears: 16,
     education: 'کارشناس موسیقی و پژوهشگر سبک‌های فلامنکو و کلاسیک اسپانیا',
     stageRecords: [
@@ -492,7 +492,7 @@ export const TEACHERS_DATA: Teacher[] = [
     specialty: 'پیانو کلاسیک، نئوکلاسیک و تربیت شنوایی',
     branch: 'abadan',
     attendanceDays: 'یکشنبه، سه‌شنبه و پنج‌شنبه (شعبه آبادان)',
-    image: '/images/teacher-piano.jpg',
+    image: 'images/teacher-niloufar.webp',
     experienceYears: 13,
     education: 'کارشناسی نوازندگی ساز جهانی (پیانو) از دانشگاه هنر',
     stageRecords: [
@@ -512,7 +512,7 @@ export const TEACHERS_DATA: Teacher[] = [
     specialty: 'ویولن کلاسیک، ویولن ایرانی و ویولنسل',
     branch: 'abadan',
     attendanceDays: 'دوشنبه و پنج‌شنبه (آبادان) | یکشنبه و چهارشنبه (خرمشهر)',
-    image: '/images/teacher-violin.jpg',
+    image: 'images/teacher-kianoush.webp',
     experienceYears: 19,
     education: 'کارشناسی ارشد نوازندگی ویولن و رهبری آنسامبل زهی',
     stageRecords: [
@@ -532,7 +532,7 @@ export const TEACHERS_DATA: Teacher[] = [
     specialty: 'تنبک، دف، کاخون و ریتم‌شناسی ادواری',
     branch: 'abadan',
     attendanceDays: 'شنبه و چهارشنبه (شعبه آبادان)',
-    image: '/images/teacher-tar.jpg',
+    image: 'images/teacher-farzad.webp',
     experienceYears: 15,
     education: 'فارغ‌التحصیل نوازندگی سازهای کوبه‌ای و شاگرد ارشد مکتب بهمن رجبی',
     stageRecords: [
@@ -565,7 +565,7 @@ export const EVENTS_DATA: SchoolEvent[] = [
     dateSolar: '۱۸ فروردین ۱۴۰۴',
     daySolar: 'جمعه | ساعت ۱۹:۰۰',
     description: 'اجرای گروهی آثار استاد فرامرز پایور و پرویز مشکاتیان توسط اعضای ارکستر موسیقی ایرانی آموزشگاه چنگ.',
-    image: '/images/gallery-2.jpg',
+    image: 'images/event-persian-ensemble.webp',
     location: 'پلاتوی مرکزی چنگ - شعبه خرمشهر'
   },
   {
@@ -575,7 +575,7 @@ export const EVENTS_DATA: SchoolEvent[] = [
     dateSolar: '۲۸ فروردین ۱۴۰۴',
     daySolar: 'پنج‌شنبه | ساعت ۱۷:۰۰',
     description: 'اجرای شاد و پرانرژی کودکان دوره‌های اُرف شعب خرمشهر و آبادان با سازهای بلز، زایلوفون، فلوت ریکوردر و پرکاشن.',
-    image: '/images/gallery-3.jpg',
+    image: 'images/event-kids-orff.webp',
     location: 'تالار مهر آبادان'
   }
 ];
@@ -783,7 +783,7 @@ export const DEFAULT_MANIFESTO_CMS: ManifestoCMSContent = {
   titleLine1: 'چرا چنگ انتخاب اول',
   titleAccent: 'خانواده‌ها و هنرمندان است؟',
   leadQuote: 'ما معتقدیم یادگیری موسیقی زمانی به ثمر می‌نشیند که سه ضلع «استاد صاحب‌سبک»، «سیلابس مدون ترمی» و «تجربه واقعی اجرای روی صحنه» در کنار هم قرار گیرند.',
-  image: '/images/gallery-1.jpg',
+  image: 'images/event-piano-strings.webp',
   imageBadgeYear: 'EST. 2006 • CHANG ACADEMY',
   imageCaption: 'آموزش تک‌به‌تک (خصوصی) همراه با کارگاه‌های مستمر گروه‌نوازی',
   pillars: [
@@ -862,7 +862,7 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
   videoSubtitle: 'کیفیت صدابرداری زنده از اجرای هنرجویان دوره‌های متوسطه و عالی بر روی صحنه',
   videoDuration: '۰۴:۱۸ دقیقه',
   videoEmbedUrl: 'https://www.aparat.com/video/video/embed/videohash/c24589x/vt/frame',
-  videoPosterImage: '/images/gallery-1.jpg',
+  videoPosterImage: 'images/event-piano-strings.webp',
   galleryEyebrow: 'قاب‌های ماندگار از دو شعبه',
   galleryTitle: 'آلبوم تصویری اجراها و کارگاه‌ها',
   gallerySubtitle: 'برای مشاهده تصویر در ابعاد بزرگ‌تر و جزئیات هر اجرا، روی عکس کلیک کنید.',
@@ -873,7 +873,7 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
       category: 'موسیقی کلاسیک',
       date: 'پاییز ۱۴۰۳',
       location: 'شعبه خرمشهر',
-      image: '/images/gallery-1.jpg',
+      image: 'images/event-piano-strings.webp',
       span: 'md:col-span-2 md:row-span-2'
     },
     {
@@ -882,7 +882,7 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
       category: 'موسیقی دستگاهی ایران',
       date: 'تابستان ۱۴۰۳',
       location: 'شعبه خرمشهر',
-      image: '/images/gallery-2.jpg',
+      image: 'images/event-persian-ensemble.webp',
       span: 'md:col-span-1 md:row-span-1'
     },
     {
@@ -891,7 +891,7 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
       category: 'دپارتمان کودک',
       date: 'بهار ۱۴۰۳',
       location: 'شعبه آبادان و خرمشهر',
-      image: '/images/gallery-3.jpg',
+      image: 'images/event-kids-orff.webp',
       span: 'md:col-span-1 md:row-span-1'
     },
     {
@@ -900,7 +900,7 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
       category: 'دپارتمان گیتار',
       date: 'زمستان ۱۴۰۲',
       location: 'شعبه آبادان',
-      image: '/images/gallery-4.jpg',
+      image: 'images/event-guitar-quartet.webp',
       span: 'md:col-span-2 md:row-span-1'
     }
   ]

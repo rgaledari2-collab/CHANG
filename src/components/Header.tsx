@@ -22,6 +22,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { ChangLogo } from './ChangLogo';
+import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
 import { ThemeToggle } from './ThemeToggle';
 import { useSiteConfig, useBranchData } from '../config/SiteConfigContext';
 import type { BranchId } from '../types';
@@ -78,10 +79,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
 
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    const prevTouchAction = document.body.style.touchAction;
-    document.body.style.overflow = 'hidden';
-    document.body.style.touchAction = 'pan-y';
+    const releaseScroll = acquireBodyScrollLock('pan-y');
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -90,9 +88,8 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
-      document.body.style.touchAction = prevTouchAction;
       window.removeEventListener('keydown', handleKeyDown);
+      releaseScroll();
     };
   }, [isOpen, closeMenu]);
 
@@ -125,9 +122,9 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
     },
     {
       id: 'gateway',
-      name: 'درگاه پرداخت',
-      shortName: 'درگاه',
-      compactName: 'درگاه',
+      name: 'پرداخت شهریه',
+      shortName: 'پرداخت',
+      compactName: 'پرداخت',
       href: '#gateway',
       icon: CreditCard,
       tag: 'پرداخت امن',
@@ -319,7 +316,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
           <AnimatePresence>
             {isOpen && (
               <div
-                className="fixed inset-0 z-[100] lg:hidden flex justify-start select-none"
+                className="fixed inset-0 z-[105] lg:hidden flex justify-start select-none"
                 role="dialog"
                 aria-modal="true"
                 aria-label="منوی اصلی و دسترسی سریع شعب"
@@ -598,7 +595,10 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                             <span className="block text-[11px] text-[#525250] dark:text-[#B8B0A6] leading-tight">
                               تماس مستقیم
                             </span>
-                            <span className="block text-[12px] font-mono font-extrabold text-[#141414] dark:text-white dir-ltr tabular-nums truncate">
+                            <span
+                              dir="ltr"
+                              className="block text-[12px] font-mono font-extrabold text-[#141414] dark:text-white tabular-nums truncate text-right"
+                            >
                               {phoneDisplay}
                             </span>
                           </div>

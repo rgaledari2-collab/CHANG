@@ -83,7 +83,10 @@
       ],
       "audience": "نوجوانان و بزرگسالان",
       "ageRange": "۸ سال به بالا",
-      "instruments": ["پیانو آکوستیک", "پیانو دیجیتال"],
+      "instruments": [
+        "پیانو آکوستیک",
+        "پیانو دیجیتال"
+      ],
       "tuitionFee": 2850000,
       "sessionCount": 10,
       "syllabus": [
@@ -104,7 +107,7 @@
         }
       ],
       "description": "آموزش جامع پیانو از تکنیک‌های پایه انگشت‌گذاری تا اجرای قطعات رپرتوار کلاسیک و معاصر.",
-      "image": "/images/course-piano.jpg",
+      "image": "images/course-piano.webp",
       "ageGroup": "نوجوانان و بزرگسالان",
       "instrumentType": "keyboard",
       "level": "مقدماتی تا عالی"
@@ -124,7 +127,10 @@
       ],
       "audience": "نوجوانان و بزرگسالان",
       "ageRange": "۱۰ سال به بالا",
-      "instruments": ["تار", "سه‌تار"],
+      "instruments": [
+        "تار",
+        "سه‌تار"
+      ],
       "tuitionFee": 2450000,
       "sessionCount": 10,
       "syllabus": [
@@ -145,7 +151,7 @@
         }
       ],
       "description": "آموزش تخصصی تار و سه‌تار بر پایه متد هنرستان و ردیف‌نوازی اصیل ایرانی.",
-      "image": "/images/course-tar.jpg",
+      "image": "images/course-tar.webp",
       "ageGroup": "نوجوانان و بزرگسالان",
       "instrumentType": "string",
       "level": "مقدماتی تا عالی"
@@ -165,7 +171,10 @@
       ],
       "audience": "نوجوانان و بزرگسالان",
       "ageRange": "۹ سال به بالا",
-      "instruments": ["سنتور", "کمانچه"],
+      "instruments": [
+        "سنتور",
+        "کمانچه"
+      ],
       "tuitionFee": 2450000,
       "sessionCount": 10,
       "syllabus": [
@@ -186,7 +195,7 @@
         }
       ],
       "description": "آموزش سنتور بر پایه دستور سنتور استاد پایور و کمانچه‌نوازی اصیل.",
-      "image": "/images/course-santoor.jpg",
+      "image": "images/course-santoor.webp",
       "ageGroup": "نوجوانان و بزرگسالان",
       "instrumentType": "string",
       "level": "مقدماتی تا عالی"
@@ -206,7 +215,10 @@
       ],
       "audience": "کودکان، نوجوانان و بزرگسالان",
       "ageRange": "۷ سال به بالا",
-      "instruments": ["ویولن", "ویولنسل"],
+      "instruments": [
+        "ویولن",
+        "ویولنسل"
+      ],
       "tuitionFee": 2750000,
       "sessionCount": 10,
       "syllabus": [
@@ -227,7 +239,7 @@
         }
       ],
       "description": "آموزش آکادمیک ویولن و ویولنسل با تمرکز بر تربیت شنوایی دقیق.",
-      "image": "/images/course-violin.jpg",
+      "image": "images/course-violin.webp",
       "ageGroup": "همه سنین",
       "instrumentType": "violin",
       "level": "مقدماتی تا عالی"
@@ -247,7 +259,11 @@
       ],
       "audience": "کودکان ۳ تا ۹ سال",
       "ageRange": "۳ تا ۹ سال",
-      "instruments": ["بلز و زایلوفون", "فلوت ریکوردر", "سازهای کوبه‌ای کودک"],
+      "instruments": [
+        "بلز و زایلوفون",
+        "فلوت ریکوردر",
+        "سازهای کوبه‌ای کودک"
+      ],
       "tuitionFee": 1950000,
       "sessionCount": 10,
       "syllabus": [
@@ -268,7 +284,7 @@
         }
       ],
       "description": "آموزش تخصصی موسیقی کودک به روش کارل اُرف در شعبه خرمشهر.",
-      "image": "/images/course-orff.jpg",
+      "image": "images/course-orff.webp",
       "ageGroup": "کودکان (۳ تا ۹ سال)",
       "instrumentType": "child",
       "level": "مقدماتی تا پیشرفته کودک"
@@ -288,7 +304,10 @@
       ],
       "audience": "نوجوانان و بزرگسالان",
       "ageRange": "۱۲ سال به بالا",
-      "instruments": ["صداسازی و آواز", "سولفژ و تئوری"],
+      "instruments": [
+        "صداسازی و آواز",
+        "سولفژ و تئوری"
+      ],
       "tuitionFee": 2350000,
       "sessionCount": 10,
       "syllabus": [
@@ -309,7 +328,7 @@
         }
       ],
       "description": "آموزش صداسازی علمی، آواز اصیل ایرانی و سولفژ تخصصی در شعبه خرمشهر.",
-      "image": "/images/course-vocal.jpg",
+      "image": "images/course-vocal.webp",
       "ageGroup": "بزرگسالان و نوجوانان",
       "instrumentType": "vocal",
       "level": "مقدماتی تا عالی"
@@ -329,7 +348,11 @@
       ],
       "audience": "نوجوانان و بزرگسالان",
       "ageRange": "۸ سال به بالا",
-      "instruments": ["گیتار کلاسیک", "گیتار فلامنکو", "گیتار آکوستیک و الکتریک"],
+      "instruments": [
+        "گیتار کلاسیک",
+        "گیتار فلامنکو",
+        "گیتار آکوستیک و الکتریک"
+      ],
       "tuitionFee": 2550000,
       "sessionCount": 10,
       "syllabus": [
@@ -350,7 +373,7 @@
         }
       ],
       "description": "آموزش تخصصی گیتار کلاسیک، فلامنکو و پاپ در شعبه آبادان.",
-      "image": "/images/course-guitar.jpg",
+      "image": "images/course-guitar.webp",
       "ageGroup": "نوجوانان و بزرگسالان",
       "instrumentType": "guitar",
       "level": "مقدماتی تا عالی"
@@ -370,7 +393,10 @@
       ],
       "audience": "کودکان، نوجوانان و بزرگسالان",
       "ageRange": "۷ سال به بالا",
-      "instruments": ["پیانو آکوستیک", "پیانو دیجیتال"],
+      "instruments": [
+        "پیانو آکوستیک",
+        "پیانو دیجیتال"
+      ],
       "tuitionFee": 2850000,
       "sessionCount": 10,
       "syllabus": [
@@ -391,7 +417,7 @@
         }
       ],
       "description": "آموزش تخصصی پیانو کلاسیک و معاصر در شعبه آبادان.",
-      "image": "/images/course-piano.jpg",
+      "image": "images/course-piano.webp",
       "ageGroup": "همه سنین",
       "instrumentType": "keyboard",
       "level": "مقدماتی تا عالی"
@@ -411,7 +437,11 @@
       ],
       "audience": "کودکان، نوجوانان و بزرگسالان",
       "ageRange": "۶ سال به بالا",
-      "instruments": ["تنبک", "دف", "کاخون و هنگ‌درام"],
+      "instruments": [
+        "تنبک",
+        "دف",
+        "کاخون و هنگ‌درام"
+      ],
       "tuitionFee": 2150000,
       "sessionCount": 10,
       "syllabus": [
@@ -432,7 +462,7 @@
         }
       ],
       "description": "آموزش تنبک، دف و سازهای کوبه‌ای در شعبه آبادان.",
-      "image": "/images/course-percussion.jpg",
+      "image": "images/course-percussion.webp",
       "ageGroup": "همه سنین",
       "instrumentType": "percussion",
       "level": "مقدماتی تا عالی"
@@ -452,7 +482,9 @@
       ],
       "audience": "کودکان، نوجوانان و بزرگسالان",
       "ageRange": "۷ سال به بالا",
-      "instruments": ["ویولن"],
+      "instruments": [
+        "ویولن"
+      ],
       "tuitionFee": 2750000,
       "sessionCount": 10,
       "syllabus": [
@@ -473,7 +505,7 @@
         }
       ],
       "description": "آموزش تخصصی ویولن در شعبه آبادان.",
-      "image": "/images/course-violin.jpg",
+      "image": "images/course-violin.webp",
       "ageGroup": "همه سنین",
       "instrumentType": "violin",
       "level": "مقدماتی تا عالی"
@@ -493,7 +525,11 @@
       ],
       "audience": "کودکان ۳ تا ۹ سال",
       "ageRange": "۳ تا ۹ سال",
-      "instruments": ["بلز و زایلوفون", "فلوت ریکوردر", "پرکاشن کودک"],
+      "instruments": [
+        "بلز و زایلوفون",
+        "فلوت ریکوردر",
+        "پرکاشن کودک"
+      ],
       "tuitionFee": 1950000,
       "sessionCount": 10,
       "syllabus": [
@@ -514,7 +550,7 @@
         }
       ],
       "description": "دپارتمان تخصصی موسیقی کودک در شعبه آبادان.",
-      "image": "/images/course-orff.jpg",
+      "image": "images/course-orff.webp",
       "ageGroup": "کودکان (۳ تا ۹ سال)",
       "instrumentType": "child",
       "level": "مقدماتی تا پیشرفته کودک"
@@ -534,7 +570,10 @@
       ],
       "audience": "نوجوانان و بزرگسالان",
       "ageRange": "۱۰ سال به بالا",
-      "instruments": ["عود (بربط)", "سه‌تار"],
+      "instruments": [
+        "عود (بربط)",
+        "سه‌تار"
+      ],
       "tuitionFee": 2450000,
       "sessionCount": 10,
       "syllabus": [
@@ -555,7 +594,7 @@
         }
       ],
       "description": "آموزش تخصصی عود (بربط) و سه‌تار در شعبه آبادان.",
-      "image": "/images/course-tar.jpg",
+      "image": "images/course-oud.webp",
       "ageGroup": "نوجوانان و بزرگسالان",
       "instrumentType": "string",
       "level": "مقدماتی تا عالی"
@@ -581,7 +620,7 @@
       "specialty": "پیانو کلاسیک، هارمونی و آهنگسازی",
       "branch": "khorramshahr",
       "attendanceDays": "شنبه، دوشنبه و چهارشنبه (شعبه خرمشهر)",
-      "image": "/images/teacher-piano.jpg",
+      "image": "images/teacher-siavash.webp",
       "experienceYears": 18,
       "education": "کارشناسی ارشد نوازندگی پیانو از دانشگاه هنر تهران",
       "stageRecords": [
@@ -590,7 +629,10 @@
         "داور بخش نوازندگی کلاسیک جشنواره موسیقی فجر استان خوزستان"
       ],
       "pedagogy": "تمرکز بر درک ساختار هارمونیک قطعه، رهایی عضلات دست و پرورش بیان موسیقایی منحصر‌به‌فرد در هر هنرجو بدون کپی‌برداری مکانیکی.",
-      "instruments": ["پیانو کلاسیک", "هارمونی و کنترپوان"],
+      "instruments": [
+        "پیانو کلاسیک",
+        "هارمونی و کنترپوان"
+      ],
       "quote": "پیانو فقط فشردن کلاویه‌ها نیست؛ هنر شنیدن سکوت میان نت‌ها و تبدیل احساس به طنین است.",
       "courseName": "پیانو کلاسیک و معاصر"
     },
@@ -601,7 +643,7 @@
       "specialty": "تار، سه‌تار و ردیف‌نوازی ایرانی",
       "branch": "khorramshahr",
       "attendanceDays": "یکشنبه، سه‌شنبه و پنج‌شنبه (شعبه خرمشهر)",
-      "image": "/images/teacher-tar.jpg",
+      "image": "images/teacher-sohrab.webp",
       "experienceYears": 22,
       "education": "فارغ‌التحصیل ممتاز هنرستان عالی موسیقی و کارشناس نوازندگی ایرانی",
       "stageRecords": [
@@ -610,7 +652,10 @@
         "پرورش بیش از ۴۰ هنرجوی راه‌یافته به دانشگاه‌های موسیقی و جشنواره‌های ملی جوان"
       ],
       "pedagogy": "پیوند میان انضباط تکنیکی مکتب هنرستان با روح آزاد بداهه‌نوازی و شناخت عمیق ردیف موسیقی اصیل ایران.",
-      "instruments": ["تار", "سه‌تار"],
+      "instruments": [
+        "تار",
+        "سه‌تار"
+      ],
       "quote": "ساز ایرانی آیینه‌ی روح نوازنده است؛ تا زخمه از دل برنخیزد، بر دل نخواهد نشست.",
       "courseName": "تار و سه‌تار (مکتب اصیل ایرانی)"
     },
@@ -621,7 +666,7 @@
       "specialty": "سنتور، کمانچه و گروه‌نوازی ایرانی",
       "branch": "khorramshahr",
       "attendanceDays": "شنبه و سه‌شنبه (شعبه خرمشهر)",
-      "image": "/images/teacher-santoor.jpg",
+      "image": "images/teacher-arghavan.webp",
       "experienceYears": 14,
       "education": "کارشناسی نوازندگی ساز ایرانی از دانشگاه فرهنگ و هنر",
       "stageRecords": [
@@ -630,7 +675,10 @@
         "همکاری در ضبط بیش از ۱۵ اثر استودیویی و آلبوم موسیقی بی‌کلام ایرانی"
       ],
       "pedagogy": "آموزش گام‌به‌گام با حوصله و دقت بالا در کوک، مضراب‌گذاری متوازن و تقویت اعتمادبه‌نفس هنرجو برای حضور در گروه‌نوازی.",
-      "instruments": ["سنتور", "کمانچه"],
+      "instruments": [
+        "سنتور",
+        "کمانچه"
+      ],
       "quote": "نظم در مضراب و لطافت در بیان، دو بال پرواز در موسیقی دستگاهی ایران هستند.",
       "courseName": "سنتور و کمانچه تخصصی"
     },
@@ -641,7 +689,7 @@
       "specialty": "موسیقی کودک (متد کارل اُرف)، بلز و فلوت ریکوردر",
       "branch": "khorramshahr",
       "attendanceDays": "شنبه، دوشنبه و چهارشنبه (شعبه خرمشهر)",
-      "image": "/images/teacher-orff.jpg",
+      "image": "images/teacher-mahsa.webp",
       "experienceYears": 11,
       "education": "دارای گواهینامه بین‌المللی پداگوژی اُرف-شول‌ورک و روان‌شناسی تربیتی کودک",
       "stageRecords": [
@@ -650,7 +698,11 @@
         "آموزش بیش از ۵۰۰ کودک و هدایت موفق آن‌ها به سازهای تخصصی پیانو، ویولن و گیتار"
       ],
       "pedagogy": "آموزش بدون استرس از طریق بازی، داستان‌پردازی ریتمیک و مشارکت گروهی؛ به‌گونه‌ای که کودک عاشق کشف دنیای صداها شود.",
-      "instruments": ["موسیقی کودک (اُرف)", "بلز و زایلوفون", "فلوت ریکوردر"],
+      "instruments": [
+        "موسیقی کودک (اُرف)",
+        "بلز و زایلوفون",
+        "فلوت ریکوردر"
+      ],
       "quote": "هر کودکی با یک ریتم درونی متولد می‌شود؛ هنر ما بیدار کردن این شادی پنهان است.",
       "courseName": "موسیقی کودک و اُرف-شول‌ورک (Orff)"
     },
@@ -661,7 +713,7 @@
       "specialty": "گیتار فلامنکو، کلاسیک و آکوستیک",
       "branch": "abadan",
       "attendanceDays": "شنبه، دوشنبه و چهارشنبه (شعبه آبادان)",
-      "image": "/images/teacher-guitar.jpg",
+      "image": "images/teacher-ramin.webp",
       "experienceYears": 16,
       "education": "کارشناس موسیقی و پژوهشگر سبک‌های فلامنکو و کلاسیک اسپانیا",
       "stageRecords": [
@@ -670,7 +722,11 @@
         "تنظیم ده‌ها قطعه فولکلور جنوب ایران برای دونوازی و آنسامبل گیتار"
       ],
       "pedagogy": "تفکیک دقیق تکنیک دست راست و چپ، آموزش علمی ریتم و کمپاس، و رساندن هنرجو به استقلال کامل در اجرای قطعات سولو.",
-      "instruments": ["گیتار فلامنکو", "گیتار کلاسیک", "گیتار آکوستیک"],
+      "instruments": [
+        "گیتار فلامنکو",
+        "گیتار کلاسیک",
+        "گیتار آکوستیک"
+      ],
       "quote": "گیتار یک ارکستر شش‌سیمه است که در آغوش شما نفس می‌کشد.",
       "courseName": "گیتار کلاسیک، فلامنکو و آکوستیک"
     },
@@ -681,7 +737,7 @@
       "specialty": "پیانو کلاسیک، نئوکلاسیک و تربیت شنوایی",
       "branch": "abadan",
       "attendanceDays": "یکشنبه، سه‌شنبه و پنج‌شنبه (شعبه آبادان)",
-      "image": "/images/teacher-piano.jpg",
+      "image": "images/teacher-niloufar.webp",
       "experienceYears": 13,
       "education": "کارشناسی نوازندگی ساز جهانی (پیانو) از دانشگاه هنر",
       "stageRecords": [
@@ -690,7 +746,10 @@
         "اجرای رسیتال‌های دونوازی پیانو (چهار دست) بر روی آثار شوبرت و راخمانینف"
       ],
       "pedagogy": "ایجاد توازن میان نت‌خوانی سریع، تکنیک نرم انگشتان و لذت بردن از اجرای قطعات زیبا از همان ماه‌های نخست آموزش.",
-      "instruments": ["پیانو کلاسیک و پاپ", "سولفژ و تئوری"],
+      "instruments": [
+        "پیانو کلاسیک و پاپ",
+        "سولفژ و تئوری"
+      ],
       "quote": "زیباترین لحظه تدریس، زمانی است که هنرجو برای اولین بار قطعه مورد علاقه‌اش را با چشمان بسته می‌نوازد.",
       "courseName": "پیانو کلاسیک، پاپ و هارمونی کاربردی"
     },
@@ -701,7 +760,7 @@
       "specialty": "ویولن کلاسیک، ویولن ایرانی و ویولنسل",
       "branch": "both",
       "attendanceDays": "دوشنبه و پنج‌شنبه (آبادان) | یکشنبه و چهارشنبه (خرمشهر)",
-      "image": "/images/teacher-violin.jpg",
+      "image": "images/teacher-kianoush.webp",
       "experienceYears": 19,
       "education": "کارشناسی ارشد نوازندگی ویولن و رهبری آنسامبل زهی",
       "stageRecords": [
@@ -710,7 +769,11 @@
         "تربیت نسل جدید نوازندگان ویولن در آبادان و خرمشهر طی دو دهه فعالیت مستمر"
       ],
       "pedagogy": "حساسیت بالا روی کوک دقیق (Intonation)، کیفیت کشش آرشه و ساختن بنیان تکنیکی استاندارد که هنرجو را تا سطوح حرفه‌ای یاری کند.",
-      "instruments": ["ویولن کلاسیک", "ویولن ایرانی", "ویولنسل"],
+      "instruments": [
+        "ویولن کلاسیک",
+        "ویولن ایرانی",
+        "ویولنسل"
+      ],
       "quote": "در ویولن، میلی‌مترها تفاوت میان یک صدای معمولی و یک نغمه‌ی جاودانه را رقم می‌زنند.",
       "courseName": "ویولن کلاسیک و نئوکلاسیک"
     },
@@ -721,7 +784,7 @@
       "specialty": "تنبک، دف، کاخون و ریتم‌شناسی ادواری",
       "branch": "abadan",
       "attendanceDays": "شنبه و چهارشنبه (شعبه آبادان)",
-      "image": "/images/teacher-tar.jpg",
+      "image": "images/teacher-farzad.webp",
       "experienceYears": 15,
       "education": "فارغ‌التحصیل نوازندگی سازهای کوبه‌ای و شاگرد ارشد مکتب بهمن رجبی",
       "stageRecords": [
@@ -730,7 +793,11 @@
         "طراح کارگاه‌های تخصصی «تربیت حس ریتم برای تمامی نوازندگان» در شعبه آبادان"
       ],
       "pedagogy": "تبدیل مفاهیم پیچیده متر و ریتم به الگوهای ملموس بدنی و شنیداری، به همراه انرژی بالا در کلاس‌های فردی و گروهی.",
-      "instruments": ["تنبک", "دف", "کاخون"],
+      "instruments": [
+        "تنبک",
+        "دف",
+        "کاخون"
+      ],
       "quote": "ریتم، ضربان قلب موسیقی است؛ بدون ریتم استوار، هیچ ملودی‌ای جان نمی‌گیرد.",
       "courseName": "تنبک، دف، کاخون و پرکاشن"
     }
@@ -741,9 +808,9 @@
     "titleAccent": "خرمشهر و آبادان",
     "leadParagraph": "آموزشگاه موسیقی چنگ در سال ۱۳۸۵ با یک رؤیای روشن در خرمشهر بنیان نهاده شد: ایجاد فضایی آکادمیک، امن و اصیل که در آن موسیقی نه به‌عنوان یک سرگرمی گذرا، بلکه به‌عنوان یک هنر والای انسانی و علمی تدریس شود.",
     "secondParagraph": "با استقبال گسترده خانواده‌ها و هنرجویان در جنوب خوزستان، فعالیت چنگ با راه‌اندازی شعبه تخصصی آبادان گسترش یافت. امروز مفتخریم که با بهره‌گیری از پلاتوهای استاندارد آکوستیک و اساتید مجزا در هر دو شهر، میزبان بیش از هزار هنرجوی عاشق موسیقی هستیم.",
-    "mainImage": "story_instruments.webp",
-    "imageCaptionTitle": "پلاتوی مرکزی و کلاس‌های آکوستیک آموزشگاه موسیقی چنگ",
-    "imageCaptionSub": "طراحی‌شده بر اساس استانداردهای آکوستیک فضاهای آموزشی موسیقی",
+    "mainImage": "images/story-archive-hall.webp",
+    "imageCaptionTitle": "بازسازی تصویری پلاتوی مرکزی، پیانو دیواری و سازهای ایرانی",
+    "imageCaptionSub": "نشست تمرین همنوازی استاد و هنرجویان در تالار آکوستیک آموزشگاه موسیقی چنگ",
     "timelineEyebrow": "خط زمانی و نقاط عطف",
     "timelineTitle": "مسیر تکامل آکادمی چنگ",
     "timelineSubtitle": "از نخستین کلاس‌های خرمشهر تا شکل‌گیری دو شعبه تخصصی در خرمشهر و آبادان",
@@ -835,7 +902,7 @@
         "category": "موسیقی کلاسیک",
         "date": "پاییز ۱۴۰۳",
         "location": "شعبه خرمشهر",
-        "image": "/images/gallery-1.jpg",
+        "image": "images/event-piano-strings.webp",
         "span": "md:col-span-2 md:row-span-2"
       },
       {
@@ -844,7 +911,7 @@
         "category": "موسیقی دستگاهی ایران",
         "date": "تابستان ۱۴۰۳",
         "location": "شعبه خرمشهر",
-        "image": "/images/gallery-2.jpg",
+        "image": "images/event-persian-ensemble.webp",
         "span": "md:col-span-1 md:row-span-1"
       },
       {
@@ -853,7 +920,7 @@
         "category": "دپارتمان کودک",
         "date": "بهار ۱۴۰۳",
         "location": "شعبه آبادان و خرمشهر",
-        "image": "/images/gallery-3.jpg",
+        "image": "images/event-kids-orff.webp",
         "span": "md:col-span-1 md:row-span-1"
       },
       {
@@ -862,7 +929,7 @@
         "category": "دپارتمان گیتار",
         "date": "زمستان ۱۴۰۲",
         "location": "شعبه آبادان",
-        "image": "/images/gallery-4.jpg",
+        "image": "images/event-guitar-quartet.webp",
         "span": "md:col-span-2 md:row-span-1"
       }
     ]

@@ -122,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
               <li>
                 <a href="#gateway" className="inline-flex items-center gap-1.5 font-bold text-[#BF1C2C] dark:text-[#E04858] hover:underline underline-offset-4 transition-colors">
                   <CreditCard className="w-3.5 h-3.5" />
-                  <span>درگاه پرداخت آنلاین</span>
+                  <span>پرداخت آنلاین شهریه</span>
                 </a>
               </li>
               <li>

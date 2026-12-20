@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useSiteConfig, useBranchData } from '../config/SiteConfigContext';
 import type { ConservatoryViewId } from './Header';
+import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
 
 interface QuickActionBarProps {
   activeView?: ConservatoryViewId;
@@ -44,20 +45,17 @@ export const QuickActionBar: React.FC<QuickActionBarProps> = ({
   const isAbadan = activeBranch === 'abadan';
 
   useEffect(() => {
+    if (!showMessengerModal) return;
+    const releaseScroll = acquireBodyScrollLock();
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && showMessengerModal) {
+      if (e.key === 'Escape') {
         setShowMessengerModal(false);
       }
     };
-    if (showMessengerModal) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
+      releaseScroll();
     };
   }, [showMessengerModal]);
 
@@ -197,7 +195,7 @@ export const QuickActionBar: React.FC<QuickActionBarProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="messenger-modal-title"
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/65 backdrop-blur-xs select-none"
+            className="fixed inset-0 z-[65] flex items-end sm:items-center justify-center sm:p-4 bg-black/65 backdrop-blur-xs select-none"
             onClick={() => setShowMessengerModal(false)}
           >
             <motion.div
@@ -205,7 +203,7 @@ export const QuickActionBar: React.FC<QuickActionBarProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 40 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-md bg-[#FCFCFB] dark:bg-[#141110] rounded-t-3xl sm:rounded-2xl px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 mobile-bottom-sheet-shadow sm:shadow-2xl border-t sm:border border-[#ECEBE8] dark:border-white/15 text-right max-h-[90vh] overflow-y-auto"
+              className="w-full max-w-md bg-[#FCFCFB] dark:bg-[#141110] rounded-t-3xl sm:rounded-2xl px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 mobile-bottom-sheet-shadow sm:shadow-2xl border-t sm:border border-[#ECEBE8] dark:border-white/15 text-right max-h-[90dvh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Mobile Grab Handle */}
@@ -322,7 +320,7 @@ export const QuickActionBar: React.FC<QuickActionBarProps> = ({
                       </div>
                       <div className="text-right">
                         <span className="block text-[13px] font-bold">ارتباط مستقیم در واتساپ</span>
-                        <span className="block text-[11.5px] font-mono text-[#525250] dark:text-[#B8B0A6] dir-ltr tabular-nums">
+                        <span className="block text-[11.5px] font-mono text-[#525250] dark:text-[#B8B0A6] tabular-nums text-right" dir="ltr">
                           {config.phoneDisplay}
                         </span>
                       </div>

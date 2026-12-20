@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
 import {
   X,
   Settings,
@@ -83,28 +84,60 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   }, [config, isOpen]);
 
   useEffect(() => {
-    if (isOpen) {
-      try {
-        const storedLeads = JSON.parse(
-          localStorage.getItem('chang_consultation_leads') || '[]'
-        );
-        setLeads(Array.isArray(storedLeads) ? storedLeads.reverse() : []);
-      } catch {
-        setLeads([]);
-      }
+    if (!isOpen) return;
 
-      try {
-        const storedPayments = JSON.parse(
-          localStorage.getItem('chang_payment_receipts') ||
-            localStorage.getItem('chang_payment_records') ||
-            '[]'
-        );
-        setPayments(Array.isArray(storedPayments) ? storedPayments : []);
-      } catch {
-        setPayments([]);
+    const releaseScroll = acquireBodyScrollLock();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          onClose();
+        }
       }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    try {
+      const storedLeads = JSON.parse(
+        localStorage.getItem('chang_consultation_leads') || '[]'
+      );
+      setLeads(Array.isArray(storedLeads) ? storedLeads.reverse() : []);
+    } catch {
+      setLeads([]);
     }
-  }, [isOpen]);
+
+    try {
+      const readList = (key: string): any[] => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      };
+      const mergedRaw = [
+        ...readList('chang_payment_receipts'),
+        ...readList('chang_payment_records'),
+        ...readList('chang_tuition_payments'),
+        ...readList('chang_placement_bookings'),
+      ];
+      const seen = new Set<string>();
+      const deduped = mergedRaw.filter((rec) => {
+        const key = String(rec?.refId || rec?.trackingCode || JSON.stringify(rec));
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      setPayments(deduped);
+    } catch {
+      setPayments([]);
+    }
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      releaseScroll();
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -237,7 +270,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       instrumentType: 'keyboard',
       tuitionFee: 2450000,
       sessionCount: 10,
-      image: '/images/course-piano.jpg',
+      image: 'images/course-piano.webp',
       syllabus: [
         { id: `m-${Date.now()}-1`, title: 'سطح مقدماتی: شناخت ساز و نت‌خوانی پایه', desc: 'تثبیت استایل دست و ریتم‌خوانی' },
         { id: `m-${Date.now()}-2`, title: 'سطح متوسطه: تکنیک‌های اجرایی و قطعات منتخب', desc: 'اتودهای استاندارد و تقویت سرعت' },
@@ -277,7 +310,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
         defaultBranch === 'abadan'
           ? 'یکشنبه و سه‌شنبه (شعبه آبادان)'
           : 'شنبه و چهارشنبه (شعبه خرمشهر)',
-      image: '/images/teacher-piano.jpg',
+      image: 'images/teacher-siavash.webp',
       experienceYears: 12,
       education: 'کارشناسی نوازندگی موسیقی از دانشگاه هنر',
       stageRecords: [
@@ -366,10 +399,13 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md"
+      className="fixed inset-0 z-[110] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-label="پیشخوان مدیریت آموزشگاه موسیقی چنگ"
       dir="rtl"
     >
-      <div className="w-full max-w-[1320px] bg-[#FCFCFB] dark:bg-[#120F0E] border border-[#ECEBE8] dark:border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh] text-[#141414] dark:text-[#f5f0ea]">
+      <div className="w-full max-w-[1320px] bg-[#FCFCFB] dark:bg-[#120F0E] border border-[#ECEBE8] dark:border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94dvh] text-[#141414] dark:text-[#f5f0ea]">
         {/* Top WordPress-Style Admin Header */}
         <div className="px-5 py-3.5 bg-[#141414] text-white border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
@@ -694,7 +730,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           type="text"
                           value={draftConfig.phone}
                           onChange={(e) => setDraftConfig({ ...draftConfig, phone: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono dir-ltr text-left"
+                          dir="ltr"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono text-left"
                         />
                       </div>
                       <div>
@@ -781,7 +818,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono dir-ltr text-left"
+                          dir="ltr"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono text-left"
                         />
                       </div>
                     </div>
@@ -847,7 +885,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               },
                             })
                           }
-                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono dir-ltr text-left"
+                          dir="ltr"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono text-left"
                         />
                       </div>
                     </div>
@@ -897,7 +936,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           type="text"
                           value={draftConfig.adminPassword || 'chang1403'}
                           onChange={(e) => setDraftConfig({ ...draftConfig, adminPassword: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono dir-ltr text-left"
+                          dir="ltr"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-sm font-mono text-left"
                         />
                       </div>
                     </div>
@@ -1269,7 +1309,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               type="text"
                               value={editingCourse.image || ''}
                               onChange={(e) => setEditingCourse({ ...editingCourse, image: e.target.value })}
-                              className="flex-1 px-2.5 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs dir-ltr"
+                              dir="ltr"
+                              className="flex-1 px-2.5 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                             />
                             <label className="px-3 py-2 rounded-xl bg-[#141414] text-[#E5C787] text-xs font-bold cursor-pointer shrink-0 flex items-center gap-1">
                               <Upload className="w-3.5 h-3.5" />
@@ -1374,7 +1415,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <img
-                                src={course.image || '/images/course-piano.jpg'}
+                                src={course.image || 'images/course-piano.webp'}
                                 alt={course.title}
                                 width={56}
                                 height={56}
@@ -1602,7 +1643,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                               type="text"
                               value={editingTeacher.image}
                               onChange={(e) => setEditingTeacher({ ...editingTeacher, image: e.target.value })}
-                              className="flex-1 px-2.5 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs dir-ltr"
+                              dir="ltr"
+                              className="flex-1 px-2.5 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/15 text-xs"
                             />
                             <label className="px-3 py-2 rounded-xl bg-[#141414] text-[#E5C787] text-xs font-bold cursor-pointer shrink-0 flex items-center gap-1">
                               <Upload className="w-3.5 h-3.5" />
@@ -2112,7 +2154,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                 eventsCMS: { ...draftConfig.eventsCMS, featuredImage: e.target.value },
                               })
                             }
-                            className="flex-1 px-2.5 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs dir-ltr"
+                            dir="ltr"
+                            className="flex-1 px-2.5 py-2 rounded-xl bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] text-xs"
                           />
                           <label className="px-3 py-2 rounded-xl bg-[#141414] text-[#E5C787] text-xs font-bold cursor-pointer shrink-0 flex items-center gap-1">
                             <Upload className="w-3.5 h-3.5" />
@@ -2165,7 +2208,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                             category: 'رسیتال فصلی',
                             date: '۱۴۰۳',
                             location: 'شعبه خرمشهر و آبادان',
-                            image: '/images/gallery-1.jpg',
+                            image: 'images/event-piano-strings.webp',
                           };
                           setDraftConfig({
                             ...draftConfig,
@@ -2258,7 +2301,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                                   eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
                                 });
                               }}
-                              className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs dir-ltr"
+                              dir="ltr"
+                              className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
                             />
                             <label className="px-2.5 py-1.5 rounded-lg bg-[#141414] text-[#E5C787] text-[11px] font-bold cursor-pointer shrink-0">
                               <span>آپلود عکس</span>
@@ -2453,7 +2497,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           </div>
                           <a
                             href={`tel:${lead.phone}`}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold font-mono dir-ltr self-start sm:self-auto"
+                            dir="ltr"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold font-mono self-start sm:self-auto"
                           >
                             <Phone className="w-3.5 h-3.5" />
                             <span>{lead.phone}</span>

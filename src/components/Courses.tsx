@@ -50,24 +50,25 @@ const CourseCard: React.FC<CourseCardProps> = ({
       : 'شعبه خرمشهر';
 
   return (
-    <div className="min-w-[82vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 shadow-[0_8px_24px_-12px_rgba(20,20,20,0.06)] group">
+    <div className="course-card-modern min-w-[82vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 active:scale-[0.988] bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C]/75 dark:hover:border-[#E04858]/75 rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_8px_24px_-14px_rgba(20,20,20,0.08)] group">
       <div>
         {/* Image Frame */}
         <div className="relative aspect-[16/10] overflow-hidden bg-[#141414]">
           <ResponsiveImage
-            src={course.image || '/images/course-piano.jpg'}
+            src={course.image || 'images/course-piano.webp'}
             alt={course.title}
             width={480}
             height={300}
             aspectRatio="16/10"
             sizes="(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 380px"
             containerClassName="w-full h-full"
-            className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500 ease-out"
+            className="course-media-img w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
+          <div className="course-media-sheen" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
           {/* Top Branch Indicator */}
-          <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
+          <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 group-hover:border-[#E5C787]/65 transition-colors duration-300 text-[11px] font-bold text-white">
             <MapPin className="w-3 h-3 text-[#E5C787]" />
             <span>{branchLabel}</span>
           </div>
@@ -181,13 +182,16 @@ const CourseCard: React.FC<CourseCardProps> = ({
           <button
             type="button"
             onClick={() => onPayTuition(course)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] active:scale-98 text-white text-[12px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="group/cta inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] active:scale-98 text-white text-[12px] font-bold transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>ثبت‌نام آنلاین</span>
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover/cta:-translate-x-1" />
           </button>
         </div>
       </div>
+
+      {/* Animated Crimson/Gold Bottom Accent Ribbon */}
+      <span className="course-accent-bar" aria-hidden="true" />
     </div>
   );
 };

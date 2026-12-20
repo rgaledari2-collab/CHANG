@@ -85,7 +85,7 @@ const HALL_METADATA: Record<
   courses: {
     title: 'سازها و دوره‌های آموزشی (شعبه خرمشهر و آبادان)',
     subtitle: 'دپارتمان‌های تخصصی سازهای ایرانی، جهانی، ارف کودکان و آواز به تفکیک شعبه خرمشهر و آبادان',
-    kicker: 'بخش ۰۱ از ۰۶ · دپارتمان‌های آموزشی',
+    kicker: 'بخش ۰۱ از ۰۷ · دپارتمان‌های آموزشی',
     icon: Music,
   },
   teachers: {
@@ -95,9 +95,9 @@ const HALL_METADATA: Record<
     icon: GraduationCap,
   },
   gateway: {
-    title: 'درگاه پرداخت شهریه و رزرو تعیین سطح',
+    title: 'پرداخت آنلاین شهریه و رزرو تعیین سطح',
     subtitle: 'پرداخت آنلاین و مستقیم شهریه ترم و بیعانه تعیین سطح به تفکیک شعبه آبادان و شعبه خرمشهر',
-    kicker: 'بخش ۰۳ از ۰۷ · درگاه پرداخت رسمی',
+    kicker: 'بخش ۰۳ از ۰۷ · پرداخت آنلاین رسمی',
     icon: CreditCard,
   },
   story: {
@@ -135,6 +135,9 @@ const SUB_HALL_ORDER: Array<Exclude<ConservatoryViewId, 'home'>> = [
   'events',
   'contact',
 ];
+
+const GALLERY_EASE = [0.22, 1, 0.36, 1] as const;
+const GALLERY_EXIT_EASE = [0.4, 0, 0.2, 1] as const;
 
 function mapHashToView(hash: string): ConservatoryViewId | null {
   const clean = hash.replace(/^#/, '').trim().toLowerCase();
@@ -205,6 +208,12 @@ function MainApp() {
     }, 520);
   }, []);
 
+  const scrollToTopClean = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const isFarDown = window.scrollY > 520;
+    window.scrollTo({ top: 0, behavior: isFarDown ? 'auto' : 'smooth' });
+  }, []);
+
   const handleNavigate = useCallback((view: ConservatoryViewId) => {
     const prev = activeViewRef.current;
     if (view !== prev) {
@@ -217,9 +226,9 @@ function MainApp() {
       if (window.location.hash !== newHash) {
         window.history.pushState(null, '', newHash);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTopClean();
     }
-  }, [computeDirection, triggerNavPulse]);
+  }, [computeDirection, triggerNavPulse, scrollToTopClean]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -233,7 +242,7 @@ function MainApp() {
         setNavDirection(computeDirection(activeViewRef.current, mapped));
         triggerNavPulse();
         setActiveView(mapped);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTopClean();
       }
     };
 
@@ -262,7 +271,7 @@ function MainApp() {
       window.removeEventListener('hashchange', handleHashChange);
       document.removeEventListener('click', handleGlobalAnchorClick);
     };
-  }, [handleNavigate, openCmsTab, computeDirection, triggerNavPulse]);
+  }, [handleNavigate, openCmsTab, computeDirection, triggerNavPulse, scrollToTopClean]);
 
   const handleSelectCourseForConsultation = useCallback(
     (courseTitle: string) => {
@@ -317,20 +326,20 @@ function MainApp() {
 
       <Header activeView={activeView} onNavigate={handleNavigate} />
 
-      {/* Top Subtle Stage Transition Progress Sweep */}
+      {/* Top Subtle Gallery Transition Progress Hairline */}
       <AnimatePresence>
         {isNavigating && (
           <motion.div
             key="nav-sweep"
-            initial={{ scaleX: 0, opacity: 1 }}
+            initial={{ scaleX: 0, opacity: 0.95 }}
             animate={{ scaleX: 1, opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{
-              scaleX: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-              opacity: { duration: 0.25, ease: 'easeOut' },
+              scaleX: { duration: 0.5, ease: GALLERY_EASE },
+              opacity: { duration: 0.28, ease: 'easeOut' },
             }}
             style={{ transformOrigin: 'right center' }}
-            className="fixed top-0 left-0 right-0 h-[2.5px] z-[80] pointer-events-none bg-gradient-to-l from-[#BF1C2C] via-[#C29B53] to-[#BF1C2C]"
+            className="fixed top-0 left-0 right-0 h-[2px] z-[80] pointer-events-none bg-gradient-to-l from-[#BF1C2C] via-[#C29B53] to-[#BF1C2C]/60"
             aria-hidden="true"
           />
         )}
@@ -348,35 +357,32 @@ function MainApp() {
               variants={{
                 initial: (dir: number) => ({
                   opacity: 0,
-                  y: dir === 0 ? 12 : -10,
-                  scale: 0.992,
-                  filter: 'blur(4px)',
+                  y: dir === 0 ? 14 : -10,
+                  scale: 0.996,
                 }),
                 animate: {
                   opacity: 1,
                   y: 0,
                   scale: 1,
-                  filter: 'blur(0px)',
                   transition: {
-                    duration: 0.42,
-                    ease: [0.22, 1, 0.36, 1],
+                    duration: 0.56,
+                    ease: GALLERY_EASE,
                   },
                 },
                 exit: {
                   opacity: 0,
-                  y: -14,
-                  scale: 0.99,
-                  filter: 'blur(3px)',
+                  y: -10,
+                  scale: 0.996,
                   transition: {
-                    duration: 0.22,
-                    ease: [0.4, 0, 1, 1],
+                    duration: 0.24,
+                    ease: GALLERY_EXIT_EASE,
                   },
                 },
               }}
               initial="initial"
               animate="animate"
               exit="exit"
-              className="w-full will-change-[transform,opacity,filter]"
+              className="stage-3d-home w-full will-change-[transform,opacity]"
             >
               <Hero onNavigate={handleNavigate} />
             </motion.div>
@@ -387,39 +393,33 @@ function MainApp() {
               variants={{
                 initial: (dir: number) => ({
                   opacity: 0,
-                  // RTL-aware directional glide: forward moves from left (-x) toward center
-                  x: dir > 0 ? -28 : dir < 0 ? 28 : 0,
-                  y: 12,
-                  scale: 0.994,
-                  filter: 'blur(4px)',
+                  // RTL-aware calm exhibition folio glide (zero blur for crisp typography)
+                  x: dir > 0 ? -24 : dir < 0 ? 24 : 0,
+                  y: 10,
                 }),
                 animate: {
                   opacity: 1,
                   x: 0,
                   y: 0,
-                  scale: 1,
-                  filter: 'blur(0px)',
                   transition: {
-                    duration: 0.46,
-                    ease: [0.22, 1, 0.36, 1],
+                    duration: 0.52,
+                    ease: GALLERY_EASE,
                   },
                 },
                 exit: (dir: number) => ({
                   opacity: 0,
-                  x: dir > 0 ? 22 : dir < 0 ? -22 : 0,
-                  y: -8,
-                  scale: 0.992,
-                  filter: 'blur(3px)',
+                  x: dir > 0 ? 18 : dir < 0 ? -18 : 0,
+                  y: -6,
                   transition: {
                     duration: 0.22,
-                    ease: [0.4, 0, 1, 1],
+                    ease: GALLERY_EXIT_EASE,
                   },
                 }),
               }}
               initial="initial"
               animate="animate"
               exit="exit"
-              className="stage-3d-portal w-full will-change-[transform,opacity,filter]"
+              className="stage-3d-portal w-full will-change-[transform,opacity]"
             >
               {/* Frameless Editorial Sub-Hall Header Strip */}
               <div className="relative border-b border-[#ECEBE8] dark:border-white/10 bg-[#FCFCFB] dark:bg-[#0B0909]">
@@ -428,41 +428,51 @@ function MainApp() {
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: (currentSubIndex + 1) / SUB_HALL_ORDER.length }}
-                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+                    transition={{ duration: 0.78, ease: GALLERY_EASE, delay: 0.08 }}
                     style={{ transformOrigin: 'right center' }}
-                    className="h-full w-full bg-gradient-to-l from-[#BF1C2C] via-[#C29B53] to-[#BF1C2C]/40"
+                    className="h-full w-full bg-gradient-to-l from-[#BF1C2C] via-[#C29B53] to-[#BF1C2C]/35"
                   />
                 </div>
 
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-right"
-                  >
-                    <div className="text-[12px] font-medium text-[#BF1C2C] dark:text-[#E04858] mb-1.5">
+                  <div className="text-right">
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.42, delay: 0.04, ease: GALLERY_EASE }}
+                      className="text-[12px] font-medium text-[#BF1C2C] dark:text-[#E04858] mb-1.5 tabular-nums"
+                    >
                       {HALL_METADATA[activeView].kicker}
-                    </div>
-                    <h1 className="font-black text-2xl sm:text-3xl lg:text-[34px] text-[#141414] dark:text-[#f5f0ea] leading-tight">
+                    </motion.div>
+                    <motion.h1
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.09, ease: GALLERY_EASE }}
+                      className="font-black text-2xl sm:text-3xl lg:text-[34px] text-[#141414] dark:text-[#f5f0ea] leading-tight"
+                    >
                       {HALL_METADATA[activeView].title}
-                    </h1>
-                    <p className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] mt-1.5 max-w-2xl">
+                    </motion.h1>
+                    <motion.p
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.48, delay: 0.15, ease: GALLERY_EASE }}
+                      className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] mt-1.5 max-w-2xl"
+                    >
                       {HALL_METADATA[activeView].subtitle}
-                    </p>
-                  </motion.div>
+                    </motion.p>
+                  </div>
 
                   {/* Clean Navigation Controls */}
                   <motion.div
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.38, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.45, delay: 0.16, ease: GALLERY_EASE }}
                     className="flex flex-wrap items-center gap-2 shrink-0"
                   >
                     <button
                       type="button"
                       onClick={() => handleNavigate('home')}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors active:scale-97 cursor-pointer whitespace-nowrap"
                     >
                       <Home className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
                       <span>بازگشت به صفحه اصلی</span>
@@ -472,21 +482,21 @@ function MainApp() {
                       <button
                         type="button"
                         onClick={() => handleNavigate(prevHall)}
-                        className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                        className="group inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors active:scale-97 cursor-pointer whitespace-nowrap"
                         title={`بخش قبلی: ${HALL_METADATA[prevHall].title}`}
                       >
-                        <ChevronRight className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
+                        <ChevronRight className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858] transition-transform duration-300 group-hover:translate-x-0.5" />
                         <span className="hidden sm:inline">بخش قبلی</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleNavigate(nextHall)}
-                        className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                        className="group inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors active:scale-97 cursor-pointer whitespace-nowrap"
                         title={`بخش بعدی: ${HALL_METADATA[nextHall].title}`}
                       >
                         <span className="hidden sm:inline">بخش بعدی</span>
-                        <ChevronLeft className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
+                        <ChevronLeft className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858] transition-transform duration-300 group-hover:-translate-x-0.5" />
                       </button>
                     </div>
                   </motion.div>
@@ -495,9 +505,9 @@ function MainApp() {
 
               {/* Unboxed Full-Width Sub-Hall Content */}
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.44, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.54, delay: 0.1, ease: GALLERY_EASE }}
                 className="w-full"
               >
                 {activeView === 'courses' && (
@@ -522,7 +532,7 @@ function MainApp() {
                     />
                   )}
 
-                  {activeView === 'story' && <Story />}
+                  {activeView === 'story' && <Story onOpenLightbox={setLightboxData} />}
 
                   {activeView === 'stats' && <Stats />}
 
@@ -541,33 +551,47 @@ function MainApp() {
 
               {/* Clean Bottom Editorial Chapter Switcher */}
               <div className="border-t border-[#ECEBE8] dark:border-white/10 bg-[#FCFCFB] dark:bg-[#0B0909]">
-                <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+                <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <button
                     type="button"
                     onClick={() => handleNavigate('home')}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] text-white text-[13px] font-bold transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] text-white text-[13px] font-bold transition-colors active:scale-97 cursor-pointer whitespace-nowrap self-start md:self-auto"
                   >
                     <Home className="w-4 h-4" />
                     <span>بازگشت به صفحه اصلی</span>
                   </button>
 
-                  <div className="flex items-center gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full md:w-auto">
                     <button
                       type="button"
                       onClick={() => handleNavigate(prevHall)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141110] text-[#141414] dark:text-[#f5f0ea] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] text-[12px] font-bold transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                      className="group flex items-center justify-start gap-3 px-4 py-3 bg-white dark:bg-[#141110] text-right border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors active:scale-[0.99] cursor-pointer"
                     >
-                      <ChevronRight className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
-                      <span>{HALL_METADATA[prevHall].title}</span>
+                      <ChevronRight className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858] shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                      <div className="min-w-0">
+                        <span className="block text-[10.5px] font-bold text-[#9A7A3A] dark:text-[#E5C787]">
+                          بخش قبلی
+                        </span>
+                        <span className="block text-[12.5px] font-extrabold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors truncate max-w-[230px]">
+                          {HALL_METADATA[prevHall].title}
+                        </span>
+                      </div>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleNavigate(nextHall)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141110] text-[#141414] dark:text-[#f5f0ea] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] text-[12px] font-bold transition-all active:scale-97 cursor-pointer whitespace-nowrap"
+                      className="group flex items-center justify-between gap-3 px-4 py-3 bg-white dark:bg-[#141110] text-right border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors active:scale-[0.99] cursor-pointer"
                     >
-                      <span>{HALL_METADATA[nextHall].title}</span>
-                      <ChevronLeft className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
+                      <div className="min-w-0">
+                        <span className="block text-[10.5px] font-bold text-[#9A7A3A] dark:text-[#E5C787]">
+                          بخش بعدی
+                        </span>
+                        <span className="block text-[12.5px] font-extrabold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors truncate max-w-[230px]">
+                          {HALL_METADATA[nextHall].title}
+                        </span>
+                      </div>
+                      <ChevronLeft className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858] shrink-0 transition-transform duration-300 group-hover:-translate-x-1" />
                     </button>
                   </div>
                 </div>

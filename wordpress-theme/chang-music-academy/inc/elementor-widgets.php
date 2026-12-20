@@ -106,15 +106,15 @@ function chang_register_elementor_widgets( $widgets_manager ) {
 			$this->add_control(
 				'gateway_label',
 				array(
-					'label'   => 'عنوان دکمه درگاه',
+					'label'   => 'عنوان دکمه پرداخت',
 					'type'    => \Elementor\Controls_Manager::TEXT,
-					'default' => 'درگاه پرداخت آنلاین',
+					'default' => 'پرداخت آنلاین شهریه',
 				)
 			);
 			$this->add_control(
 				'gateway_url',
 				array(
-					'label'   => 'لینک درگاه',
+					'label'   => 'لینک پرداخت',
 					'type'    => \Elementor\Controls_Manager::URL,
 					'default' => array( 'url' => '#gateway' ),
 				)
@@ -281,18 +281,34 @@ function chang_register_elementor_widgets( $widgets_manager ) {
 			$settings = $this->get_settings_for_display();
 			$branch   = ( 'all' === $settings['branch_filter'] ) ? '' : $settings['branch_filter'];
 			$teachers = chang_filter_items_by_branch( chang_get_teachers_from_wp(), $branch );
+			$indices  = array( '۰۱', '۰۲', '۰۳', '۰۴', '۰۵', '۰۶', '۰۷', '۰۸', '۰۹', '۱۰' );
 			?>
-			<section dir="rtl" style="padding:24px 0;">
-				<h2 style="font-size:26px;font-weight:900;color:#141414;margin:0 0 20px;"><?php echo esc_html( $settings['title'] ); ?></h2>
-				<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
-					<?php foreach ( $teachers as $t ) : ?>
-						<article style="background:#fff;border:1px solid #ECEBE8;border-radius:18px;padding:18px;text-align:right;">
-							<div style="font-size:11px;font-weight:700;color:#BF1C2C;margin-bottom:4px;">
-								<?php echo esc_html( ( 'abadan' === ( $t['branch'] ?? '' ) ) ? 'شعبه آبادان' : ( ( 'both' === ( $t['branch'] ?? '' ) ) ? 'هر دو شعبه' : 'شعبه خرمشهر' ) ); ?>
+			<section dir="rtl" style="padding:36px 0;background:#FCFCFB;color:#141414;text-align:right;">
+				<header style="padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #ECEBE8;">
+					<div style="font-size:12px;font-weight:700;color:#BF1C2C;margin-bottom:8px;">۰۲ · کادر آموزشی</div>
+					<h2 style="font-size:28px;font-weight:900;color:#141414;margin:0;line-height:1.3;"><?php echo esc_html( $settings['title'] ); ?></h2>
+				</header>
+				<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:28px 24px;">
+					<?php foreach ( $teachers as $idx => $t ) : ?>
+						<?php $branch_lbl = ( 'abadan' === ( $t['branch'] ?? '' ) ) ? 'شعبه آبادان' : ( ( 'both' === ( $t['branch'] ?? '' ) ) ? 'خرمشهر و آبادان' : 'شعبه خرمشهر' ); ?>
+						<article style="text-align:right;display:flex;flex-direction:column;justify-content:space-between;">
+							<div>
+								<?php if ( ! empty( $t['image'] ) ) : ?>
+									<div style="background:#fff;border:1px solid #ECEBE8;padding:8px;margin-bottom:14px;">
+										<img src="<?php echo esc_url( $t['image'] ); ?>" alt="<?php echo esc_attr( $t['name'] ); ?>" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;" loading="lazy" />
+									</div>
+								<?php endif; ?>
+								<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:6px;gap:8px;">
+									<span style="color:#9A7A3A;"><?php echo esc_html( $branch_lbl ); ?></span>
+									<span style="color:#525250;">استاد <?php echo esc_html( $indices[ $idx ] ?? ( $idx + 1 ) ); ?></span>
+								</div>
+								<h3 style="font-size:18px;font-weight:900;margin:0 0 4px;color:#141414;line-height:1.4;"><?php echo esc_html( $t['name'] ); ?></h3>
+								<p style="font-size:12px;font-weight:700;color:#BF1C2C;margin:0 0 8px;"><?php echo esc_html( $t['role'] ?? '' ); ?></p>
+								<p style="font-size:12.5px;color:#525250;margin:0;line-height:1.75;"><?php echo esc_html( $t['attendanceDays'] ?? '' ); ?></p>
 							</div>
-							<h3 style="font-size:17px;font-weight:800;margin:0 0 4px;color:#141414;"><?php echo esc_html( $t['name'] ); ?></h3>
-							<p style="font-size:12px;font-weight:700;color:#525250;margin:0 0 8px;"><?php echo esc_html( $t['role'] ?? '' ); ?></p>
-							<p style="font-size:12px;color:#525250;margin:0;"><?php echo esc_html( $t['attendanceDays'] ?? '' ); ?></p>
+							<div style="margin-top:14px;padding-top:10px;border-top:1px solid #ECEBE8;font-size:12px;font-weight:700;color:#141414;">
+								مشاهده رزومه و هماهنگی ←
+							</div>
 						</article>
 					<?php endforeach; ?>
 				</div>
@@ -309,7 +325,7 @@ function chang_register_elementor_widgets( $widgets_manager ) {
 			return 'chang_payment_gateway';
 		}
 		public function get_title() {
-			return 'درگاه پرداخت شهریه و بیعانه';
+			return 'پرداخت آنلاین شهریه و بیعانه';
 		}
 		public function get_icon() {
 			return 'eicon-price-table';
@@ -320,14 +336,14 @@ function chang_register_elementor_widgets( $widgets_manager ) {
 		protected function register_controls() {
 			$this->start_controls_section(
 				'section_gateway',
-				array( 'label' => 'تنظیمات درگاه پرداخت' )
+				array( 'label' => 'تنظیمات پرداخت آنلاین' )
 			);
 			$this->add_control(
 				'title',
 				array(
-					'label'   => 'عنوان درگاه',
+					'label'   => 'عنوان بخش پرداخت',
 					'type'    => \Elementor\Controls_Manager::TEXT,
-					'default' => 'درگاه پرداخت آنلاین شهریه و تعیین سطح',
+					'default' => 'پرداخت آنلاین شهریه و تعیین سطح',
 				)
 			);
 			$this->add_control(
@@ -341,7 +357,7 @@ function chang_register_elementor_widgets( $widgets_manager ) {
 			$this->add_control(
 				'button_url',
 				array(
-					'label'   => 'آدرس درگاه بانکی / صفحه پرداخت',
+					'label'   => 'آدرس صفحه پرداخت بانکی',
 					'type'    => \Elementor\Controls_Manager::URL,
 					'default' => array( 'url' => '#gateway' ),
 				)
@@ -367,7 +383,7 @@ function chang_register_elementor_widgets( $widgets_manager ) {
 						<div style="font-size:22px;font-weight:900;color:#141414;margin-top:4px;"><?php echo esc_html( number_format_i18n( $tuition ) ); ?> تومان</div>
 					</div>
 				</div>
-				<a href="<?php echo esc_url( $url ); ?>" style="display:inline-block;padding:12px 24px;background:#BF1C2C;color:#fff;border-radius:12px;text-decoration:none;font-weight:800;">ورود به درگاه پرداخت شاپرک</a>
+				<a href="<?php echo esc_url( $url ); ?>" style="display:inline-block;padding:12px 24px;background:#BF1C2C;color:#fff;border-radius:12px;text-decoration:none;font-weight:800;">ادامه و پرداخت آنلاین شاپرک</a>
 			</section>
 			<?php
 		}
@@ -408,18 +424,32 @@ function chang_register_elementor_widgets( $widgets_manager ) {
 			$settings = $this->get_settings_for_display();
 			$payload  = chang_get_full_site_payload();
 			$timeline = $payload['storyCMS']['timeline'] ?? array();
+			$indices  = array( '۰۱', '۰۲', '۰۳', '۰۴', '۰۵', '۰۶' );
 			?>
-			<section dir="rtl" style="padding:24px 0;text-align:right;">
-				<h2 style="font-size:26px;font-weight:900;color:#141414;margin:0 0 18px;"><?php echo esc_html( $settings['heading'] ); ?></h2>
-				<div style="border-right:2px solid #ECEBE8;padding-right:20px;display:grid;gap:16px;">
-					<?php foreach ( $timeline as $step ) : ?>
-						<div>
-							<div style="font-size:12px;font-weight:800;color:#BF1C2C;">سال <?php echo esc_html( $step['year'] ); ?></div>
-							<h3 style="font-size:17px;font-weight:800;margin:2px 0;"><?php echo esc_html( $step['title'] ); ?></h3>
-							<p style="font-size:13px;color:#525250;margin:0;"><?php echo esc_html( $step['desc'] ); ?></p>
-						</div>
+			<section dir="rtl" style="padding:36px 0;background:#FCFCFB;color:#141414;text-align:right;">
+				<header style="padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #ECEBE8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+					<div>
+						<div style="font-size:12px;font-weight:700;color:#BF1C2C;margin-bottom:8px;">۰۳ · پیشینه و آرشیو</div>
+						<h2 style="font-size:28px;font-weight:900;color:#141414;margin:0;line-height:1.3;"><?php echo esc_html( $settings['heading'] ); ?></h2>
+					</div>
+					<div dir="ltr" style="font-size:24px;font-weight:900;color:#141414;">
+						۱۳۸۵ <span style="display:inline-block;width:28px;height:1px;background:#C29B53;vertical-align:middle;margin:0 6px;"></span> <span style="color:#BF1C2C;">۱۴۰۴</span>
+					</div>
+				</header>
+				<ol style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;">
+					<?php foreach ( $timeline as $idx => $step ) : ?>
+						<?php $accent = ( 0 === $idx % 2 ) ? '#BF1C2C' : '#C29B53'; ?>
+						<li style="border-top:1px solid #ECEBE8;padding-top:18px;position:relative;">
+							<span style="display:block;position:absolute;top:-1px;right:0;width:40px;height:2px;background:<?php echo esc_attr( $accent ); ?>;"></span>
+							<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+								<span style="font-size:28px;font-weight:900;color:#141414;line-height:1;"><?php echo esc_html( $step['year'] ); ?></span>
+								<span style="font-size:11px;font-weight:700;color:#525250;">فصل <?php echo esc_html( $indices[ $idx ] ?? ( $idx + 1 ) ); ?></span>
+							</div>
+							<h3 style="font-size:16px;font-weight:800;margin:0 0 6px;line-height:1.5;color:#141414;"><?php echo esc_html( $step['title'] ); ?></h3>
+							<p style="font-size:13px;color:#525250;margin:0;line-height:1.8;"><?php echo esc_html( $step['desc'] ); ?></p>
+						</li>
 					<?php endforeach; ?>
-				</div>
+				</ol>
 			</section>
 			<?php
 		}
@@ -460,18 +490,25 @@ function chang_register_elementor_widgets( $widgets_manager ) {
 			$settings = $this->get_settings_for_display();
 			$payload  = chang_get_full_site_payload();
 			$items    = $payload['statsCMS']['items'] ?? array();
+			$indices  = array( '۰۱', '۰۲', '۰۳', '۰۴', '۰۵', '۰۶' );
 			?>
-			<section dir="rtl" style="padding:24px 0;text-align:right;">
-				<h2 style="font-size:26px;font-weight:900;color:#141414;margin:0 0 18px;"><?php echo esc_html( $settings['heading'] ); ?></h2>
-				<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
-					<?php foreach ( $items as $item ) : ?>
-						<div style="background:#fff;border:1px solid #ECEBE8;border-radius:16px;padding:20px;">
-							<div style="font-size:32px;font-weight:900;color:#BF1C2C;"><?php echo esc_html( number_format_i18n( (int) $item['target'] ) . $item['suffix'] ); ?></div>
-							<div style="font-size:15px;font-weight:800;color:#141414;margin-top:6px;"><?php echo esc_html( $item['label'] ); ?></div>
-							<div style="font-size:12px;color:#525250;margin-top:4px;"><?php echo esc_html( $item['subtext'] ); ?></div>
-						</div>
+			<section dir="rtl" style="padding:36px 0;background:#FCFCFB;color:#141414;text-align:right;">
+				<header style="padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #ECEBE8;">
+					<div style="font-size:12px;font-weight:700;color:#BF1C2C;margin-bottom:8px;">۰۴ · کارنامه رسمی</div>
+					<h2 style="font-size:28px;font-weight:900;color:#141414;margin:0;line-height:1.3;"><?php echo esc_html( $settings['heading'] ); ?></h2>
+				</header>
+				<ol style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;">
+					<?php foreach ( $items as $idx => $item ) : ?>
+						<?php $accent = ( 0 === $idx % 2 ) ? '#BF1C2C' : '#C29B53'; ?>
+						<li style="border-top:1px solid #ECEBE8;padding-top:18px;position:relative;">
+							<span style="display:block;position:absolute;top:-1px;right:0;width:48px;height:2px;background:<?php echo esc_attr( $accent ); ?>;"></span>
+							<div style="font-size:11px;font-weight:700;color:<?php echo esc_attr( $accent ); ?>;margin-bottom:12px;">شاخص <?php echo esc_html( $indices[ $idx ] ?? ( $idx + 1 ) ); ?></div>
+							<div style="font-size:40px;font-weight:900;color:#141414;line-height:1;"><?php echo esc_html( number_format_i18n( (int) $item['target'] ) ); ?><span style="font-size:20px;color:<?php echo esc_attr( $accent ); ?>;margin-right:4px;"><?php echo esc_html( $item['suffix'] ); ?></span></div>
+							<div style="font-size:16px;font-weight:800;color:#141414;margin-top:12px;"><?php echo esc_html( $item['label'] ); ?></div>
+							<div style="font-size:13px;color:#525250;margin-top:6px;line-height:1.75;"><?php echo esc_html( $item['subtext'] ); ?></div>
+						</li>
 					<?php endforeach; ?>
-				</div>
+				</ol>
 			</section>
 			<?php
 		}
@@ -511,16 +548,25 @@ function chang_register_elementor_widgets( $widgets_manager ) {
 		protected function render() {
 			$settings = $this->get_settings_for_display();
 			$items    = chang_get_gallery_from_wp();
+			$indices  = array( '۰۱', '۰۲', '۰۳', '۰۴', '۰۵', '۰۶' );
 			?>
-			<section dir="rtl" style="padding:24px 0;text-align:right;">
-				<h2 style="font-size:26px;font-weight:900;color:#141414;margin:0 0 18px;"><?php echo esc_html( $settings['heading'] ); ?></h2>
-				<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
-					<?php foreach ( $items as $item ) : ?>
-						<figure style="margin:0;background:#fff;border:1px solid #ECEBE8;border-radius:16px;overflow:hidden;">
-							<img src="<?php echo esc_url( $item['image'] ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>" style="width:100%;height:170px;object-fit:cover;display:block;" />
-							<figcaption style="padding:12px;">
-								<div style="font-size:11px;color:#BF1C2C;font-weight:700;"><?php echo esc_html( $item['location'] . ' · ' . $item['date'] ); ?></div>
-								<div style="font-size:14px;font-weight:800;margin-top:4px;"><?php echo esc_html( $item['title'] ); ?></div>
+			<section dir="rtl" style="padding:36px 0;background:#FCFCFB;color:#141414;text-align:right;">
+				<header style="padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #ECEBE8;">
+					<div style="font-size:12px;font-weight:700;color:#BF1C2C;margin-bottom:8px;">۰۵ · صحنه و اجراها</div>
+					<h2 style="font-size:28px;font-weight:900;color:#141414;margin:0;line-height:1.3;"><?php echo esc_html( $settings['heading'] ); ?></h2>
+				</header>
+				<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px;">
+					<?php foreach ( $items as $idx => $item ) : ?>
+						<figure style="margin:0;">
+							<div style="background:#fff;border:1px solid #ECEBE8;padding:8px;">
+								<img src="<?php echo esc_url( $item['image'] ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;" loading="lazy" />
+							</div>
+							<figcaption style="margin-top:10px;padding-bottom:10px;border-bottom:1px solid #ECEBE8;">
+								<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:4px;">
+									<span style="color:#525250;"><?php echo esc_html( $item['location'] ); ?></span>
+									<span style="color:#9A7A3A;">لوح <?php echo esc_html( $indices[ $idx ] ?? ( $idx + 1 ) ); ?> · <?php echo esc_html( $item['date'] ); ?></span>
+								</div>
+								<div style="font-size:15px;font-weight:800;color:#141414;line-height:1.45;"><?php echo esc_html( $item['title'] ); ?></div>
 							</figcaption>
 						</figure>
 					<?php endforeach; ?>
