@@ -194,7 +194,7 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
                       className="w-full h-full object-cover sepia-[0.08] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                     />
                     <span
-                      className="absolute bottom-3 left-3 w-8 h-8 rounded-full bg-[#141414]/70 text-[#FCFCFB] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm"
+                      className="absolute bottom-3 left-3 w-8 h-8 rounded-full bg-[#141414]/80 text-[#FCFCFB] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       aria-hidden="true"
                     >
                       <ZoomIn className="w-4 h-4" />
@@ -239,7 +239,7 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
                         className="w-full h-full object-cover sepia-[0.06] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                       <span
-                        className="absolute bottom-2.5 left-2.5 w-7 h-7 rounded-full bg-[#141414]/70 text-[#FCFCFB] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm"
+                        className="absolute bottom-2.5 left-2.5 w-7 h-7 rounded-full bg-[#141414]/80 text-[#FCFCFB] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                         aria-hidden="true"
                       >
                         <ZoomIn className="w-3.5 h-3.5" />
@@ -306,7 +306,7 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
                       className="w-full h-full object-cover object-center sepia-[0.06] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                     <span
-                      className="absolute bottom-3 left-3 w-8 h-8 rounded-full bg-[#141414]/70 text-[#FCFCFB] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm"
+                      className="absolute bottom-3 left-3 w-8 h-8 rounded-full bg-[#141414]/80 text-[#FCFCFB] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       aria-hidden="true"
                     >
                       <ZoomIn className="w-4 h-4" />

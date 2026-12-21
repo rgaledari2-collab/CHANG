@@ -79,7 +79,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
 
   useEffect(() => {
     if (!isOpen) return;
-    const releaseScroll = acquireBodyScrollLock('pan-y');
+    const releaseScroll = acquireBodyScrollLock();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {

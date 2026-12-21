@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Video,
   VideoOff,
@@ -253,9 +254,12 @@ export const ClassroomWindow: React.FC<ClassroomWindowProps> = ({
     noteTimerRef.current = window.setTimeout(() => setPianoActiveNote(null), 280);
   };
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
       ref={modalContainerRef}
+      dir="rtl"
       className="fixed inset-0 z-[100] bg-[#0A0C10] text-white flex flex-col overflow-hidden animate-fade-in font-sans h-[100dvh]"
       role="dialog"
       aria-modal="true"
@@ -319,7 +323,7 @@ export const ClassroomWindow: React.FC<ClassroomWindowProps> = ({
 
       {/* Main Workspace */}
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-        <div className="lg:col-span-8 p-3 sm:p-5 flex flex-col justify-between overflow-y-auto border-b lg:border-b-0 lg:border-l border-white/10">
+        <div className="lg:col-span-8 p-3 sm:p-5 flex flex-col justify-between overflow-y-auto overscroll-contain border-b lg:border-b-0 lg:border-l border-white/10">
           {/* Feeds */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 min-h-[240px]">
             <div className="relative rounded-2xl overflow-hidden bg-black/60 border border-white/10 flex flex-col justify-between p-3 aspect-video sm:aspect-auto">
@@ -527,7 +531,7 @@ export const ClassroomWindow: React.FC<ClassroomWindowProps> = ({
             </span>
           </div>
 
-          <div className="flex-1 min-h-0 space-y-3 py-3 overflow-y-auto">
+          <div className="flex-1 min-h-0 space-y-3 py-3 overflow-y-auto overscroll-contain">
             {chatMessages.map((msg, i) => (
               <div
                 key={i}
@@ -567,6 +571,7 @@ export const ClassroomWindow: React.FC<ClassroomWindowProps> = ({
           </form>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

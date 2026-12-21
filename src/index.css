@@ -93,6 +93,12 @@
     color: #F5F0EA;
   }
 
+  html.chang-scroll-locked,
+  html.chang-scroll-locked body {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+
   ::selection {
     background-color: #BF1C2C;
     color: #FCFCFB;
@@ -137,38 +143,19 @@
 }
 
 /* =========================================================================
-   MODERN TEACHER CARD HOVER CHOREOGRAPHY
+   DELICATE EDITORIAL HOVER CHOREOGRAPHY — TEACHERS & INSTRUMENTS
+   Lightweight GPU-only transform/opacity transitions, no permanent will-change
    ========================================================================= */
 .teacher-card-modern {
   position: relative;
-  transform: translate3d(0, 0, 0);
   transition:
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.32s ease;
-  will-change: transform, box-shadow;
-}
-
-.teacher-card-modern:hover {
-  transform: translate3d(0, -8px, 0);
-  box-shadow:
-    0 22px 42px -18px rgba(191, 28, 44, 0.22),
-    0 10px 20px -12px rgba(20, 20, 20, 0.14);
-}
-
-.dark .teacher-card-modern:hover {
-  box-shadow:
-    0 24px 48px -18px rgba(224, 72, 88, 0.24),
-    0 12px 24px -12px rgba(0, 0, 0, 0.65);
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.38s ease;
 }
 
 .teacher-card-modern .teacher-portrait-img {
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
-  will-change: transform;
-}
-
-.teacher-card-modern:hover .teacher-portrait-img {
-  transform: scale(1.065) translate3d(0, -3px, 0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .teacher-card-modern .teacher-portrait-sheen {
@@ -177,18 +164,13 @@
   pointer-events: none;
   background: linear-gradient(
     115deg,
-    transparent 20%,
-    rgba(229, 199, 135, 0.18) 46%,
-    rgba(255, 255, 255, 0.14) 52%,
-    transparent 76%
+    transparent 24%,
+    rgba(229, 199, 135, 0.13) 47%,
+    rgba(255, 255, 255, 0.11) 52%,
+    transparent 74%
   );
   transform: translate3d(-120%, 0, 0);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.teacher-card-modern:hover .teacher-portrait-sheen {
-  transform: translate3d(120%, 0, 0);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .teacher-card-modern .teacher-accent-bar {
@@ -196,32 +178,50 @@
   right: 0;
   bottom: 0;
   left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #C29B53 0%, #BF1C2C 60%, #E04858 100%);
+  height: 2px;
+  background: linear-gradient(90deg, #C29B53 0%, #BF1C2C 65%, #E04858 100%);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
-.teacher-card-modern:hover .teacher-accent-bar {
-  transform: scaleX(1);
+.teacher-card-modern .teacher-zoom-badge {
+  opacity: 0;
+  transform: translate3d(0, 4px, 0) scale(0.92);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Modern floating hover choreography for instrument/course cards */
+.teacher-monograph .teacher-footer-rule {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(194, 155, 83, 0.7) 0%, #BF1C2C 70%, rgba(191, 28, 44, 0.3) 100%);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.dark .teacher-monograph .teacher-footer-rule {
+  background: linear-gradient(90deg, rgba(229, 199, 135, 0.65) 0%, #E04858 70%, rgba(224, 72, 88, 0.25) 100%);
+}
+
+/* Course / Instrument card delicate floating hover choreography */
 .course-card-modern {
   position: relative;
-  transform: translate3d(0, 0, 0);
   transition:
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.32s ease;
-  will-change: transform, box-shadow;
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.38s ease;
 }
 
 .course-card-modern .course-media-img {
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .course-card-modern .course-media-sheen {
@@ -230,14 +230,13 @@
   pointer-events: none;
   background: linear-gradient(
     115deg,
-    transparent 22%,
-    rgba(229, 199, 135, 0.16) 46%,
-    rgba(255, 255, 255, 0.14) 52%,
-    transparent 76%
+    transparent 24%,
+    rgba(229, 199, 135, 0.12) 47%,
+    rgba(255, 255, 255, 0.1) 52%,
+    transparent 74%
   );
   transform: translate3d(-120%, 0, 0);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .course-card-modern .course-accent-bar {
@@ -245,31 +244,91 @@
   right: 0;
   bottom: 0;
   left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #C29B53 0%, #BF1C2C 60%, #E04858 100%);
+  height: 2px;
+  background: linear-gradient(90deg, #C29B53 0%, #BF1C2C 65%, #E04858 100%);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
   z-index: 2;
 }
 
+.course-card-modern .course-branch-pill {
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.course-card-modern .course-meta-row {
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keyboard focus-visible parity */
+.teacher-monograph:focus-within .teacher-accent-bar,
+.teacher-monograph:focus-within .teacher-footer-rule,
+.course-card-modern:focus-within .course-accent-bar {
+  transform: scaleX(1);
+}
+
+.teacher-monograph:focus-within .teacher-card-modern {
+  border-color: rgba(194, 155, 83, 0.72);
+}
+
 @media (hover: hover) {
-  .course-card-modern:hover {
-    transform: translate3d(0, -7px, 0);
+  .teacher-monograph:hover .teacher-card-modern,
+  .teacher-card-modern:hover {
+    transform: translate3d(0, -5px, 0);
+    border-color: rgba(194, 155, 83, 0.72);
     box-shadow:
-      0 22px 42px -18px rgba(191, 28, 44, 0.2),
-      0 10px 22px -12px rgba(20, 20, 20, 0.12);
+      0 18px 34px -20px rgba(20, 20, 20, 0.2),
+      0 8px 18px -14px rgba(194, 155, 83, 0.26);
+  }
+
+  .dark .teacher-monograph:hover .teacher-card-modern,
+  .dark .teacher-card-modern:hover {
+    border-color: rgba(229, 199, 135, 0.55);
+    box-shadow:
+      0 22px 42px -18px rgba(0, 0, 0, 0.62),
+      0 10px 22px -14px rgba(229, 199, 135, 0.16);
+  }
+
+  .teacher-monograph:hover .teacher-portrait-img,
+  .teacher-card-modern:hover .teacher-portrait-img {
+    transform: scale(1.045) translate3d(0, -2px, 0);
+  }
+
+  .teacher-monograph:hover .teacher-portrait-sheen,
+  .teacher-card-modern:hover .teacher-portrait-sheen {
+    transform: translate3d(120%, 0, 0);
+  }
+
+  .teacher-monograph:hover .teacher-accent-bar,
+  .teacher-card-modern:hover .teacher-accent-bar,
+  .teacher-monograph:hover .teacher-footer-rule {
+    transform: scaleX(1);
+  }
+
+  .teacher-monograph:hover .teacher-zoom-badge,
+  .teacher-card-modern:hover .teacher-zoom-badge {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .course-card-modern:hover {
+    transform: translate3d(0, -5px, 0);
+    box-shadow:
+      0 18px 36px -18px rgba(20, 20, 20, 0.15),
+      0 8px 18px -12px rgba(191, 28, 44, 0.14);
   }
 
   .dark .course-card-modern:hover {
     box-shadow:
-      0 24px 48px -18px rgba(224, 72, 88, 0.22),
-      0 12px 24px -12px rgba(0, 0, 0, 0.65);
+      0 22px 44px -18px rgba(0, 0, 0, 0.62),
+      0 10px 22px -14px rgba(224, 72, 88, 0.18);
   }
 
   .course-card-modern:hover .course-media-img {
-    transform: scale(1.06) translate3d(0, -2px, 0);
+    transform: scale(1.045) translate3d(0, -2px, 0);
   }
 
   .course-card-modern:hover .course-media-sheen {
@@ -279,6 +338,14 @@
   .course-card-modern:hover .course-accent-bar {
     transform: scaleX(1);
   }
+
+  .course-card-modern:hover .course-branch-pill {
+    transform: translate3d(0, -1.5px, 0);
+  }
+
+  .course-card-modern:hover .course-meta-row {
+    transform: translate3d(0, -2px, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -286,10 +353,14 @@
   .teacher-card-modern .teacher-portrait-img,
   .teacher-card-modern .teacher-portrait-sheen,
   .teacher-card-modern .teacher-accent-bar,
+  .teacher-card-modern .teacher-zoom-badge,
+  .teacher-monograph .teacher-footer-rule,
   .course-card-modern,
   .course-card-modern .course-media-img,
   .course-card-modern .course-media-sheen,
-  .course-card-modern .course-accent-bar {
+  .course-card-modern .course-accent-bar,
+  .course-card-modern .course-branch-pill,
+  .course-card-modern .course-meta-row {
     transition: none !important;
     transform: none !important;
   }
@@ -339,7 +410,6 @@
 .reveal-on-scroll {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
-  will-change: opacity, transform;
 }
 
 .teacher-card.is-visible,
@@ -351,7 +421,6 @@
 .editorial-plate {
   opacity: 0;
   transform: translate3d(0, 16px, 0);
-  will-change: opacity, transform;
 }
 
 .editorial-plate.is-visible {
@@ -371,7 +440,6 @@
   transform: scaleX(0);
   transform-origin: right center;
   opacity: 0.35;
-  will-change: transform, opacity;
 }
 
 .editorial-rule.is-visible {
@@ -653,7 +721,7 @@
    ========================================================================= */
 .stage-3d-portal,
 .stage-3d-home {
-  will-change: transform, opacity;
+  /* Motion promotes compositor layers automatically during active transitions */
 }
 
 @media (prefers-reduced-motion: reduce) {

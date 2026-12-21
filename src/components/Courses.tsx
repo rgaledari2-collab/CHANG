@@ -68,13 +68,13 @@ const CourseCard: React.FC<CourseCardProps> = ({
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
           {/* Top Branch Indicator */}
-          <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 group-hover:border-[#E5C787]/65 transition-colors duration-300 text-[11px] font-bold text-white">
+          <div className="course-branch-pill absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/78 border border-white/15 group-hover:border-[#E5C787]/65 text-[11px] font-bold text-white">
             <MapPin className="w-3 h-3 text-[#E5C787]" />
             <span>{branchLabel}</span>
           </div>
 
           {/* Clean Unboxed Scrim Metadata */}
-          <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-[12px] text-white/95 font-medium">
+          <div className="course-meta-row absolute bottom-3 right-4 left-4 flex items-center justify-between text-[12px] text-white/95 font-medium">
             <span>
               {course.category} <span aria-hidden="true">·</span> {course.ageRange || course.ageGroup || 'همه سنین'}
             </span>

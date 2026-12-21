@@ -339,7 +339,7 @@ function MainApp() {
               opacity: { duration: 0.28, ease: 'easeOut' },
             }}
             style={{ transformOrigin: 'right center' }}
-            className="fixed top-0 left-0 right-0 h-[2px] z-[80] pointer-events-none bg-gradient-to-l from-[#BF1C2C] via-[#C29B53] to-[#BF1C2C]/60"
+            className="fixed top-0 left-0 right-0 h-[2px] z-[55] pointer-events-none bg-gradient-to-l from-[#BF1C2C] via-[#C29B53] to-[#BF1C2C]/60"
             aria-hidden="true"
           />
         )}
@@ -382,7 +382,7 @@ function MainApp() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="stage-3d-home w-full will-change-[transform,opacity]"
+              className="stage-3d-home w-full"
             >
               <Hero onNavigate={handleNavigate} />
             </motion.div>
@@ -419,7 +419,7 @@ function MainApp() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="stage-3d-portal w-full will-change-[transform,opacity]"
+              className="stage-3d-portal w-full"
             >
               {/* Frameless Editorial Sub-Hall Header Strip */}
               <div className="relative border-b border-[#ECEBE8] dark:border-white/10 bg-[#FCFCFB] dark:bg-[#0B0909]">

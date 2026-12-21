@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
 import {
   X,
@@ -397,9 +398,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             (!t.branch && teacherBranchFilter === 'khorramshahr')
         );
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
-      className="fixed inset-0 z-[110] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md"
+      className="fixed inset-0 z-[110] flex items-center justify-center p-2 sm:p-4 bg-black/84"
       role="dialog"
       aria-modal="true"
       aria-label="پیشخوان مدیریت آموزشگاه موسیقی چنگ"
@@ -529,7 +532,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
           /* ================= AUTHENTICATED WORDPRESS CMS LAYOUT ================= */
           <div className="flex flex-col lg:flex-row flex-1 overflow-hidden">
             {/* Right Sidebar Navigation (WordPress Admin Menu) */}
-            <aside className="lg:w-64 bg-white dark:bg-[#181413] border-b lg:border-b-0 lg:border-l border-[#ECEBE8] dark:border-white/10 flex lg:flex-col overflow-x-auto lg:overflow-y-auto shrink-0 p-2.5 gap-1 scrollbar-none">
+            <aside className="lg:w-64 bg-white dark:bg-[#181413] border-b lg:border-b-0 lg:border-l border-[#ECEBE8] dark:border-white/10 flex lg:flex-col overflow-x-auto lg:overflow-y-auto overscroll-contain shrink-0 p-2.5 gap-1 scrollbar-none">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
@@ -569,7 +572,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             </aside>
 
             {/* Main Content Area */}
-            <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-7 space-y-6">
               {/* ================= TAB 1: OVERVIEW ================= */}
               {activeTab === 'overview' && (
                 <div className="space-y-6">
@@ -2608,6 +2611,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

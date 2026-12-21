@@ -191,7 +191,7 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                   <span>
                     برنامه ویژه فصل <span aria-hidden="true">·</span> {cms.featuredBadge2}
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-[#141414]/70 text-[#FCFCFB] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#BF1C2C] transition-all backdrop-blur-sm">
+                  <span className="w-8 h-8 rounded-full bg-[#141414]/80 text-[#FCFCFB] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#BF1C2C] transition-colors">
                     <ZoomIn className="w-4 h-4" />
                   </span>
                 </div>
@@ -292,7 +292,7 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                   <button
                     type="button"
                     onClick={toggleVideoMute}
-                    className="absolute top-3 left-3 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer z-20 backdrop-blur-sm"
+                    className="absolute top-3 left-3 w-9 h-9 rounded-full bg-black/75 hover:bg-black/95 text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer z-20"
                     aria-label={isVideoMuted ? 'پخش صدای ویدیو' : 'قطع صدای ویدیو'}
                   >
                     {isVideoMuted ? (
@@ -372,7 +372,7 @@ export const Events: React.FC<EventsProps> = ({ onOpenLightbox }) => {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none" />
                         <span
-                          className="absolute bottom-2.5 left-2.5 w-7 h-7 rounded-full bg-[#141414]/70 text-[#FCFCFB] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm"
+                          className="absolute bottom-2.5 left-2.5 w-7 h-7 rounded-full bg-[#141414]/80 text-[#FCFCFB] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                           aria-hidden="true"
                         >
                           <ZoomIn className="w-3.5 h-3.5" />

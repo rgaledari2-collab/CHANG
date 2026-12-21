@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Phone,
@@ -185,25 +186,28 @@ export const QuickActionBar: React.FC<QuickActionBarProps> = ({
       </div>
 
       {/* Social, Call & Booking Bottom Sheet (Mobile) / Modal (Desktop) */}
-      <AnimatePresence>
-        {showMessengerModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="messenger-modal-title"
-            className="fixed inset-0 z-[65] flex items-end sm:items-center justify-center sm:p-4 bg-black/65 backdrop-blur-xs select-none"
-            onClick={() => setShowMessengerModal(false)}
-          >
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {showMessengerModal && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                dir="rtl"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="messenger-modal-title"
+                className="fixed inset-0 z-[65] flex items-end sm:items-center justify-center sm:p-4 bg-black/70 select-none"
+                onClick={() => setShowMessengerModal(false)}
+              >
             <motion.div
               initial={{ opacity: 0, y: 48 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 40 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-md bg-[#FCFCFB] dark:bg-[#141110] rounded-t-3xl sm:rounded-2xl px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 mobile-bottom-sheet-shadow sm:shadow-2xl border-t sm:border border-[#ECEBE8] dark:border-white/15 text-right max-h-[90dvh] overflow-y-auto"
+              className="w-full max-w-md bg-[#FCFCFB] dark:bg-[#141110] rounded-t-3xl sm:rounded-2xl px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 mobile-bottom-sheet-shadow sm:shadow-2xl border-t sm:border border-[#ECEBE8] dark:border-white/15 text-right max-h-[90dvh] overflow-y-auto overscroll-contain"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Mobile Grab Handle */}
@@ -366,10 +370,12 @@ export const QuickActionBar: React.FC<QuickActionBarProps> = ({
                   </span>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 };

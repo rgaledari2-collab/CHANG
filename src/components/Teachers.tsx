@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowLeft,
@@ -597,14 +598,14 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
                       delay: Math.min(idx * 0.055, 0.32),
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="w-[78vw] max-w-[310px] sm:w-auto sm:max-w-none md:min-w-0 snap-center shrink-0 flex flex-col justify-between group text-right"
+                    className="teacher-monograph w-[78vw] max-w-[310px] sm:w-auto sm:max-w-none md:min-w-0 snap-center shrink-0 flex flex-col justify-between group text-right"
                   >
                     <div>
                       {/* Framed Editorial Portrait Plate */}
                       <button
                         type="button"
                         onClick={() => openTeacherLightbox(teacher)}
-                        className="block w-full bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 p-2 transition-colors hover:border-[#C29B53]/75 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF1C2C]"
+                        className="teacher-card-modern block w-full bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 p-2 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF1C2C]"
                         aria-label={`بزرگ‌نمایی پرتره ${teacher.name}`}
                       >
                         <div className="relative aspect-[3/4] overflow-hidden bg-[#1C1814]">
@@ -616,15 +617,17 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
                             aspectRatio="3/4"
                             sizes="(max-width: 640px) 310px, (max-width: 1024px) 45vw, 300px"
                             containerClassName="w-full h-full"
-                            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                            className="teacher-portrait-img w-full h-full object-cover object-top"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity pointer-events-none" />
+                          <div className="teacher-portrait-sheen" aria-hidden="true" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-500 pointer-events-none" />
                           <span
-                            className="absolute bottom-2.5 left-2.5 w-7 h-7 rounded-full bg-[#141414]/70 text-[#FCFCFB] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm"
+                            className="teacher-zoom-badge absolute bottom-2.5 left-2.5 w-7 h-7 rounded-full bg-[#141414]/82 text-[#FCFCFB] flex items-center justify-center"
                             aria-hidden="true"
                           >
                             <ZoomIn className="w-3.5 h-3.5" />
                           </span>
+                          <span className="teacher-accent-bar" aria-hidden="true" />
                         </div>
                       </button>
 
@@ -664,14 +667,15 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
                     </div>
 
                     {/* Hairline Action Footer */}
-                    <div className="mt-4 pt-3.5 border-t border-[#ECEBE8] dark:border-white/10 group-hover:border-[#BF1C2C]/40 transition-colors">
+                    <div className="relative mt-4 pt-3.5 border-t border-[#ECEBE8] dark:border-white/10">
+                      <span className="teacher-footer-rule" aria-hidden="true" />
                       <button
                         type="button"
                         onClick={() => setSelectedTeacher(teacher)}
-                        className="w-full flex items-center justify-between text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-between text-[13px] font-bold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors duration-300 cursor-pointer"
                       >
                         <span>مشاهده رزومه و هماهنگی کلاس</span>
-                        <ArrowLeft className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858] transition-transform duration-300 group-hover:-translate-x-1" />
+                        <ArrowLeft className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858] transition-transform duration-400 ease-out group-hover:-translate-x-1" />
                       </button>
                     </div>
                   </motion.article>
@@ -714,18 +718,21 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
         )}
       </div>
 
-      {/* Teacher Profile Modal — Harmonized Editorial Style */}
-      <AnimatePresence>
-        {selectedTeacher && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4 bg-black/70 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-teacher-title"
+      {/* Teacher Profile Modal — Portaled to body so viewport centering & z-index always win */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedTeacher && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22 }}
+                dir="rtl"
+                className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4 bg-black/74"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-teacher-title"
             onClick={(e) => {
               if (e.target === e.currentTarget) {
                 setSelectedTeacher(null);
@@ -781,7 +788,7 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
                 </button>
               </div>
 
-              <div className="p-6 overflow-y-auto space-y-5 text-right">
+              <div className="p-6 overflow-y-auto overscroll-contain space-y-5 text-right">
                 {selectedTeacher.attendanceDays && (
                   <div className="pb-4 border-b border-[#ECEBE8] dark:border-white/10 flex items-center gap-2.5 text-[13px] font-bold">
                     <Calendar className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858] shrink-0" />
@@ -849,10 +856,12 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
                   هماهنگی کلاس با این استاد
                 </button>
               </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 };

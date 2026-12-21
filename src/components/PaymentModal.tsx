@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   CreditCard,
   ShieldCheck,
@@ -172,9 +173,12 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
     window.print();
   };
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
-      className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-md animate-fade-in"
+      dir="rtl"
+      className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center sm:p-4 bg-black/78 animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-label={
@@ -271,7 +275,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 
         {/* Scrollable Content Body */}
         <div
-          className={`flex-1 min-h-0 overflow-y-auto text-right ${
+          className={`flex-1 min-h-0 overflow-y-auto overscroll-contain text-right ${
             step === 'gateway' ? 'p-0' : 'px-5 py-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]'
           }`}
         >
@@ -626,6 +630,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

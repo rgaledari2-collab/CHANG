@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ArrowLeft } from 'lucide-react';
 import { ResponsiveImage } from './ResponsiveImage';
 import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
@@ -42,14 +43,15 @@ export const Lightbox: React.FC<LightboxProps> = ({ data, onClose }) => {
     };
   }, [data, onClose]);
 
-  if (!data) return null;
+  if (!data || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
+      dir="rtl"
       aria-label={`نمایش بزرگ‌نمایی تصویر ${data.title}`}
-      className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-6 bg-black/92 backdrop-blur-xl transition-opacity duration-200 cursor-zoom-out select-none"
+      className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-6 bg-black/94 transition-opacity duration-200 cursor-zoom-out select-none"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -65,7 +67,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ data, onClose }) => {
           onClick={onClose}
           aria-label="بستن پنجره بزرگ‌نمایی تصویر"
           title="بستن (Esc)"
-          className="absolute top-2.5 left-2.5 sm:-top-4 sm:-left-4 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/75 sm:bg-[#141414]/90 hover:bg-white text-white hover:text-[#141414] border border-white/30 shadow-2xl flex items-center justify-center active:scale-95 transition-all duration-150 backdrop-blur-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="absolute top-2.5 left-2.5 sm:-top-4 sm:-left-4 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/85 sm:bg-[#141414] hover:bg-white text-white hover:text-[#141414] border border-white/30 shadow-2xl flex items-center justify-center active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <X className="w-5 h-5" />
         </button>
@@ -84,7 +86,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ data, onClose }) => {
         </div>
 
         {/* Crisp Editorial Caption Bar */}
-        <div className="mt-3 sm:mt-4 w-full max-w-2xl bg-[#141414]/92 backdrop-blur-xl border border-white/15 rounded-xl p-4 text-[#FCFCFB] shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-right">
+        <div className="mt-3 sm:mt-4 w-full max-w-2xl bg-[#141414]/96 border border-white/15 rounded-xl p-4 text-[#FCFCFB] shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-right">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1 flex-wrap">
               <h3 className="text-[16px] sm:text-[17px] font-bold text-white leading-snug">
@@ -119,6 +121,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ data, onClose }) => {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
