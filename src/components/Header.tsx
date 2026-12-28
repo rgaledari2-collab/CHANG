@@ -25,6 +25,7 @@ import { ChangLogo } from './ChangLogo';
 import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
 import { ThemeToggle } from './ThemeToggle';
 import { useSiteConfig, useBranchData } from '../config/SiteConfigContext';
+import { preloadHall } from '../utils/hallPreloaders';
 import type { BranchId } from '../types';
 
 export type ConservatoryViewId =
@@ -269,6 +270,9 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
               <button
                 key={link.id}
                 type="button"
+                onMouseEnter={() => preloadHall(link.id)}
+                onFocus={() => preloadHall(link.id)}
+                onTouchStart={() => preloadHall(link.id)}
                 onClick={(e) => handleViewSelect(e, link.id)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative py-2 text-[13px] xl:text-[14px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
@@ -297,6 +301,8 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
 
           <button
             type="button"
+            onMouseEnter={() => preloadHall('contact')}
+            onFocus={() => preloadHall('contact')}
             onClick={(e) => handleViewSelect(e, 'contact')}
             aria-label="تعیین سطح و مشاوره"
             className={`inline-flex items-center justify-center px-2.5 sm:px-4 h-9 rounded-xl text-[11.5px] sm:text-[13px] font-bold transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
@@ -316,7 +322,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
           <AnimatePresence>
             {isOpen && (
               <div
-                className="fixed inset-0 z-[105] lg:hidden flex justify-start select-none"
+                className="fixed inset-0 h-dvh max-h-dvh z-[105] lg:hidden flex justify-start select-none"
                 role="dialog"
                 aria-modal="true"
                 aria-label="منوی اصلی و دسترسی سریع شعب"
@@ -353,7 +359,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                       closeMenu();
                     }
                   }}
-                  className="relative z-10 w-[min(92vw,390px)] h-full flex flex-col bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] border-l border-[#ECEBE8] dark:border-white/10 shadow-2xl overflow-hidden will-change-transform"
+                  className="relative z-10 w-[min(92vw,390px)] h-full max-h-dvh min-h-0 flex flex-col bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] border-l border-[#ECEBE8] dark:border-white/10 shadow-2xl overflow-hidden will-change-transform"
                 >
                   {/* Drawer Top Bar */}
                   <div className="h-14 px-3.5 sm:px-4 flex items-center justify-between border-b border-[#ECEBE8] dark:border-white/10 shrink-0 bg-white/80 dark:bg-[#141110]/80 backdrop-blur-sm">
@@ -385,7 +391,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                   </div>
 
                   {/* Scrollable Drawer Content */}
-                  <div className="flex-1 overflow-y-auto overscroll-contain px-3.5 sm:px-4 py-3 space-y-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+                  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3.5 sm:px-4 py-3 space-y-3 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.5rem))]">
                     {/* 1) Fast Branch Switcher + 1-Tap Direct Action Strip */}
                     <motion.div
                       custom={0}
@@ -541,6 +547,9 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                             <button
                               key={link.id}
                               type="button"
+                              onMouseEnter={() => preloadHall(link.id)}
+                              onFocus={() => preloadHall(link.id)}
+                              onTouchStart={() => preloadHall(link.id)}
                               onClick={(e) => handleViewSelect(e, link.id)}
                               className={`flex items-center gap-2 p-2.5 rounded-xl border text-right transition-all active:scale-[0.97] cursor-pointer min-w-0 ${
                                 isActive

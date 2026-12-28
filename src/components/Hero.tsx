@@ -24,6 +24,7 @@ import {
   useSiteConfigActions,
   useBranchData,
 } from '../config/SiteConfigContext';
+import { preloadHall } from '../utils/hallPreloaders';
 
 interface HeroProps {
   onNavigate?: (view: ConservatoryViewId) => void;
@@ -67,7 +68,10 @@ interface RippleRing {
 
 export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const [isVisible, setIsVisible] = useState(false);
-  const [titleOn, setTitleOn] = useState(false);
+  const [logoSettled, setLogoSettled] = useState(false);
+  const [isMobileView, setIsMobileView] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
 
   const motionStageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -184,7 +188,9 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     };
 
     const rs = () => {
-      const maxDpr = window.innerWidth < 640 ? 1.35 : 2;
+      const mobileNow = window.innerWidth < 640;
+      setIsMobileView(mobileNow);
+      const maxDpr = mobileNow ? 1.35 : 2;
       dpr = Math.min(maxDpr, window.devicePixelRatio || 1);
       updateMetrics();
       cv.width = Math.round(W * dpr);
@@ -232,24 +238,22 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         timeouts.push(tid);
       }
       if (first) {
-        const tid = window.setTimeout(() => {
-          setTitleOn(true);
-        }, 1500);
-        timeouts.push(tid);
         const doneId = window.setTimeout(() => {
           introComplete = true;
-        }, 4200);
+          setLogoSettled(true);
+        }, isMobileViewport ? 900 : 2800);
         timeouts.push(doneId);
       }
     };
 
-    if (rm) {
+    if (rm || isMobileViewport) {
       items.forEach((it) => {
         it.el.style.opacity = '1';
       });
-      setTitleOn(true);
+      setLogoSettled(true);
+      introComplete = true;
     } else {
-      const firstId = window.setTimeout(() => strum(true), 550);
+      const firstId = window.setTimeout(() => strum(true), 220);
       timeouts.push(firstId);
     }
 
@@ -287,9 +291,17 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
         // Only draw plucked string harmonic overlay when actively vibrating
         if (EK[k] > 0.004) {
+          const isDark = document.documentElement.classList.contains('dark');
           cx.save();
           cx.globalAlpha = Math.min(0.9, EK[k] * 2.2);
-          cx.strokeStyle = k % 2 === 0 ? '#BF1C2C' : '#C29B53';
+          cx.strokeStyle =
+            k % 2 === 0
+              ? isDark
+                ? '#E04858'
+                : '#8E1B26'
+              : isDark
+              ? '#E5C787'
+              : '#C29B53';
           cx.lineWidth = Math.max(1.6, sc * 2.8);
           cx.beginPath();
           cx.moveTo(0, y0);
@@ -302,6 +314,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       }
 
       cx.lineWidth = Math.max(1.5, sc * 2);
+      const isDarkRing = document.documentElement.classList.contains('dark');
       for (let r = rings.length - 1; r >= 0; r--) {
         const g = rings[r];
         g.r += sc * 3;
@@ -311,7 +324,14 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           continue;
         }
         cx.globalAlpha = g.a;
-        cx.strokeStyle = r % 2 === 0 ? '#BF1C2C' : '#C29B53';
+        cx.strokeStyle =
+          r % 2 === 0
+            ? isDarkRing
+              ? '#E04858'
+              : '#8E1B26'
+            : isDarkRing
+            ? '#E5C787'
+            : '#C29B53';
         cx.beginPath();
         cx.arc(g.x, g.y, g.r, 0, 6.283);
         cx.stroke();
@@ -440,7 +460,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       id="top"
       role="region"
       aria-labelledby="hero-heading"
-      className="stage-3d-home relative w-full max-w-full min-h-[calc(100vh-74px)] flex flex-col justify-between bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pb-24 md:pb-12 overflow-hidden select-none transition-colors"
+      className="stage-3d-home relative w-full max-w-full min-h-[calc(100vh-74px)] flex flex-col justify-between bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pb-24 md:pb-24 overflow-hidden select-none transition-colors"
     >
       {isAdminLoggedIn && (
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 flex justify-end relative z-30">
@@ -552,9 +572,28 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             </div>
 
             <div className="absolute inset-0 z-10 pointer-events-none hero-logo-breathe">
+              {/* Seamless unified wordmark (zero mask slicing seams on mobile or after settle) */}
+              <i
+                aria-hidden="true"
+                style={{
+                  WebkitMaskImage: CHANG_WORDMARK_MASK,
+                  maskImage: CHANG_WORDMARK_MASK,
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskPosition: 'center',
+                  maskPosition: 'center',
+                  WebkitMaskSize: 'contain',
+                  maskSize: 'contain',
+                }}
+                className={`absolute inset-0 block bg-[#141414] dark:bg-[#F5F0EA] transition-opacity duration-500 ${
+                  isMobileView || logoSettled ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+
+              {/* Animated wave bands run on desktop entrance, then fade out cleanly */}
               {Array.from({ length: NB }).map((_, i) => {
-                const aPct = `${(i * 100) / NB}%`;
-                const bPct = `${100 - ((i + 1) * 100) / NB + 0.3}%`;
+                const aPct = `${Math.max(0, (i * 100) / NB - 0.35)}%`;
+                const bPct = `${Math.max(0, 100 - ((i + 1) * 100) / NB - 0.35)}%`;
                 return (
                   <div
                     key={i}
@@ -562,20 +601,28 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                       bandOuterRefs.current[i] = el;
                     }}
                     style={{
-                      clipPath: `inset(${aPct} 0 ${bPct} 0)`,
+                      clipPath: `inset(${aPct} -2% ${bPct} -2%)`,
                     }}
-                    className="absolute inset-0 will-change-transform"
+                    className={`absolute inset-0 transition-opacity duration-400 ${
+                      isMobileView || logoSettled ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                    }`}
                   >
                     <i
                       ref={(el) => {
                         bandInnerRefs.current[i] = el;
                       }}
                       style={{
-                        WebkitMask: `${CHANG_WORDMARK_MASK} center / 100% 100% no-repeat`,
-                        mask: `${CHANG_WORDMARK_MASK} center / 100% 100% no-repeat`,
+                        WebkitMaskImage: CHANG_WORDMARK_MASK,
+                        maskImage: CHANG_WORDMARK_MASK,
+                        WebkitMaskRepeat: 'no-repeat',
+                        maskRepeat: 'no-repeat',
+                        WebkitMaskPosition: 'center',
+                        maskPosition: 'center',
+                        WebkitMaskSize: 'contain',
+                        maskSize: 'contain',
                         opacity: 0,
                       }}
-                      className="absolute inset-0 block bg-[#141414] dark:bg-[#f5f0ea]"
+                      className="absolute inset-0 block bg-[#141414] dark:bg-[#F5F0EA]"
                     />
                   </div>
                 );
@@ -586,17 +633,23 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <div className="absolute inset-0 z-10 pointer-events-none hero-note-float-left">
               <div
                 ref={nlOuterRef}
-                className="absolute inset-0 will-change-transform"
+                className="absolute inset-0"
               >
                 <i
                   ref={nlInnerRef}
                   style={{
-                    WebkitMask: `${CHANG_LEFT_NOTE_MASK} center / 100% 100% no-repeat`,
-                    mask: `${CHANG_LEFT_NOTE_MASK} center / 100% 100% no-repeat`,
+                    WebkitMaskImage: CHANG_LEFT_NOTE_MASK,
+                    maskImage: CHANG_LEFT_NOTE_MASK,
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskPosition: 'center',
+                    maskPosition: 'center',
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
                     transformOrigin: '15% 90%',
-                    opacity: 0,
+                    opacity: isMobileView || logoSettled ? 1 : 0,
                   }}
-                  className="absolute inset-0 block bg-[#141414] dark:bg-[#f5f0ea]"
+                  className="absolute inset-0 block bg-[#141414] dark:bg-[#F5F0EA] transition-opacity duration-500"
                 />
               </div>
             </div>
@@ -605,39 +658,42 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <div className="absolute inset-0 z-10 pointer-events-none hero-note-float-right">
               <div
                 ref={nrOuterRef}
-                className="absolute inset-0 will-change-transform"
+                className="absolute inset-0"
               >
                 <i
                   ref={nrInnerRef}
                   style={{
-                    WebkitMask: `${CHANG_RIGHT_NOTE_MASK} center / 100% 100% no-repeat`,
-                    mask: `${CHANG_RIGHT_NOTE_MASK} center / 100% 100% no-repeat`,
+                    WebkitMaskImage: CHANG_RIGHT_NOTE_MASK,
+                    maskImage: CHANG_RIGHT_NOTE_MASK,
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskPosition: 'center',
+                    maskPosition: 'center',
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
                     transformOrigin: '85% 90%',
-                    opacity: 0,
+                    opacity: isMobileView || logoSettled ? 1 : 0,
                   }}
-                  className="absolute inset-0 block bg-[#141414] dark:bg-[#f5f0ea]"
+                  className="absolute inset-0 block bg-[#141414] dark:bg-[#F5F0EA] transition-opacity duration-500"
                 />
               </div>
             </div>
           </div>
 
-          {/* Motion Header Title & Subtitle (.t, .t1, .t2) */}
-          <div
-            className={`grid justify-items-center gap-1.5 text-center transition-all duration-[1600ms] ease-[cubic-bezier(.2,.9,.2,1)] ${
-              titleOn
-                ? 'opacity-100 translate-y-0'
-                : 'opacity-0 translate-y-[22px]'
-            }`}
-          >
+          {/* Motion Header Title & Subtitle (.t, .t1, .t2) — immediately readable <h1> */}
+          <div className="grid justify-items-center gap-1.5 text-center transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] opacity-100 translate-y-0">
             <h1
               id="hero-heading"
               className="font-black text-[clamp(25px,5.8vw,60px)] leading-[1.35] sm:leading-[1.22] text-[#141414] dark:text-[#f5f0ea]"
             >
-              {heroCMS.mainTitle || 'آموزشگاه موسیقی'}
+              <span>{heroCMS.mainTitle || 'آموزشگاه موسیقی چنگ'}</span>
+              {!(heroCMS.mainTitle || '').includes('خرمشهر') && (
+                <span className="sr-only"> — خرمشهر و آبادان</span>
+              )}
             </h1>
             <p className="font-display flex items-center justify-center gap-3.5 font-bold text-[clamp(13px,2vw,21px)] leading-[1.72] sm:leading-relaxed text-[#141414] dark:text-[#f5f0ea] max-w-2xl px-3">
               <b className="hidden sm:inline-block shrink-0 w-[clamp(24px,4.5vw,56px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858]" />
-              <span>{heroCMS.topBadge || 'خرمشهر و آبادان · نزدیک به نیم‌قرن آموزش موسیقی'}</span>
+              <span>{heroCMS.topBadge || 'تأسیس ۱۳۸۵ · خرمشهر و آبادان · نوزده سال آموزش آکادمیک موسیقی'}</span>
               <b className="hidden sm:inline-block shrink-0 w-[clamp(24px,4.5vw,56px)] h-[3px] bg-[#BF1C2C] dark:bg-[#E04858]" />
             </p>
             <span className="sm:hidden w-12 h-[2px] rounded-full bg-[#BF1C2C] dark:bg-[#E04858] mt-1" aria-hidden="true" />
@@ -788,6 +844,8 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             {/* اساتید — دو شعبه */}
             <button
               type="button"
+              onMouseEnter={() => preloadHall('teachers')}
+              onFocus={() => preloadHall('teachers')}
               onClick={(e) => handlePortalClick(e, 'teachers')}
               className="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] dark:hover:border-[#E04858] flex items-center justify-between gap-3 sm:gap-4 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_8px_24px_-12px_rgba(20,20,20,0.08)] cursor-pointer text-right"
             >
@@ -827,6 +885,8 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               <button
                 key={item.id}
                 type="button"
+                onMouseEnter={() => preloadHall(item.id)}
+                onFocus={() => preloadHall(item.id)}
                 onClick={(e) => handlePortalClick(e, item.id)}
                 className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#BF1C2C] dark:hover:text-[#E04858] transition-colors cursor-pointer"
               >

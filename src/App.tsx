@@ -28,24 +28,24 @@ import type { LightboxData } from './components/Lightbox';
 import type { PaymentReceipt, PaymentFlowMode } from './components/PaymentModal';
 import { Course } from './types';
 
-const Story = lazy(() =>
-  import('./components/Story').then((m) => ({ default: m.Story }))
-);
-const Stats = lazy(() =>
-  import('./components/Stats').then((m) => ({ default: m.Stats }))
-);
-const Teachers = lazy(() =>
-  import('./components/Teachers').then((m) => ({ default: m.Teachers }))
-);
-const Manifesto = lazy(() =>
-  import('./components/Manifesto').then((m) => ({ default: m.Manifesto }))
-);
-const Events = lazy(() =>
-  import('./components/Events').then((m) => ({ default: m.Events }))
-);
-const ContactForm = lazy(() =>
-  import('./components/ContactForm').then((m) => ({ default: m.ContactForm }))
-);
+import {
+  loadStory,
+  loadStats,
+  loadTeachers,
+  loadManifesto,
+  loadEvents,
+  loadContactForm,
+  loadPaymentGatewayHall,
+  preloadHall,
+  prefetchPrimaryHallsOnIdle,
+} from './utils/hallPreloaders';
+
+const Story = lazy(loadStory);
+const Stats = lazy(loadStats);
+const Teachers = lazy(loadTeachers);
+const Manifesto = lazy(loadManifesto);
+const Events = lazy(loadEvents);
+const ContactForm = lazy(loadContactForm);
 const Lightbox = lazy(() =>
   import('./components/Lightbox').then((m) => ({ default: m.Lightbox }))
 );
@@ -55,9 +55,7 @@ const PaymentModal = lazy(() =>
 const AdminDashboardModal = lazy(() =>
   import('./components/AdminDashboardModal').then((m) => ({ default: m.AdminDashboardModal }))
 );
-const PaymentGatewayHall = lazy(() =>
-  import('./components/PaymentGatewayHall').then((m) => ({ default: m.PaymentGatewayHall }))
-);
+const PaymentGatewayHall = lazy(loadPaymentGatewayHall);
 
 function SectionFallback() {
   return (
@@ -77,6 +75,7 @@ const HALL_METADATA: Record<
   Exclude<ConservatoryViewId, 'home'>,
   {
     title: string;
+    shortTitle: string;
     subtitle: string;
     kicker: string;
     icon: React.ComponentType<{ className?: string }>;
@@ -84,42 +83,49 @@ const HALL_METADATA: Record<
 > = {
   courses: {
     title: 'سازها و دوره‌های آموزشی (شعبه خرمشهر و آبادان)',
+    shortTitle: 'سازها و دوره‌های آموزشی',
     subtitle: 'دپارتمان‌های تخصصی سازهای ایرانی، جهانی، ارف کودکان و آواز به تفکیک شعبه خرمشهر و آبادان',
     kicker: 'بخش ۰۱ از ۰۷ · دپارتمان‌های آموزشی',
     icon: Music,
   },
   teachers: {
     title: 'اساتید و کادر علمی (شعبه خرمشهر و آبادان)',
+    shortTitle: 'اساتید و کادر علمی',
     subtitle: 'آشنایی با اساتید برجسته هر دو شعبه، روزهای حضور، سوابق کنسرواتواری و منشور آموزشی چنگ',
     kicker: 'بخش ۰۲ از ۰۷ · کادر علمی و هنری',
     icon: GraduationCap,
   },
   gateway: {
     title: 'پرداخت آنلاین شهریه و رزرو تعیین سطح',
+    shortTitle: 'پرداخت آنلاین شهریه',
     subtitle: 'پرداخت آنلاین و مستقیم شهریه ترم و بیعانه تعیین سطح به تفکیک شعبه آبادان و شعبه خرمشهر',
     kicker: 'بخش ۰۳ از ۰۷ · پرداخت آنلاین رسمی',
     icon: CreditCard,
   },
   story: {
     title: 'پیشینه و رسالت فرهنگی چنگ',
+    shortTitle: 'پیشینه و رسالت چنگ',
     subtitle: 'روایت اصالت و پداگوژی موسیقی در خرمشهر و آبادان از سال ۱۳۸۵ تا امروز',
     kicker: 'بخش ۰۴ از ۰۷ · میراث و تاریخچه',
     icon: History,
   },
   stats: {
     title: 'شاخص‌ها و کارنامه رسمی آموزشگاه',
+    shortTitle: 'شاخص‌ها و آمار رسمی',
     subtitle: 'گزارش آماری هنرجویان، فارغ‌التحصیلان و اجراهای صحنه‌ای در دو شعبه خرمشهر و آبادان',
     kicker: 'بخش ۰۵ از ۰۷ · کارنامه عملکردی',
     icon: BarChart3,
   },
   events: {
     title: 'کنسرت‌ها، رسیتال‌ها و صحنه اجرا',
+    shortTitle: 'کنسرت‌ها و صحنه اجرا',
     subtitle: 'آرشیو تصویری اجراهای زنده هنرجویی، ارکسترها و تقویم رویدادهای آموزشگاه',
     kicker: 'بخش ۰۶ از ۰۷ · استیج زنده',
     icon: Sparkles,
   },
   contact: {
     title: 'مشاوره، تعیین سطح حضوری و ثبت‌نام',
+    shortTitle: 'مشاوره و تعیین سطح',
     subtitle: 'رزرو نوبت تعیین سطح در دو شعبه خرمشهر و آبادان و پرداخت آنلاین شهریه',
     kicker: 'بخش ۰۷ از ۰۷ · پذیرش و ارتباط',
     icon: PhoneCall,
@@ -181,7 +187,9 @@ function MainApp() {
   }, [activeView]);
 
   useEffect(() => {
+    const cancelPrefetch = prefetchPrimaryHallsOnIdle();
     return () => {
+      cancelPrefetch();
       if (navPulseTimeoutRef.current !== null) {
         window.clearTimeout(navPulseTimeoutRef.current);
       }
@@ -481,9 +489,11 @@ function MainApp() {
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
+                        onMouseEnter={() => preloadHall(prevHall)}
+                        onFocus={() => preloadHall(prevHall)}
                         onClick={() => handleNavigate(prevHall)}
                         className="group inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors active:scale-97 cursor-pointer whitespace-nowrap"
-                        title={`بخش قبلی: ${HALL_METADATA[prevHall].title}`}
+                        title={`بخش قبلی: ${HALL_METADATA[prevHall].shortTitle}`}
                       >
                         <ChevronRight className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858] transition-transform duration-300 group-hover:translate-x-0.5" />
                         <span className="hidden sm:inline">بخش قبلی</span>
@@ -491,9 +501,11 @@ function MainApp() {
 
                       <button
                         type="button"
+                        onMouseEnter={() => preloadHall(nextHall)}
+                        onFocus={() => preloadHall(nextHall)}
                         onClick={() => handleNavigate(nextHall)}
                         className="group inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-[12px] font-bold text-[#525250] dark:text-[#B8B0A6] hover:text-[#141414] dark:hover:text-white bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors active:scale-97 cursor-pointer whitespace-nowrap"
-                        title={`بخش بعدی: ${HALL_METADATA[nextHall].title}`}
+                        title={`بخش بعدی: ${HALL_METADATA[nextHall].shortTitle}`}
                       >
                         <span className="hidden sm:inline">بخش بعدی</span>
                         <ChevronLeft className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858] transition-transform duration-300 group-hover:-translate-x-0.5" />
@@ -564,6 +576,8 @@ function MainApp() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full md:w-auto">
                     <button
                       type="button"
+                      onMouseEnter={() => preloadHall(prevHall)}
+                      onFocus={() => preloadHall(prevHall)}
                       onClick={() => handleNavigate(prevHall)}
                       className="group flex items-center justify-start gap-3 px-4 py-3 bg-white dark:bg-[#141110] text-right border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors active:scale-[0.99] cursor-pointer"
                     >
@@ -572,14 +586,16 @@ function MainApp() {
                         <span className="block text-[10.5px] font-bold text-[#9A7A3A] dark:text-[#E5C787]">
                           بخش قبلی
                         </span>
-                        <span className="block text-[12.5px] font-extrabold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors truncate max-w-[230px]">
-                          {HALL_METADATA[prevHall].title}
+                        <span className="block text-[13px] font-extrabold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors leading-snug whitespace-normal">
+                          {HALL_METADATA[prevHall].shortTitle}
                         </span>
                       </div>
                     </button>
 
                     <button
                       type="button"
+                      onMouseEnter={() => preloadHall(nextHall)}
+                      onFocus={() => preloadHall(nextHall)}
                       onClick={() => handleNavigate(nextHall)}
                       className="group flex items-center justify-between gap-3 px-4 py-3 bg-white dark:bg-[#141110] text-right border border-[#ECEBE8] dark:border-white/15 hover:border-[#BF1C2C] transition-colors active:scale-[0.99] cursor-pointer"
                     >
@@ -587,8 +603,8 @@ function MainApp() {
                         <span className="block text-[10.5px] font-bold text-[#9A7A3A] dark:text-[#E5C787]">
                           بخش بعدی
                         </span>
-                        <span className="block text-[12.5px] font-extrabold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors truncate max-w-[230px]">
-                          {HALL_METADATA[nextHall].title}
+                        <span className="block text-[13px] font-extrabold text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors leading-snug whitespace-normal">
+                          {HALL_METADATA[nextHall].shortTitle}
                         </span>
                       </div>
                       <ChevronLeft className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858] shrink-0 transition-transform duration-300 group-hover:-translate-x-1" />

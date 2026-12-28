@@ -610,8 +610,10 @@ export const Teachers: React.FC<TeachersProps> = ({ onOpenLightbox }) => {
                       >
                         <div className="relative aspect-[3/4] overflow-hidden bg-[#1C1814]">
                           <ResponsiveImage
-                            src={teacher.image}
-                            alt={teacher.name}
+                            src={teacher.image || './images/teacher-siavash.webp'}
+                            fallbackSrc="./images/teacher-siavash.webp"
+                            alt={`پرتره ${teacher.name} — ${teacher.role}`}
+                            priority={idx < 8}
                             width={600}
                             height={800}
                             aspectRatio="3/4"

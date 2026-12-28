@@ -32,6 +32,7 @@ export const QuickActionBar: React.FC<QuickActionBarProps> = ({
   const config = useSiteConfig();
   const { activeBranch, currentBranchInfo } = useBranchData();
   const [showMessengerModal, setShowMessengerModal] = useState(false);
+  const [isDesktopExpanded, setIsDesktopExpanded] = useState(false);
 
   const phoneNumber = config.phone;
   const branchText = currentBranchInfo.name;
@@ -152,37 +153,85 @@ export const QuickActionBar: React.FC<QuickActionBarProps> = ({
         </div>
       </nav>
 
-      {/* Desktop Floating Bar (Bottom-Right) */}
-      <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3 pointer-events-auto select-none">
-        <div className="bg-white/95 dark:bg-[#141110]/95 backdrop-blur-md border border-[#ECEBE8] dark:border-white/15 rounded-2xl p-1.5 shadow-lg flex items-center gap-1.5">
-          <a
-            href={`tel:${phoneNumber}`}
-            aria-label={`تماس با دفتر آموزشگاه: ${config.phoneDisplay}`}
-            title="تماس مستقیم با دفتر آموزشگاه"
-            className="w-9 h-9 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] hover:border-[#BF1C2C] border border-[#ECEBE8] dark:border-white/10 flex items-center justify-center transition-colors"
-          >
-            <Phone className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
-          </a>
+      {/* Desktop Compact Collapsible Floating Dock (Bottom-Right — zero overlap over cards & footer) */}
+      <div className="hidden md:flex fixed bottom-5 right-5 z-40 flex-col items-end gap-2 pointer-events-none select-none">
+        <AnimatePresence>
+          {isDesktopExpanded && (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/15 rounded-2xl p-2 shadow-xl flex flex-col gap-1.5 min-w-[196px]"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setIsDesktopExpanded(false);
+                  handleBookingClick();
+                }}
+                aria-label="رزرو برای تعیین سطح حضوری"
+                className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] text-white text-[12.5px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span>تعیین سطح حضوری</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => setShowMessengerModal(true)}
-            aria-label="پیج‌های اینستاگرام شعب، واتساپ و ایتا"
-            title="ارتباط در فضای مجازی و شبکه‌های اجتماعی"
-            className="w-9 h-9 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] hover:border-[#BF1C2C] border border-[#ECEBE8] dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <Instagram className="w-4 h-4 text-[#BF1C2C] dark:text-[#E04858]" />
-          </button>
+              <a
+                href={`tel:${phoneNumber}`}
+                onClick={() => setIsDesktopExpanded(false)}
+                aria-label={`تماس با دفتر آموزشگاه: ${config.phoneDisplay}`}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] hover:border-[#BF1C2C] border border-[#ECEBE8] dark:border-white/10 text-[12px] font-bold transition-colors"
+              >
+                <span className="flex items-center gap-2">
+                  <Phone className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858]" />
+                  <span>تماس مستقیم</span>
+                </span>
+                <span dir="ltr" className="font-mono text-[11px] tabular-nums text-[#525250] dark:text-[#B8B0A6]">
+                  {config.phoneDisplay}
+                </span>
+              </a>
 
-          <button
-            type="button"
-            onClick={handleBookingClick}
-            aria-label="رزرو برای تعیین سطح حضوری"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#BF1C2C] hover:bg-[#9E1523] text-white text-[12px] font-bold transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <span>تعیین سطح حضوری</span>
-          </button>
-        </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsDesktopExpanded(false);
+                  setShowMessengerModal(true);
+                }}
+                aria-label="پیج‌های اینستاگرام شعب، واتساپ و ایتا"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] hover:border-[#BF1C2C] border border-[#ECEBE8] dark:border-white/10 text-[12px] font-bold transition-colors cursor-pointer"
+              >
+                <Instagram className="w-3.5 h-3.5 text-[#BF1C2C] dark:text-[#E04858]" />
+                <span>اینستاگرام، واتساپ و ایتا</span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <button
+          type="button"
+          onClick={() => setIsDesktopExpanded((prev) => !prev)}
+          aria-expanded={isDesktopExpanded}
+          aria-label={isDesktopExpanded ? 'بستن دسترسی سریع' : 'باز کردن دسترسی سریع و تعیین سطح'}
+          title="دسترسی سریع: تماس، شبکه‌ها و تعیین سطح"
+          className={`pointer-events-auto h-11 rounded-full shadow-lg border flex items-center justify-center gap-2 px-3.5 transition-all duration-200 cursor-pointer active:scale-95 ${
+            isDesktopExpanded
+              ? 'bg-[#141414] dark:bg-[#f5f0ea] text-white dark:text-[#141414] border-transparent'
+              : 'bg-[#BF1C2C] hover:bg-[#9E1523] text-white border-[#BF1C2C]/20'
+          }`}
+        >
+          {isDesktopExpanded ? (
+            <>
+              <X className="w-4 h-4 shrink-0" />
+              <span className="text-[12px] font-bold whitespace-nowrap">بستن</span>
+            </>
+          ) : (
+            <>
+              <PhoneCall className="w-4 h-4 shrink-0" />
+              <span className="text-[12px] font-bold whitespace-nowrap">تماس و رزرو</span>
+            </>
+          )}
+        </button>
       </div>
 
       {/* Social, Call & Booking Bottom Sheet (Mobile) / Modal (Desktop) */}

@@ -237,3 +237,16 @@ export function filterTeachersByBranch(
     return teacher.branch === 'abadan' || teacher.branch === 'both';
   });
 }
+
+/**
+ * Returns true only when the app is explicitly connected to a live WordPress backend.
+ * In static/preview deployments this remains false to avoid failing /wp-json requests.
+ */
+export function isWordPressConnected(): boolean {
+  if (typeof window === 'undefined') return false;
+  const win = window as Record<string, any>;
+  return (
+    win.CHANG_WP_ENABLED === true ||
+    Boolean(win.CHANG_WP_DATA || win.CHANG_WP_REST_URL || win.CHANG_WP_LEADS_URL)
+  );
+}

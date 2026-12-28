@@ -123,6 +123,73 @@
   display: none;
 }
 
+/* =========================================================================
+   EDITORIAL CUSTOM SCROLLBAR (Light Pearl & Dark Obsidian Themes)
+   Minimal, slim, floating pill thumb matching Chang crimson & brass accents
+   ========================================================================= */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(142, 27, 38, 0.42) rgba(236, 235, 232, 0.55);
+}
+
+html.dark * {
+  scrollbar-color: rgba(194, 155, 83, 0.45) rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(236, 235, 232, 0.55);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(191, 28, 44, 0.72), rgba(142, 27, 38, 0.85));
+  border-radius: 9999px;
+  border: 2px solid #FCFCFB;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #BF1C2C, #C29B53);
+  border: 2px solid #FCFCFB;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #8E1B26;
+  border: 1.5px solid #FCFCFB;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(194, 155, 83, 0.65), rgba(191, 28, 44, 0.78));
+  border: 2px solid #0B0909;
+  background-clip: padding-box;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #E5C787, #E04858);
+  border: 2px solid #0B0909;
+  background-clip: padding-box;
+}
+
+html.dark ::-webkit-scrollbar-thumb:active {
+  background: #C29B53;
+  border: 1.5px solid #0B0909;
+}
+
 .mobile-bottom-sheet-shadow {
   box-shadow: 0 -16px 48px -12px rgba(0, 0, 0, 0.35);
 }

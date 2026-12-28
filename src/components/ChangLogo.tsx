@@ -24,7 +24,7 @@ export const ChangLogo: React.FC<ChangLogoProps> = ({
         <img
           src={CHANG_LOGO_RED}
           alt="لوگوی رسمی آموزشگاه موسیقی چنگ"
-          className="w-full h-full max-h-full object-contain"
+          className="w-full h-full max-h-full object-contain brightness-[0.82] contrast-[1.08]"
           decoding="sync"
           loading="eager"
         />
@@ -38,15 +38,15 @@ export const ChangLogo: React.FC<ChangLogoProps> = ({
         />
       ) : (
         <>
-          {/* Light mode: Crisp Black (#141414) matching the Hero Motion Header */}
+          {/* Light mode: Rich deep crimson (#8E1B26) matching brand calligraphy */}
           <img
-            src={CHANG_LOGO_WHITE}
+            src={CHANG_LOGO_RED}
             alt="لوگوی آموزشگاه موسیقی چنگ"
-            className="w-full h-full max-h-full object-contain brightness-0 opacity-90 dark:hidden"
+            className="w-full h-full max-h-full object-contain brightness-[0.82] contrast-[1.08] dark:hidden"
             decoding="sync"
             loading="eager"
           />
-          {/* Dark mode: Crisp White */}
+          {/* Dark mode: Crisp warm white-cream for full contrast */}
           <img
             src={CHANG_LOGO_WHITE}
             alt="لوگوی آموزشگاه موسیقی چنگ"
@@ -59,3 +59,4 @@ export const ChangLogo: React.FC<ChangLogoProps> = ({
     </span>
   );
 };
+

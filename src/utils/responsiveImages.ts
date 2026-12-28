@@ -200,14 +200,50 @@ const PLACEHOLDER_MAP = placeholders as Record<string, string>;
 const normalizeAssetKey = (src: string): string => {
   if (!src) return '';
   return src
+    .trim()
     .split('?')[0]
     .split('#')[0]
     .replace(/^\.\//, '')
     .replace(/^\/+/, '');
 };
 
+export const normalizePublicAssetUrl = (src: string): string => {
+  const trimmed = (src || '').trim();
+  if (!trimmed) return '';
+  if (
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('blob:')
+  ) {
+    return trimmed;
+  }
+  const clean = trimmed.replace(/^\.\//, '').replace(/^\/+/, '');
+  return clean ? `./${clean}` : '';
+};
+
+const prefixSrcSet = (srcSet?: string): string | undefined => {
+  if (!srcSet) return undefined;
+  return srcSet
+    .split(',')
+    .map((entry) => {
+      const parts = entry.trim().split(/\s+/);
+      if (!parts[0]) return '';
+      parts[0] = normalizePublicAssetUrl(parts[0]);
+      return parts.join(' ');
+    })
+    .filter(Boolean)
+    .join(', ');
+};
+
+const withBasePrefix = (meta: ResponsiveImageMeta): ResponsiveImageMeta => ({
+  ...meta,
+  srcSet: prefixSrcSet(meta.srcSet),
+  fallbackSrc: meta.fallbackSrc ? normalizePublicAssetUrl(meta.fallbackSrc) : undefined,
+});
+
 export const getResponsiveImageMeta = (src?: string): ResponsiveImageMeta => {
-  if (!src) return {};
+  if (!src || !src.trim()) return {};
 
   // Remote Unsplash optimization support
   if (src.startsWith('https://images.unsplash.com/')) {
@@ -219,17 +255,26 @@ export const getResponsiveImageMeta = (src?: string): ResponsiveImageMeta => {
 
   const key = normalizeAssetKey(src);
   const direct = LOCAL_RESPONSIVE_REGISTRY[key];
-  if (direct) return direct;
+  if (direct) return withBasePrefix(direct);
 
-  // Support pre-generated _240 / _400 / _600 variants passed directly
+  // Support pre-generated _480 / _400 variants passed directly for courses, teachers, events & story plates
+  const directVariantMatch = key.match(
+    /^(images\/(?:course|teacher|event|story)-[a-z0-9-]+)_(?:400|480|640)\.webp$/i
+  );
+  if (directVariantMatch) {
+    const baseMeta = LOCAL_RESPONSIVE_REGISTRY[`${directVariantMatch[1]}.webp`];
+    if (baseMeta) return withBasePrefix(baseMeta);
+  }
+
+  // Support pre-generated _240 / _400 legacy teacher variants passed directly
   const baseTeacherMatch = key.match(/^(teacher_(?:ali|mehdi|negar|sara))_(?:240|400)\.webp$/);
-  if (baseTeacherMatch) {
-    return LOCAL_RESPONSIVE_REGISTRY[`${baseTeacherMatch[1]}.webp`] || {};
+  if (baseTeacherMatch && LOCAL_RESPONSIVE_REGISTRY[`${baseTeacherMatch[1]}.webp`]) {
+    return withBasePrefix(LOCAL_RESPONSIVE_REGISTRY[`${baseTeacherMatch[1]}.webp`]);
   }
 
   const baseStoryMatch = key.match(/^(story_(?:instruments|practice))_(?:400|600)\.webp$/);
-  if (baseStoryMatch) {
-    return LOCAL_RESPONSIVE_REGISTRY[`${baseStoryMatch[1]}.webp`] || {};
+  if (baseStoryMatch && LOCAL_RESPONSIVE_REGISTRY[`${baseStoryMatch[1]}.webp`]) {
+    return withBasePrefix(LOCAL_RESPONSIVE_REGISTRY[`${baseStoryMatch[1]}.webp`]);
   }
 
   return {};
@@ -249,3 +294,4 @@ export const getImagePlaceholder = (src?: string): string | undefined => {
 
   return undefined;
 };
+

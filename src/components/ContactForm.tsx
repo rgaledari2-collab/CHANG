@@ -24,6 +24,7 @@ import { COURSES_DATA } from '../data';
 import { Course } from '../types';
 import { PaymentFlowMode } from './PaymentModal';
 import { useSiteConfig, useSiteConfigActions, useBranchData } from '../config/SiteConfigContext';
+import { isWordPressConnected } from '../config/siteConfig';
 
 interface ContactFormProps {
   selectedCourse?: string;
@@ -168,19 +169,21 @@ export const ContactForm: React.FC<ContactFormProps> = ({ selectedCourse, onOpen
       // Ignore localStorage errors
     }
 
-    // Also submit to WordPress REST API if running inside WordPress
-    try {
-      const wpLeadsEndpoint =
-        typeof window !== 'undefined' && (window as any).CHANG_WP_LEADS_URL
-          ? (window as any).CHANG_WP_LEADS_URL
-          : '/wp-json/chang/v1/leads';
-      fetch(wpLeadsEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(leadPayload),
-      }).catch(() => {});
-    } catch {
-      // Ignore network errors if not in WP
+    // Only submit to WordPress REST API when explicitly connected to WordPress
+    if (isWordPressConnected()) {
+      try {
+        const wpLeadsEndpoint =
+          typeof window !== 'undefined' && (window as any).CHANG_WP_LEADS_URL
+            ? (window as any).CHANG_WP_LEADS_URL
+            : '/wp-json/chang/v1/leads';
+        fetch(wpLeadsEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(leadPayload),
+        }).catch(() => {});
+      } catch {
+        // Ignore network errors if endpoint is unreachable
+      }
     }
 
     setTimeout(() => {

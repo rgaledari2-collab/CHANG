@@ -1,42 +1,122 @@
 import React from 'react';
 
 /**
- * High-Availability Real Photography Fallback Registry
- * 
- * Uses globally accessible, unblocked photographic mirrors (Wikimedia Commons CDN)
- * to ensure that real human portraits and real concert/studio photography load
- * even if Unsplash or local network restrictions occur.
+ * Local-First High-Availability Fallback Registry
+ *
+ * Uses guaranteed local WebP assets bundled in `public/images/` (relative `./` paths
+ * matching Vite `base: './'`) plus an inline SVG data-URI as the ultimate safety net,
+ * so no <img> ever fails against blocked external hosts or renders with an empty src.
  */
-export const REAL_PHOTO_FALLBACKS = {
-  negar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/A_smiling_woman_in_a_light_blue_shirt.jpg/640px-A_smiling_woman_in_a_light_blue_shirt.jpg',
-  mehdi: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Pierre_person.jpg/640px-Pierre_person.jpg',
-  sara: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Woman_smiling_outdoors.jpg/640px-Woman_smiling_outdoors.jpg',
-  ali: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Portrait_of_a_man.jpg/640px-Portrait_of_a_man.jpg',
-  event: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Sydney_Symphony_Orchestra_at_the_Sydney_Opera_House.jpg/1280px-Sydney_Symphony_Orchestra_at_the_Sydney_Opera_House.jpg',
-  story1: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Steinway_%26_Sons_grand_piano.jpg/800px-Steinway_%26_Sons_grand_piano.jpg',
-  story2: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Young_musician_playing_classical_guitar.jpg/800px-Young_musician_playing_classical_guitar.jpg',
-};
+export const DEFAULT_LOCAL_FALLBACKS = {
+  course: './images/course-piano.webp',
+  santoor: './images/course-santoor.webp',
+  tar: './images/course-tar.webp',
+  violin: './images/course-violin.webp',
+  guitar: './images/course-guitar.webp',
+  vocal: './images/course-vocal.webp',
+  orff: './images/course-orff.webp',
+  percussion: './images/course-percussion.webp',
+  oud: './images/course-oud.webp',
+  teacherMale: './images/teacher-siavash.webp',
+  teacherFemale: './images/teacher-arghavan.webp',
+  event: './images/event-piano-strings.webp',
+  story: './images/story-archive-hall.webp',
+} as const;
+
+export const INLINE_SVG_FALLBACK =
+  "data:image/svg+xml;charset=utf-8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1E1816"/>
+          <stop offset="100%" stop-color="#3B1720"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="500" fill="url(#bg)"/>
+      <circle cx="400" cy="230" r="64" fill="none" stroke="#C29B53" stroke-opacity="0.45" stroke-width="2"/>
+      <text x="400" y="242" text-anchor="middle" fill="#F5F0EA" font-family="sans-serif" font-size="34" font-weight="700">چنگ</text>
+      <text x="400" y="340" text-anchor="middle" fill="#E5C787" font-family="sans-serif" font-size="18">آموزشگاه موسیقی چنگ</text>
+    </svg>`
+  );
+
+export function getLocalFallbackForContext(alt = '', src = ''): string {
+  const text = `${alt} ${src}`.toLowerCase();
+
+  if (text.includes('سنتور') || text.includes('santoor') || text.includes('کمانچه')) {
+    return DEFAULT_LOCAL_FALLBACKS.santoor;
+  }
+  if (text.includes('تار') || text.includes('سه') || text.includes('tar')) {
+    return DEFAULT_LOCAL_FALLBACKS.tar;
+  }
+  if (text.includes('ویولن') || text.includes('violin') || text.includes('cello')) {
+    return DEFAULT_LOCAL_FALLBACKS.violin;
+  }
+  if (text.includes('گیتار') || text.includes('guitar')) {
+    return DEFAULT_LOCAL_FALLBACKS.guitar;
+  }
+  if (text.includes('آواز') || text.includes('vocal') || text.includes('سولفژ')) {
+    return DEFAULT_LOCAL_FALLBACKS.vocal;
+  }
+  if (text.includes('ارف') || text.includes('اُرف') || text.includes('orff') || text.includes('کودک')) {
+    return DEFAULT_LOCAL_FALLBACKS.orff;
+  }
+  if (text.includes('تنبک') || text.includes('دف') || text.includes('percussion')) {
+    return DEFAULT_LOCAL_FALLBACKS.percussion;
+  }
+  if (text.includes('عود') || text.includes('بربط') || text.includes('oud')) {
+    return DEFAULT_LOCAL_FALLBACKS.oud;
+  }
+  if (
+    text.includes('ارغوان') ||
+    text.includes('مهسا') ||
+    text.includes('نیلوفر') ||
+    text.includes('نگار') ||
+    text.includes('سارا') ||
+    text.includes('arghavan') ||
+    text.includes('mahsa') ||
+    text.includes('niloufar')
+  ) {
+    return DEFAULT_LOCAL_FALLBACKS.teacherFemale;
+  }
+  if (
+    text.includes('استاد') ||
+    text.includes('teacher') ||
+    text.includes('سهراب') ||
+    text.includes('سیاوش') ||
+    text.includes('رامین') ||
+    text.includes('کیانوش') ||
+    text.includes('فرزاد')
+  ) {
+    return DEFAULT_LOCAL_FALLBACKS.teacherMale;
+  }
+  if (text.includes('کنسرت') || text.includes('رویداد') || text.includes('event') || text.includes('رسیتال')) {
+    return DEFAULT_LOCAL_FALLBACKS.event;
+  }
+  if (text.includes('تاریخ') || text.includes('آرشیو') || text.includes('story')) {
+    return DEFAULT_LOCAL_FALLBACKS.story;
+  }
+
+  return DEFAULT_LOCAL_FALLBACKS.course;
+}
 
 export const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
   const img = e.currentTarget;
-  img.onerror = null; // Prevent loop
+  img.removeAttribute('srcset');
+  img.removeAttribute('sizes');
 
-  const alt = (img.alt || '').toLowerCase();
-  const src = (img.src || '').toLowerCase();
-
-  if (alt.includes('نگار') || alt.includes('پیانو')) {
-    img.src = REAL_PHOTO_FALLBACKS.negar;
-  } else if (alt.includes('مهدی') || alt.includes('تار') || alt.includes('سه‌تار')) {
-    img.src = REAL_PHOTO_FALLBACKS.mehdi;
-  } else if (alt.includes('سارا') || alt.includes('آواز')) {
-    img.src = REAL_PHOTO_FALLBACKS.sara;
-  } else if (alt.includes('علی') || alt.includes('گیتار')) {
-    img.src = REAL_PHOTO_FALLBACKS.ali;
-  } else if (alt.includes('کنسرت') || alt.includes('رویداد') || alt.includes('شب موسیقی')) {
-    img.src = REAL_PHOTO_FALLBACKS.event;
-  } else if (alt.includes('تمرین') || src.includes('493225457124')) {
-    img.src = REAL_PHOTO_FALLBACKS.story2;
-  } else {
-    img.src = REAL_PHOTO_FALLBACKS.story1;
+  const attempt = img.dataset.fallbackAttempt || '0';
+  if (attempt === '0') {
+    img.dataset.fallbackAttempt = '1';
+    const localFallback = getLocalFallbackForContext(img.alt || '', img.getAttribute('src') || '');
+    const currentSrc = img.getAttribute('src') || '';
+    img.src =
+      currentSrc && currentSrc.replace(/^\.\//, '').endsWith(localFallback.replace(/^\.\//, ''))
+        ? INLINE_SVG_FALLBACK
+        : localFallback;
+    return;
   }
+
+  img.onerror = null;
+  img.src = INLINE_SVG_FALLBACK;
 };

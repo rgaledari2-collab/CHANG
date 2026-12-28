@@ -53,13 +53,13 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ variant = 'pill', clas
           aria-checked={isDark}
           onClick={toggleTheme}
           aria-label={isDark ? 'خاموش کردن حالت شب' : 'روشن کردن حالت شب'}
-          className={`relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BF1C2C] ${
-            isDark ? 'bg-[#BF1C2C]' : 'bg-[#D6CFC5]'
+          className={`relative inline-flex h-7 w-12 p-0.5 shrink-0 items-center cursor-pointer rounded-full shadow-inner transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BF1C2C]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#141110] ${
+            isDark ? 'bg-[#BF1C2C]' : 'bg-[#D8D2C8]'
           }`}
         >
           <span
-            className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
-              isDark ? '-translate-x-6' : 'translate-x-0'
+            className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.2)] transition-transform duration-200 ease-in-out ${
+              isDark ? '-translate-x-5' : 'translate-x-0'
             }`}
           />
         </button>

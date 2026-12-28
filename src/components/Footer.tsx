@@ -15,6 +15,7 @@ import {
   useSiteConfigActions,
   useBranchData,
 } from '../config/SiteConfigContext';
+import { isWordPressConnected } from '../config/siteConfig';
 import { BranchId } from '../types';
 
 interface FooterProps {
@@ -56,8 +57,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
         { id: 'abadan', data: branches.abadan },
       ];
 
+  const showWordPressAdminLink = isWordPressConnected() || isAdminLoggedIn;
+
   return (
-    <footer className="bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pt-12 sm:pt-14 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-14 border-t border-[#ECEBE8] dark:border-white/10 transition-colors select-none">
+    <footer className="bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] pt-12 sm:pt-14 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-24 border-t border-[#ECEBE8] dark:border-white/10 transition-colors select-none">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top About & License Strip */}
         <div className="mb-10 pb-8 border-b border-[#ECEBE8] dark:border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-right">
@@ -282,7 +285,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
               <p className="mb-2">
                 <a
                   href={`tel:${phone}`}
-                  className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] font-black text-[16px] text-[#141414] dark:text-white transition-colors dir-ltr inline-block font-mono tabular-nums"
+                  dir="ltr"
+                  className="hover:text-[#BF1C2C] dark:hover:text-[#E04858] font-black text-[16px] text-[#141414] dark:text-white transition-colors inline-block font-mono tabular-nums"
                 >
                   {phoneDisplay}
                 </a>
@@ -373,26 +377,29 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
             <span>{config.siteName}</span>
             <span aria-hidden="true">·</span>
             <span>خرمشهر و آبادان، خوزستان</span>
-            <span aria-hidden="true">·</span>
-
-            <button
-              type="button"
-              onClick={handleAdminClick}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141414] dark:bg-white/10 text-[#E5C787] hover:bg-[#BF1C2C] hover:text-white text-[11.5px] font-bold transition-colors cursor-pointer"
-              title="ورود به پیشخوان وردپرسی مدیریت کل سایت"
-            >
-              {isAdminLoggedIn ? (
-                <>
-                  <Settings2 className="w-3.5 h-3.5" />
-                  <span>پیشخوان مدیریت سایت (فعال)</span>
-                </>
-              ) : (
-                <>
-                  <Lock className="w-3 h-3" />
-                  <span>پیشخوان مدیریت وردپرسی</span>
-                </>
-              )}
-            </button>
+            {showWordPressAdminLink && (
+              <>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={handleAdminClick}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141414] dark:bg-white/10 text-[#E5C787] hover:bg-[#BF1C2C] hover:text-white text-[11.5px] font-bold transition-colors cursor-pointer"
+                  title="ورود به پیشخوان وردپرسی مدیریت کل سایت"
+                >
+                  {isAdminLoggedIn ? (
+                    <>
+                      <Settings2 className="w-3.5 h-3.5" />
+                      <span>پیشخوان مدیریت سایت (فعال)</span>
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="w-3 h-3" />
+                      <span>پیشخوان مدیریت وردپرسی</span>
+                    </>
+                  )}
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

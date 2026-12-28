@@ -25,6 +25,7 @@ interface CourseCardProps {
   onToggleExpand: () => void;
   onConsultationClick: (courseTitle: string) => void;
   onPayTuition: (course: Course) => void;
+  priority?: boolean;
 }
 
 const CourseCard: React.FC<CourseCardProps> = ({
@@ -34,6 +35,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
   onToggleExpand,
   onConsultationClick,
   onPayTuition,
+  priority = false,
 }) => {
   const milestonesList =
     course.syllabus && course.syllabus.length > 0
@@ -55,8 +57,10 @@ const CourseCard: React.FC<CourseCardProps> = ({
         {/* Image Frame */}
         <div className="relative aspect-[16/10] overflow-hidden bg-[#141414]">
           <ResponsiveImage
-            src={course.image || 'images/course-piano.webp'}
+            src={course.image || './images/course-piano.webp'}
+            fallbackSrc="./images/course-piano.webp"
             alt={course.title}
+            priority={priority}
             width={480}
             height={300}
             aspectRatio="16/10"
@@ -368,12 +372,13 @@ export const Courses: React.FC<CoursesProps> = ({
               }}
               className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pt-2 pb-4 md:pt-0 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none"
             >
-              {filteredCourses.map((course) => (
+              {filteredCourses.map((course, idx) => (
                 <CourseCard
                   key={course.id}
                   course={course}
                   activeBranch={activeBranch}
                   isExpanded={expandedCourseId === course.id}
+                  priority={idx < 6}
                   onToggleExpand={() =>
                     setExpandedCourseId(expandedCourseId === course.id ? null : course.id)
                   }

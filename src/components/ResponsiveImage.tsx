@@ -1,6 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { handleImageError } from '../utils/imageFallback';
-import { getResponsiveImageMeta, getImagePlaceholder } from '../utils/responsiveImages';
+import {
+  handleImageError,
+  getLocalFallbackForContext,
+  INLINE_SVG_FALLBACK,
+} from '../utils/imageFallback';
+import {
+  getResponsiveImageMeta,
+  getImagePlaceholder,
+  normalizePublicAssetUrl,
+} from '../utils/responsiveImages';
 
 export interface ResponsiveImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -21,9 +29,10 @@ export interface ResponsiveImageProps extends React.ImgHTMLAttributes<HTMLImageE
 /**
  * ResponsiveImage Component with Viewport Lazy Loading, Responsive SrcSet & LQIP Blur-up
  *
- * - Automatically attaches responsive WebP srcset for local hero, teacher portrait & story assets
+ * - Automatically attaches responsive WebP srcset with normalized `./` local paths
+ * - Guarantees a valid non-empty src (never renders `<img src="">`)
  * - Honors `priority` properly: eager + high fetchPriority when above-the-fold/modal, lazy + low otherwise
- * - Clears stale srcset on error before swapping to fallback URL so browsers never retry broken candidates
+ * - Clears stale srcset on error before swapping to local fallback URL so browsers never retry broken candidates
  * - Handles cached images safely and eliminates layout shift (CLS: 0) via aspect-ratio & intrinsic dimensions
  */
 export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
@@ -38,7 +47,7 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
   className = '',
   containerClassName = '',
   fallbackSrc,
-  rootMargin = '180px 0px',
+  rootMargin = '360px 0px',
   placeholder,
   onError,
   onLoad,
@@ -53,13 +62,24 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
-  const meta = getResponsiveImageMeta(src);
-  const lqip = placeholder || getImagePlaceholder(src);
+  const safeInputSrc =
+    src && src.trim()
+      ? src.trim()
+      : fallbackSrc && fallbackSrc.trim()
+      ? fallbackSrc.trim()
+      : getLocalFallbackForContext(alt, '');
+
+  const meta = getResponsiveImageMeta(safeInputSrc);
+  const lqip = placeholder || getImagePlaceholder(safeInputSrc);
 
   // Use explicit srcSet first, else resolve from local/CDN responsive registry
   const computedSrcSet = srcSet ?? meta.srcSet;
   const computedSizes = sizes || '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px';
-  const resolvedSrc = !srcSet && meta.fallbackSrc ? meta.fallbackSrc : src;
+  const rawResolvedSrc = !srcSet && meta.fallbackSrc ? meta.fallbackSrc : safeInputSrc;
+  const resolvedSrc =
+    normalizePublicAssetUrl(rawResolvedSrc) ||
+    normalizePublicAssetUrl(fallbackSrc || '') ||
+    getLocalFallbackForContext(alt, safeInputSrc);
 
   const computedLoading = loading ?? (priority ? 'eager' : 'lazy');
   const computedDecoding = decoding ?? 'async';
@@ -82,7 +102,7 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
     }
   }, [priority, isVisible]);
 
-  // IntersectionObserver to strictly defer loading until scrolled near viewport
+  // IntersectionObserver to defer off-screen downloads until scrolled near viewport
   useEffect(() => {
     if (priority || isVisible) return;
 
@@ -131,9 +151,13 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
     img.removeAttribute('srcset');
     img.removeAttribute('sizes');
 
-    if (fallbackSrc) {
-      img.onerror = null;
-      img.src = fallbackSrc;
+    if (fallbackSrc && img.dataset.fallbackAttempt !== 'custom') {
+      img.dataset.fallbackAttempt = 'custom';
+      const normalizedFallback = normalizePublicAssetUrl(fallbackSrc) || INLINE_SVG_FALLBACK;
+      img.src =
+        img.getAttribute('src') === normalizedFallback
+          ? INLINE_SVG_FALLBACK
+          : normalizedFallback;
     } else {
       handleImageError(e);
     }
@@ -170,7 +194,7 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
         aria-hidden="true"
       />
 
-      {/* 3. Responsive WebP Image */}
+      {/* 3. Responsive WebP Image (always has a valid non-empty src) */}
       {isVisible && (
         <img
           ref={imgRef}
@@ -198,3 +222,4 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
     </div>
   );
 };
+

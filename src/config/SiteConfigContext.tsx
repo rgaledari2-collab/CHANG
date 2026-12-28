@@ -5,6 +5,7 @@ import {
   CmsTabId,
   filterCoursesByBranch,
   filterTeachersByBranch,
+  isWordPressConnected,
 } from './siteConfig';
 import { BranchId } from '../types';
 
@@ -26,6 +27,9 @@ interface SiteConfigContextType {
 const STORAGE_KEY = 'chang_wp_cms_config_v3';
 const BRANCH_STORAGE_KEY = 'chang_active_branch_v1';
 const ADMIN_AUTH_KEY = 'chang_wp_admin_logged_in';
+
+// Deduplicate runtime config fetches across React.StrictMode double-mounts
+let runtimeConfigCache: Promise<Record<string, any> | null> | null = null;
 
 const mergeConfigWithDefaults = (parsed: any): SiteConfig => {
   return {
@@ -212,46 +216,69 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   useEffect(() => {
-    const fetchRuntimeConfig = async () => {
-      // First check WordPress REST API endpoint if hosted on WordPress
-      try {
-        const wpApiUrl =
-          typeof window !== 'undefined' && (window as any).CHANG_WP_REST_URL
-            ? (window as any).CHANG_WP_REST_URL
-            : '/wp-json/chang/v1/config';
-        const wpRes = await fetch(wpApiUrl, { cache: 'no-store' });
-        if (wpRes.ok) {
-          const contentType = wpRes.headers.get('content-type') || '';
-          if (contentType.includes('application/json')) {
-            const wpData = await wpRes.json();
-            if (wpData && wpData.siteName) {
-              setConfig((prev) => mergeConfigWithDefaults({ ...prev, ...wpData }));
-              return;
+    let isMounted = true;
+
+    const loadRuntimeConfig = async (): Promise<Record<string, any> | null> => {
+      // Only query WordPress REST API when a WP backend is explicitly connected
+      if (isWordPressConnected()) {
+        try {
+          const wpApiUrl =
+            typeof window !== 'undefined' && (window as any).CHANG_WP_REST_URL
+              ? (window as any).CHANG_WP_REST_URL
+              : '/wp-json/chang/v1/config';
+          const wpRes = await fetch(wpApiUrl, { cache: 'no-store' });
+          if (wpRes.ok) {
+            const contentType = wpRes.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+              const wpData = await wpRes.json();
+              if (wpData && wpData.siteName) {
+                return wpData;
+              }
             }
           }
+        } catch {
+          // Fallback to static config.json
         }
-      } catch {
-        // Not running on a live WP server, fallback to config.json
       }
 
       try {
-        const response = await fetch('config.json', { cache: 'no-store' });
+        const response = await fetch('./config.json', { cache: 'no-store' });
         if (response.ok) {
-          const remoteConfig = await response.json();
-          if (remoteConfig && remoteConfig.phone) {
-            setConfig((prev) => {
-              const local = localStorage.getItem(STORAGE_KEY);
-              if (local) return prev;
-              return mergeConfigWithDefaults({ ...prev, ...remoteConfig });
-            });
+          const contentType = response.headers.get('content-type') || '';
+          if (contentType.includes('application/json')) {
+            const remoteConfig = await response.json();
+            if (remoteConfig && remoteConfig.phone) {
+              return remoteConfig;
+            }
           }
         }
       } catch {
         // Fallback gracefully to bundled default config
       }
+      return null;
     };
 
-    fetchRuntimeConfig();
+    if (!runtimeConfigCache) {
+      runtimeConfigCache = loadRuntimeConfig();
+    }
+
+    runtimeConfigCache.then((remoteData) => {
+      if (!isMounted || !remoteData) return;
+      setConfig((prev) => {
+        try {
+          if (localStorage.getItem(STORAGE_KEY) && !isWordPressConnected()) {
+            return prev;
+          }
+        } catch {
+          // ignore storage errors
+        }
+        return mergeConfigWithDefaults({ ...prev, ...remoteData });
+      });
+    });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const updateConfig = (newPartial: Partial<SiteConfig>) => {
