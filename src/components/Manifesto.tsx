@@ -42,7 +42,7 @@ export const Manifesto: React.FC = () => {
             {cms.pillars.map((pillar, idx) => (
               <div
                 key={pillar.id || idx}
-                className={`reveal-on-scroll reveal-delay-${Math.min(6, idx + 1)} p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10`}
+                className={`manifesto-pillar-card reveal-on-scroll reveal-delay-${Math.min(6, idx + 1)} p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10`}
               >
                 <div className="text-[12px] font-mono font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1">
                   {pillar.num} · {pillar.subtitle}

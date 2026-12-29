@@ -31,7 +31,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ variant = 'pill', clas
   if (variant === 'drawer') {
     return (
       <div
-        className={`flex items-center justify-between p-3.5 rounded-xl border transition-colors bg-white dark:bg-[#141110] border-[#ECEBE8] dark:border-white/10 ${className}`}
+        className={`flex items-center justify-between p-3 rounded-xl border transition-colors bg-white dark:bg-[#141110] border-[#ECEBE8] dark:border-white/10 ${className}`}
       >
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#FCFCFB] dark:bg-[#1D1816] text-[#BF1C2C] dark:text-[#C29B53] border border-[#ECEBE8] dark:border-white/10">

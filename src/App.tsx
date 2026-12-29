@@ -24,6 +24,8 @@ import { Courses } from './components/Courses';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { QuickActionBar } from './components/QuickActionBar';
+import { MusicalScrollProgress } from './components/MusicalScrollProgress';
+import { StageCurtainTransition } from './components/StageCurtainTransition';
 import type { LightboxData } from './components/Lightbox';
 import type { PaymentReceipt, PaymentFlowMode } from './components/PaymentModal';
 import { Course } from './types';
@@ -54,6 +56,9 @@ const PaymentModal = lazy(() =>
 );
 const AdminDashboardModal = lazy(() =>
   import('./components/AdminDashboardModal').then((m) => ({ default: m.AdminDashboardModal }))
+);
+const GoogleDriveModal = lazy(() =>
+  import('./components/GoogleDrivePanel').then((m) => ({ default: m.GoogleDriveModal }))
 );
 const PaymentGatewayHall = lazy(loadPaymentGatewayHall);
 
@@ -175,12 +180,14 @@ function MainApp() {
   });
   const [navDirection, setNavDirection] = useState<number>(0);
   const [isNavigating, setIsNavigating] = useState<boolean>(false);
+  const [curtainKey, setCurtainKey] = useState<number>(0);
   const activeViewRef = useRef<ConservatoryViewId>(activeView);
   const navPulseTimeoutRef = useRef<number | null>(null);
   const [selectedCourseForConsultation, setSelectedCourseForConsultation] = useState<string>('');
   const [payingCourse, setPayingCourse] = useState<Course | null>(null);
   const [paymentFlowMode, setPaymentFlowMode] = useState<PaymentFlowMode>('tuition');
   const [lightboxData, setLightboxData] = useState<LightboxData | null>(null);
+  const [isDriveModalOpen, setIsDriveModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
     activeViewRef.current = activeView;
@@ -207,13 +214,14 @@ function MainApp() {
   }, []);
 
   const triggerNavPulse = useCallback(() => {
+    setCurtainKey((prev) => prev + 1);
     setIsNavigating(true);
     if (navPulseTimeoutRef.current !== null) {
       window.clearTimeout(navPulseTimeoutRef.current);
     }
     navPulseTimeoutRef.current = window.setTimeout(() => {
       setIsNavigating(false);
-    }, 520);
+    }, 640);
   }, []);
 
   const scrollToTopClean = useCallback(() => {
@@ -320,6 +328,21 @@ function MainApp() {
       ? SUB_HALL_ORDER[currentSubIndex + 1]
       : SUB_HALL_ORDER[0];
 
+  const hallScoreEntries: Array<{
+    id: ConservatoryViewId;
+    num: string;
+    label: string;
+  }> = [
+    { id: 'home', num: '۰۰', label: 'تالار اصلی' },
+    { id: 'courses', num: '۰۱', label: 'سازها و دوره‌ها' },
+    { id: 'teachers', num: '۰۲', label: 'اساتید و کادر علمی' },
+    { id: 'gateway', num: '۰۳', label: 'پرداخت شهریه' },
+    { id: 'story', num: '۰۴', label: 'پیشینه چنگ' },
+    { id: 'stats', num: '۰۵', label: 'شاخص‌ها و آمار' },
+    { id: 'events', num: '۰۶', label: 'کنسرت‌ها و صحنه' },
+    { id: 'contact', num: '۰۷', label: 'تماس و تعیین سطح' },
+  ];
+
   return (
     <div
       dir="rtl"
@@ -334,24 +357,19 @@ function MainApp() {
 
       <Header activeView={activeView} onNavigate={handleNavigate} />
 
-      {/* Top Subtle Gallery Transition Progress Hairline */}
-      <AnimatePresence>
-        {isNavigating && (
-          <motion.div
-            key="nav-sweep"
-            initial={{ scaleX: 0, opacity: 0.95 }}
-            animate={{ scaleX: 1, opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              scaleX: { duration: 0.5, ease: GALLERY_EASE },
-              opacity: { duration: 0.28, ease: 'easeOut' },
-            }}
-            style={{ transformOrigin: 'right center' }}
-            className="fixed top-0 left-0 right-0 h-[2px] z-[55] pointer-events-none bg-gradient-to-l from-[#BF1C2C] via-[#C29B53] to-[#BF1C2C]/60"
-            aria-hidden="true"
-          />
-        )}
-      </AnimatePresence>
+      {/* 1. Musical Staff Scroll Progress Rail & Desktop Hall Score Indicator */}
+      <MusicalScrollProgress
+        activeView={activeView}
+        onNavigate={handleNavigate}
+        hallEntries={hallScoreEntries}
+      />
+
+      {/* 3. Cinematic Silk Stage Curtain Transition between halls */}
+      <StageCurtainTransition
+        isActive={isNavigating}
+        transitionKey={String(curtainKey)}
+        direction={navDirection}
+      />
 
       <main
         id="main-content"
@@ -617,7 +635,10 @@ function MainApp() {
         </AnimatePresence>
       </main>
 
-      <Footer onOpenAdmin={() => openCmsTab('overview')} />
+      <Footer
+        onOpenAdmin={() => openCmsTab('overview')}
+        onOpenDrive={() => setIsDriveModalOpen(true)}
+      />
       <BackToTop />
       <QuickActionBar
         activeView={activeView}
@@ -648,6 +669,13 @@ function MainApp() {
             isOpen={isCmsModalOpen}
             initialTab={cmsActiveTab}
             onClose={closeCmsModal}
+          />
+        )}
+
+        {isDriveModalOpen && (
+          <GoogleDriveModal
+            isOpen={isDriveModalOpen}
+            onClose={() => setIsDriveModalOpen(false)}
           />
         )}
       </Suspense>

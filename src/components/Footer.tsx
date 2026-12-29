@@ -9,6 +9,7 @@ import {
   MapPin,
   CreditCard,
   ChevronDown,
+  HardDrive,
 } from 'lucide-react';
 import {
   useSiteConfig,
@@ -20,9 +21,10 @@ import { BranchId } from '../types';
 
 interface FooterProps {
   onOpenAdmin?: () => void;
+  onOpenDrive?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onOpenDrive }) => {
   const config = useSiteConfig();
   const { isAdminLoggedIn, openCmsTab } = useSiteConfigActions();
   const { activeBranch, setActiveBranch, currentBranchInfo } = useBranchData();
@@ -377,6 +379,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
             <span>{config.siteName}</span>
             <span aria-hidden="true">·</span>
             <span>خرمشهر و آبادان، خوزستان</span>
+            {onOpenDrive && (
+              <>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={onOpenDrive}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/10 border border-[#E5E3DD] dark:border-white/15 text-[#141414] dark:text-[#F5F0EA] hover:border-[#BF1C2C] hover:text-[#BF1C2C] dark:hover:text-[#E5C787] text-[11.5px] font-bold transition-colors cursor-pointer"
+                  title="مدیریت فایل‌ها و پشتیبان‌ها در Google Drive"
+                >
+                  <HardDrive className="w-3.5 h-3.5" />
+                  <span>بایگانی Google Drive</span>
+                </button>
+              </>
+            )}
             {showWordPressAdminLink && (
               <>
                 <span aria-hidden="true">·</span>

@@ -66,7 +66,8 @@ export type CmsTabId =
   | 'contact'
   | 'leads'
   | 'payments'
-  | 'backup';
+  | 'backup'
+  | 'drive';
 
 export interface SiteConfig {
   siteName: string;

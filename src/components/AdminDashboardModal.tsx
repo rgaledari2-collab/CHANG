@@ -27,7 +27,9 @@ import {
   FileText,
   Image as ImageIcon,
   Eye,
+  HardDrive,
 } from 'lucide-react';
+import { GoogleDrivePanel } from './GoogleDrivePanel';
 import { useSiteConfigActions } from '../config/SiteConfigContext';
 import { SiteConfig, CmsTabId } from '../config/siteConfig';
 import {
@@ -376,6 +378,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     { id: 'leads', label: 'درخواست‌های تعیین سطح', badge: leads.length, icon: Users },
     { id: 'payments', label: 'رسیدهای پرداخت شهریه', badge: payments.length, icon: CreditCard },
     { id: 'backup', label: 'پشتیبان‌گیری و خروجی', icon: Download },
+    { id: 'drive', label: 'بایگانی ابری (Google Drive)', icon: HardDrive },
   ];
 
   const filteredAdminCourses =
@@ -2607,6 +2610,9 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   </div>
                 </div>
               )}
+
+              {/* ================= TAB 13: GOOGLE DRIVE ================= */}
+              {activeTab === 'drive' && <GoogleDrivePanel />}
             </div>
           </div>
         )}

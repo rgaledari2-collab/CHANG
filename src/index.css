@@ -125,44 +125,57 @@
 
 /* =========================================================================
    EDITORIAL CUSTOM SCROLLBAR (Light Pearl & Dark Obsidian Themes)
-   Minimal, slim, floating pill thumb matching Chang crimson & brass accents
+   Note: Keep standard scrollbar-width/color scoped to Firefox only via
+   @supports so Chromium 121+ renders our full ::-webkit-scrollbar design.
    ========================================================================= */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(142, 27, 38, 0.42) rgba(236, 235, 232, 0.55);
-}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #BF1C2C #F3EFEA;
+  }
 
-html.dark * {
-  scrollbar-color: rgba(194, 155, 83, 0.45) rgba(255, 255, 255, 0.05);
+  html.dark * {
+    scrollbar-color: #C29B53 #141110;
+  }
 }
 
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(236, 235, 232, 0.55);
+  background: #F4F1EC;
+  border-inline-start: 1px solid #ECEBE8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(191, 28, 44, 0.72), rgba(142, 27, 38, 0.85));
+  background: linear-gradient(180deg, #C29B53 0%, #BF1C2C 38%, #8E1B26 100%);
   border-radius: 9999px;
-  border: 2px solid #FCFCFB;
-  background-clip: padding-box;
-  transition: background-color 0.2s ease;
+  border: 2.5px solid transparent;
+  background-clip: content-box;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  min-height: 44px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #BF1C2C, #C29B53);
-  border: 2px solid #FCFCFB;
-  background-clip: padding-box;
+  background: linear-gradient(180deg, #E5C787 0%, #BF1C2C 45%, #7A1420 100%);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: #8E1B26;
-  border: 1.5px solid #FCFCFB;
+  background: linear-gradient(180deg, #9A7A3A 0%, #8E1B26 100%);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-corner {
@@ -170,28 +183,155 @@ html.dark * {
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: #141110;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(194, 155, 83, 0.65), rgba(191, 28, 44, 0.78));
-  border: 2px solid #0B0909;
-  background-clip: padding-box;
+  background: linear-gradient(180deg, #E5C787 0%, #C29B53 42%, #BF1C2C 100%);
+  border: 2.5px solid transparent;
+  background-clip: content-box;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #E5C787, #E04858);
-  border: 2px solid #0B0909;
-  background-clip: padding-box;
+  background: linear-gradient(180deg, #F3DFB0 0%, #E04858 65%, #BF1C2C 100%);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 html.dark ::-webkit-scrollbar-thumb:active {
-  background: #C29B53;
-  border: 1.5px solid #0B0909;
+  background: linear-gradient(180deg, #C29B53 0%, #8E1B26 100%);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 .mobile-bottom-sheet-shadow {
   box-shadow: 0 -16px 48px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* Official Google Sign-In Material Button (light + dark) */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #FFFFFF;
+  background-image: none;
+  border: 1px solid #747775;
+  -webkit-border-radius: 20px;
+  border-radius: 20px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  color: #1F1F1F;
+  cursor: pointer;
+  font-family: 'Roboto', arial, sans-serif;
+  font-size: 14px;
+  height: 40px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 16px;
+  position: relative;
+  text-align: center;
+  -webkit-transition: background-color 0.218s, border-color 0.218s, box-shadow 0.218s;
+  transition: background-color 0.218s, border-color 0.218s, box-shadow 0.218s;
+  vertical-align: middle;
+  white-space: nowrap;
+  width: auto;
+  max-width: 400px;
+  min-width: min-content;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 20px;
+  margin-inline-end: 10px;
+  min-width: 20px;
+  width: 20px;
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  -webkit-align-items: center;
+  align-items: center;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-contents {
+  -webkit-flex-grow: 0;
+  flex-grow: 0;
+  font-family: 'Roboto', arial, sans-serif;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.gsi-material-button .gsi-material-button-state {
+  -webkit-transition: opacity 0.218s;
+  transition: opacity 0.218s;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  background-color: #ffffff61;
+  border-color: #1f1f1f1f;
+}
+
+.gsi-material-button:disabled .gsi-material-button-contents,
+.gsi-material-button:disabled .gsi-material-button-icon {
+  opacity: 0.38;
+}
+
+.gsi-material-button:not(:disabled):hover {
+  -webkit-box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+
+.gsi-material-button:not(:disabled):hover .gsi-material-button-state,
+.gsi-material-button:not(:disabled):focus .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.08;
+}
+
+.gsi-material-button:not(:disabled):active .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.12;
+}
+
+html.dark .gsi-material-button {
+  background-color: #131314;
+  border-color: #8E918F;
+  color: #E3E3E3;
+}
+
+html.dark .gsi-material-button:not(:disabled):hover .gsi-material-button-state,
+html.dark .gsi-material-button:not(:disabled):focus .gsi-material-button-state {
+  background-color: #FFFFFF;
+  opacity: 0.08;
+}
+
+html.dark .gsi-material-button:not(:disabled):active .gsi-material-button-state {
+  background-color: #FFFFFF;
+  opacity: 0.12;
+}
+
+html.dark .gsi-material-button:disabled {
+  background-color: #13131461;
+  border-color: #8e918f1f;
 }
 
 .font-display {
@@ -213,16 +353,25 @@ html.dark ::-webkit-scrollbar-thumb:active {
    DELICATE EDITORIAL HOVER CHOREOGRAPHY — TEACHERS & INSTRUMENTS
    Lightweight GPU-only transform/opacity transitions, no permanent will-change
    ========================================================================= */
+.teacher-monograph {
+  position: relative;
+  transition:
+    opacity 0.42s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.56s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
 .teacher-card-modern {
   position: relative;
   transition:
-    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.38s ease;
+    transform 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    border-color 0.42s ease;
 }
 
 .teacher-card-modern .teacher-portrait-img {
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.95s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 0.65s ease;
 }
 
 .teacher-card-modern .teacher-portrait-sheen {
@@ -230,14 +379,44 @@ html.dark ::-webkit-scrollbar-thumb:active {
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
-    115deg,
-    transparent 24%,
-    rgba(229, 199, 135, 0.13) 47%,
-    rgba(255, 255, 255, 0.11) 52%,
-    transparent 74%
+    118deg,
+    transparent 20%,
+    rgba(229, 199, 135, 0.16) 46%,
+    rgba(255, 255, 255, 0.14) 52%,
+    transparent 76%
   );
-  transform: translate3d(-120%, 0, 0);
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(-125%, 0, 0);
+  transition: transform 1.05s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Museum framing corner reticles (appear smoothly on hover/focus) */
+.teacher-card-modern .teacher-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0;
+  border-color: rgba(229, 199, 135, 0.95);
+  transition:
+    opacity 0.42s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.56s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: 3;
+}
+
+.teacher-card-modern .teacher-corner-tr {
+  top: 10px;
+  right: 10px;
+  border-top: 1.5px solid rgba(229, 199, 135, 0.95);
+  border-right: 1.5px solid rgba(229, 199, 135, 0.95);
+  transform: translate3d(-4px, 4px, 0) scale(0.85);
+}
+
+.teacher-card-modern .teacher-corner-bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 1.5px solid rgba(229, 199, 135, 0.95);
+  border-left: 1.5px solid rgba(229, 199, 135, 0.95);
+  transform: translate3d(4px, -4px, 0) scale(0.85);
 }
 
 .teacher-card-modern .teacher-accent-bar {
@@ -245,20 +424,49 @@ html.dark ::-webkit-scrollbar-thumb:active {
   right: 0;
   bottom: 0;
   left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #C29B53 0%, #BF1C2C 65%, #E04858 100%);
+  height: 2.5px;
+  background: linear-gradient(90deg, #C29B53 0%, #BF1C2C 62%, #E04858 100%);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.62s cubic-bezier(0.19, 1, 0.22, 1);
   pointer-events: none;
+  z-index: 3;
 }
 
 .teacher-card-modern .teacher-zoom-badge {
   opacity: 0;
-  transform: translate3d(0, 4px, 0) scale(0.92);
+  transform: translate3d(0, 6px, 0) scale(0.86) rotate(-8deg);
   transition:
-    opacity 0.35s ease,
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.38s ease,
+    transform 0.54s cubic-bezier(0.19, 1, 0.22, 1),
+    background-color 0.3s ease;
+}
+
+/* Staggered caption micro-lift */
+.teacher-monograph .teacher-caption {
+  transition: transform 0.52s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.teacher-monograph .teacher-index-pill {
+  transition:
+    color 0.35s ease,
+    transform 0.52s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.teacher-monograph .teacher-title {
+  transition:
+    color 0.35s ease,
+    transform 0.54s cubic-bezier(0.19, 1, 0.22, 1) 0.025s;
+}
+
+.teacher-monograph .teacher-role {
+  transition: transform 0.54s cubic-bezier(0.19, 1, 0.22, 1) 0.045s;
+}
+
+.teacher-monograph .teacher-schedule-row {
+  transition:
+    color 0.35s ease,
+    transform 0.54s cubic-bezier(0.19, 1, 0.22, 1) 0.06s;
 }
 
 .teacher-monograph .teacher-footer-rule {
@@ -266,16 +474,48 @@ html.dark ::-webkit-scrollbar-thumb:active {
   top: -1px;
   right: 0;
   left: 0;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(194, 155, 83, 0.7) 0%, #BF1C2C 70%, rgba(191, 28, 44, 0.3) 100%);
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(194, 155, 83, 0.85) 0%, #BF1C2C 68%, rgba(191, 28, 44, 0.35) 100%);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.58s cubic-bezier(0.19, 1, 0.22, 1);
   pointer-events: none;
 }
 
 .dark .teacher-monograph .teacher-footer-rule {
-  background: linear-gradient(90deg, rgba(229, 199, 135, 0.65) 0%, #E04858 70%, rgba(224, 72, 88, 0.25) 100%);
+  background: linear-gradient(90deg, rgba(229, 199, 135, 0.8) 0%, #E04858 68%, rgba(224, 72, 88, 0.3) 100%);
+}
+
+.teacher-monograph .teacher-cta-dot {
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.35s ease,
+    transform 0.48s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Manifesto pillar cards cohesive editorial hover */
+.manifesto-pillar-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.54s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.54s cubic-bezier(0.19, 1, 0.22, 1),
+    border-color 0.38s ease;
+}
+
+.manifesto-pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #C29B53 0%, #BF1C2C 65%, #E04858 100%);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.58s cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: none;
 }
 
 /* Course / Instrument card delicate floating hover choreography */
@@ -333,40 +573,62 @@ html.dark ::-webkit-scrollbar-thumb:active {
 /* Keyboard focus-visible parity */
 .teacher-monograph:focus-within .teacher-accent-bar,
 .teacher-monograph:focus-within .teacher-footer-rule,
-.course-card-modern:focus-within .course-accent-bar {
+.course-card-modern:focus-within .course-accent-bar,
+.manifesto-pillar-card:focus-within::before {
   transform: scaleX(1);
 }
 
+.teacher-monograph:focus-within .teacher-corner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 .teacher-monograph:focus-within .teacher-card-modern {
-  border-color: rgba(194, 155, 83, 0.72);
+  border-color: rgba(194, 155, 83, 0.78);
 }
 
 @media (hover: hover) {
+  /* Subtle gallery spotlight: gently soften sibling portraits on desktop hover */
+  @media (min-width: 768px) {
+    .teacher-gallery-grid:hover .teacher-monograph:not(:hover) {
+      opacity: 0.76;
+    }
+  }
+
   .teacher-monograph:hover .teacher-card-modern,
   .teacher-card-modern:hover {
-    transform: translate3d(0, -5px, 0);
-    border-color: rgba(194, 155, 83, 0.72);
+    transform: translate3d(0, -7px, 0);
+    border-color: rgba(194, 155, 83, 0.8);
     box-shadow:
-      0 18px 34px -20px rgba(20, 20, 20, 0.2),
-      0 8px 18px -14px rgba(194, 155, 83, 0.26);
+      0 22px 42px -22px rgba(20, 20, 20, 0.24),
+      0 10px 22px -14px rgba(194, 155, 83, 0.3),
+      0 0 0 1px rgba(194, 155, 83, 0.16);
   }
 
   .dark .teacher-monograph:hover .teacher-card-modern,
   .dark .teacher-card-modern:hover {
-    border-color: rgba(229, 199, 135, 0.55);
+    border-color: rgba(229, 199, 135, 0.68);
     box-shadow:
-      0 22px 42px -18px rgba(0, 0, 0, 0.62),
-      0 10px 22px -14px rgba(229, 199, 135, 0.16);
+      0 26px 48px -20px rgba(0, 0, 0, 0.72),
+      0 12px 26px -14px rgba(229, 199, 135, 0.2),
+      0 0 0 1px rgba(229, 199, 135, 0.14);
   }
 
   .teacher-monograph:hover .teacher-portrait-img,
   .teacher-card-modern:hover .teacher-portrait-img {
-    transform: scale(1.045) translate3d(0, -2px, 0);
+    transform: scale(1.065) translate3d(0, -3px, 0);
+    filter: brightness(1.035) saturate(1.06);
   }
 
   .teacher-monograph:hover .teacher-portrait-sheen,
   .teacher-card-modern:hover .teacher-portrait-sheen {
-    transform: translate3d(120%, 0, 0);
+    transform: translate3d(125%, 0, 0);
+  }
+
+  .teacher-monograph:hover .teacher-corner,
+  .teacher-card-modern:hover .teacher-corner {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 
   .teacher-monograph:hover .teacher-accent-bar,
@@ -378,7 +640,62 @@ html.dark ::-webkit-scrollbar-thumb:active {
   .teacher-monograph:hover .teacher-zoom-badge,
   .teacher-card-modern:hover .teacher-zoom-badge {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    background-color: #BF1C2C;
+  }
+
+  .teacher-monograph:hover .teacher-caption {
+    transform: translate3d(0, -2.5px, 0);
+  }
+
+  .teacher-monograph:hover .teacher-index-pill {
+    color: #141414;
+    transform: translate3d(-1px, 0, 0);
+  }
+
+  .dark .teacher-monograph:hover .teacher-index-pill {
+    color: #F5F0EA;
+  }
+
+  .teacher-monograph:hover .teacher-title {
+    transform: translate3d(-2px, 0, 0);
+  }
+
+  .teacher-monograph:hover .teacher-role {
+    transform: translate3d(-2px, 0, 0);
+  }
+
+  .teacher-monograph:hover .teacher-schedule-row {
+    color: #141414;
+    transform: translate3d(-1.5px, 0, 0);
+  }
+
+  .dark .teacher-monograph:hover .teacher-schedule-row {
+    color: #E8E1D9;
+  }
+
+  .teacher-monograph:hover .teacher-cta-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .manifesto-pillar-card:hover {
+    transform: translate3d(0, -5px, 0);
+    border-color: rgba(194, 155, 83, 0.72);
+    box-shadow:
+      0 18px 34px -20px rgba(20, 20, 20, 0.16),
+      0 8px 18px -14px rgba(191, 28, 44, 0.16);
+  }
+
+  .dark .manifesto-pillar-card:hover {
+    border-color: rgba(229, 199, 135, 0.55);
+    box-shadow:
+      0 22px 40px -20px rgba(0, 0, 0, 0.65),
+      0 10px 22px -14px rgba(229, 199, 135, 0.14);
+  }
+
+  .manifesto-pillar-card:hover::before {
+    transform: scaleX(1);
   }
 
   .course-card-modern:hover {
@@ -416,12 +733,22 @@ html.dark ::-webkit-scrollbar-thumb:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .teacher-monograph,
   .teacher-card-modern,
   .teacher-card-modern .teacher-portrait-img,
   .teacher-card-modern .teacher-portrait-sheen,
+  .teacher-card-modern .teacher-corner,
   .teacher-card-modern .teacher-accent-bar,
   .teacher-card-modern .teacher-zoom-badge,
+  .teacher-monograph .teacher-caption,
+  .teacher-monograph .teacher-index-pill,
+  .teacher-monograph .teacher-title,
+  .teacher-monograph .teacher-role,
+  .teacher-monograph .teacher-schedule-row,
   .teacher-monograph .teacher-footer-rule,
+  .teacher-monograph .teacher-cta-dot,
+  .manifesto-pillar-card,
+  .manifesto-pillar-card::before,
   .course-card-modern,
   .course-card-modern .course-media-img,
   .course-card-modern .course-media-sheen,
@@ -430,6 +757,7 @@ html.dark ::-webkit-scrollbar-thumb:active {
   .course-card-modern .course-meta-row {
     transition: none !important;
     transform: none !important;
+    filter: none !important;
   }
 }
 

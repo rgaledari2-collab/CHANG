@@ -167,12 +167,6 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
     onNavigate(viewId);
   };
 
-  const handleBranchQuickNav = (branchId: BranchId, viewId: ConservatoryViewId) => {
-    setActiveBranch(branchId);
-    setIsOpen(false);
-    onNavigate(viewId);
-  };
-
   const branchItems: Array<{
     id: BranchId;
     label: string;
@@ -322,7 +316,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
           <AnimatePresence>
             {isOpen && (
               <div
-                className="fixed inset-0 h-dvh max-h-dvh z-[105] lg:hidden flex justify-start select-none"
+                className="fixed inset-0 z-[105] lg:hidden flex justify-start select-none"
                 role="dialog"
                 aria-modal="true"
                 aria-label="منوی اصلی و دسترسی سریع شعب"
@@ -359,7 +353,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                       closeMenu();
                     }
                   }}
-                  className="relative z-10 w-[min(92vw,390px)] h-full max-h-dvh min-h-0 flex flex-col bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] border-l border-[#ECEBE8] dark:border-white/10 shadow-2xl overflow-hidden will-change-transform"
+                  className="relative z-10 w-[min(92vw,390px)] h-full min-h-0 flex flex-col bg-[#FCFCFB] dark:bg-[#0B0909] text-[#141414] dark:text-[#f5f0ea] border-l border-[#ECEBE8] dark:border-white/10 shadow-2xl overflow-hidden will-change-transform"
                 >
                   {/* Drawer Top Bar */}
                   <div className="h-14 px-3.5 sm:px-4 flex items-center justify-between border-b border-[#ECEBE8] dark:border-white/10 shrink-0 bg-white/80 dark:bg-[#141110]/80 backdrop-blur-sm">
@@ -391,7 +385,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                   </div>
 
                   {/* Scrollable Drawer Content */}
-                  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3.5 sm:px-4 py-3 space-y-3 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.5rem))]">
+                  <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain px-3.5 sm:px-4 py-2.5 space-y-2.5 pb-4">
                     {/* 1) Fast Branch Switcher + 1-Tap Direct Action Strip */}
                     <motion.div
                       custom={0}
@@ -476,34 +470,6 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                           </span>
                         </motion.p>
                       </AnimatePresence>
-
-                      {/* 3-Column Instant Branch Shortcuts: Courses, Teachers, Payment Gateway */}
-                      <div className="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-[#ECEBE8]/80 dark:border-white/10">
-                        <button
-                          type="button"
-                          onClick={() => handleBranchQuickNav(activeBranch, 'courses')}
-                          className="h-9 px-1.5 rounded-lg bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] text-[11.5px] font-bold text-[#141414] dark:text-[#f5f0ea] flex items-center justify-center gap-1 active:scale-[0.96] transition-all cursor-pointer"
-                        >
-                          <Music className="w-3.5 h-3.5 text-[#BF1C2C] shrink-0" />
-                          <span className="truncate">دوره‌ها</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleBranchQuickNav(activeBranch, 'teachers')}
-                          className="h-9 px-1.5 rounded-lg bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] text-[11.5px] font-bold text-[#141414] dark:text-[#f5f0ea] flex items-center justify-center gap-1 active:scale-[0.96] transition-all cursor-pointer"
-                        >
-                          <GraduationCap className="w-3.5 h-3.5 text-[#BF1C2C] shrink-0" />
-                          <span className="truncate">اساتید</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleBranchQuickNav(activeBranch, 'gateway')}
-                          className="h-9 px-1.5 rounded-lg bg-[#FCFCFB] dark:bg-[#0B0909] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C] text-[11.5px] font-bold text-[#141414] dark:text-[#f5f0ea] flex items-center justify-center gap-1 active:scale-[0.96] transition-all cursor-pointer"
-                        >
-                          <CreditCard className="w-3.5 h-3.5 text-[#C29B53] shrink-0" />
-                          <span className="truncate">شهریه</span>
-                        </button>
-                      </div>
                     </motion.div>
 
                     {/* 2) Compact Home Row + 2-Column Section Grid */}
@@ -674,20 +640,23 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                       )}
                     </motion.div>
 
-                    {/* 5) Theme Switcher & Working Hours */}
+                    {/* 5) Theme Switcher */}
                     <motion.div
                       custom={4}
                       variants={DRAWER_ITEM_MOTION}
                       initial="hidden"
                       animate="visible"
-                      className="space-y-2"
                     >
                       <ThemeToggle variant="drawer" />
-                      <div className="flex items-center justify-center gap-1.5 text-[11.5px] text-[#525250] dark:text-[#B8B0A6] pt-0.5">
-                        <Clock className="w-3.5 h-3.5 text-[#BF1C2C] shrink-0" />
-                        <span>ساعات کاری: {workingHours}</span>
-                      </div>
                     </motion.div>
+                  </div>
+
+                  {/* Pinned Drawer Footer — Working Hours (never clipped by scroll edge) */}
+                  <div className="shrink-0 px-3.5 sm:px-4 pt-2.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t border-[#ECEBE8] dark:border-white/10 bg-[#FCFCFB] dark:bg-[#0B0909]">
+                    <div className="flex items-center justify-center gap-1.5 text-[11.5px] leading-relaxed text-[#525250] dark:text-[#B8B0A6] text-center">
+                      <Clock className="w-3.5 h-3.5 text-[#BF1C2C] shrink-0" />
+                      <span>ساعات کاری: {workingHours}</span>
+                    </div>
                   </div>
                 </motion.aside>
               </div>
