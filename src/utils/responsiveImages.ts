@@ -214,12 +214,26 @@ export const normalizePublicAssetUrl = (src: string): string => {
     trimmed.startsWith('data:') ||
     trimmed.startsWith('http://') ||
     trimmed.startsWith('https://') ||
-    trimmed.startsWith('blob:')
+    trimmed.startsWith('blob:') ||
+    trimmed.startsWith('/wp-content/')
   ) {
     return trimmed;
   }
   const clean = trimmed.replace(/^\.\//, '').replace(/^\/+/, '');
-  return clean ? `./${clean}` : '';
+  if (!clean) return '';
+
+  if (typeof window !== 'undefined') {
+    const win = window as Record<string, any>;
+    const wpThemeUri =
+      typeof win.CHANG_WP_THEME_URI === 'string' ? win.CHANG_WP_THEME_URI.trim() : '';
+    const wpAssetsUri =
+      typeof win.CHANG_WP_ASSETS_URI === 'string' ? win.CHANG_WP_ASSETS_URI.trim() : '';
+    const baseUri = wpThemeUri || wpAssetsUri;
+    if (baseUri) {
+      return `${baseUri.replace(/\/+$/, '')}/${clean}`;
+    }
+  }
+  return `./${clean}`;
 };
 
 const prefixSrcSet = (srcSet?: string): string | undefined => {

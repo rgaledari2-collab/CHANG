@@ -129,6 +129,15 @@ export interface StoryCMSContent {
   timelineEyebrow: string;
   timelineTitle: string;
   timelineSubtitle: string;
+  plate2Image?: string;
+  plate2Caption?: string;
+  plate3Image?: string;
+  pullQuote?: string;
+  pullQuoteAuthor?: string;
+  eraStart?: string;
+  eraEnd?: string;
+  eraCaption?: string;
+  commitmentTitle?: string;
   timeline: StoryTimelineItem[];
 }
 
@@ -164,7 +173,17 @@ export interface StatsCMSContent {
   eyebrow: string;
   title: string;
   subtitle: string;
+  itemNote?: string;
+  colophonRight?: string;
+  colophonLeft?: string;
   items: StatCounterItem[];
+}
+
+export interface GalleryPhotoItem {
+  id?: string;
+  src: string;
+  thumb?: string;
+  caption?: string;
 }
 
 export interface GalleryPerformanceItem {
@@ -173,7 +192,10 @@ export interface GalleryPerformanceItem {
   category: string;
   date: string;
   location: string;
+  branch?: BranchId | 'both';
+  description?: string;
   image: string;
+  photos?: GalleryPhotoItem[];
   span?: string;
 }
 
@@ -235,10 +257,19 @@ export interface ContactCMSContent {
   formStep2Title: string;
 }
 
+export interface PaymentCMSContent {
+  eyebrow?: string;
+  titleLine1?: string;
+  titleAccent?: string;
+  description?: string;
+  placementDesc?: string;
+}
+
 export interface FooterCMSContent {
   slogan: string;
   aboutText: string;
   copyrightText: string;
   licenseBadgeTitle: string;
   licenseBadgeSubtitle: string;
+  locationSummary?: string;
 }

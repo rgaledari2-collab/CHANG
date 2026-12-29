@@ -36,6 +36,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onOpenDrive }) => {
   };
 
   const handleAdminClick = () => {
+    if (typeof window !== 'undefined') {
+      const wpAdminUrl = (window as Record<string, any>).CHANG_WP_ADMIN_URL;
+      if (typeof wpAdminUrl === 'string' && wpAdminUrl.trim()) {
+        window.location.href = wpAdminUrl;
+        return;
+      }
+    }
     if (onOpenAdmin) {
       onOpenAdmin();
     } else {
@@ -378,7 +385,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onOpenDrive }) => {
           <div className="flex items-center gap-3 flex-wrap justify-center">
             <span>{config.siteName}</span>
             <span aria-hidden="true">·</span>
-            <span>خرمشهر و آبادان، خوزستان</span>
+            <span>
+              {footerCMS.locationSummary ||
+                `${branches.khorramshahr.city} و ${branches.abadan.city}، ${branches.khorramshahr.province}`}
+            </span>
             {onOpenDrive && (
               <>
                 <span aria-hidden="true">·</span>

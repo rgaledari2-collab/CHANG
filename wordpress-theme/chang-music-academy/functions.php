@@ -112,24 +112,24 @@ function chang_register_post_types() {
 		)
 	);
 
-	// 3. Gallery Items CPT (گالری تصاویر کنسرت‌ها و اجراها)
+	// 3. Concerts & Multi-Photo Galleries CPT (کنسرت‌ها و گالری‌های چندتصویری)
 	register_post_type(
 		'chang_gallery',
 		array(
-			'labels'       => array(
-				'name'          => 'گالری کنسرت‌ها و صحنه',
-				'singular_name' => 'تصویر گالری',
-				'add_new'       => 'افزودن عکس اجرا',
-				'add_new_item'  => 'افزودن تصویر جدید به گالری اجراها',
-				'edit_item'     => 'ویرایش تصویر گالری',
-				'menu_name'     => 'گالری کنسرت‌ها',
+			'labels'        => array(
+				'name'          => 'کنسرت‌ها و گالری‌ها',
+				'singular_name' => 'کنسرت / گالری',
+				'add_new'       => 'افزودن کنسرت یا گالری',
+				'add_new_item'  => 'افزودن کنسرت یا آلبوم جدید',
+				'edit_item'     => 'ویرایش کنسرت و آلبوم تصاویر',
+				'menu_name'     => 'کنسرت‌ها و گالری‌ها',
 			),
-			'public'       => true,
-			'has_archive'  => false,
-			'menu_icon'    => 'dashicons-format-gallery',
-			'menu_position'=> 7,
-			'supports'     => array( 'title', 'thumbnail', 'page-attributes' ),
-			'show_in_rest' => true,
+			'public'        => true,
+			'has_archive'   => false,
+			'menu_icon'     => 'dashicons-format-gallery',
+			'menu_position' => 7,
+			'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ),
+			'show_in_rest'  => true,
 		)
 	);
 
@@ -212,7 +212,9 @@ function chang_get_courses_from_wp() {
 	foreach ( $posts as $p ) {
 		$thumb_url = get_the_post_thumbnail_url( $p->ID, 'large' );
 		if ( ! $thumb_url ) {
-			$thumb_url = get_post_meta( $p->ID, '_chang_course_image_fallback', true ) ?: '/images/course-piano.jpg';
+			$fallback  = get_post_meta( $p->ID, '_chang_course_image_fallback', true ) ?: 'images/course-piano.webp';
+			$fallback  = preg_replace( '/\.jpg$/i', '.webp', (string) $fallback );
+			$thumb_url = chang_resolve_asset_url( $fallback );
 		}
 
 		$raw_bullets = get_post_meta( $p->ID, '_chang_course_bullets', true );
@@ -277,7 +279,8 @@ function chang_get_teachers_from_wp() {
 	foreach ( $posts as $p ) {
 		$thumb_url = get_the_post_thumbnail_url( $p->ID, 'large' );
 		if ( ! $thumb_url ) {
-			$thumb_url = get_post_meta( $p->ID, '_chang_teacher_image_fallback', true ) ?: 'images/teacher-siavash.webp';
+			$fallback  = get_post_meta( $p->ID, '_chang_teacher_image_fallback', true ) ?: 'images/teacher-siavash.webp';
+			$thumb_url = chang_resolve_asset_url( $fallback );
 		}
 
 		$raw_records = get_post_meta( $p->ID, '_chang_teacher_records', true );
@@ -303,7 +306,21 @@ function chang_get_teachers_from_wp() {
 }
 
 /**
- * Query Gallery Items from WordPress Database
+ * Enqueue native WordPress Media Library uploader on chang_gallery admin screens.
+ */
+function chang_enqueue_gallery_admin_assets( $hook ) {
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		return;
+	}
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( $screen && 'chang_gallery' === $screen->post_type ) {
+		wp_enqueue_media();
+	}
+}
+add_action( 'admin_enqueue_scripts', 'chang_enqueue_gallery_admin_assets' );
+
+/**
+ * Query Concert / Gallery Albums from WordPress Database with optimized image sizes.
  */
 function chang_get_gallery_from_wp() {
 	$posts = get_posts(
@@ -318,72 +335,244 @@ function chang_get_gallery_from_wp() {
 	if ( empty( $posts ) ) {
 		return array(
 			array(
-				'id'       => 'gal-1',
-				'title'    => 'رسیتال پیانو و زهی — سالن اصلی خرمشهر',
-				'category' => 'موسیقی کلاسیک',
-				'date'     => 'پاییز ۱۴۰۳',
-				'location' => 'شعبه خرمشهر',
-				'image'    => 'images/event-piano-strings.webp',
+				'id'          => 'gal-1',
+				'title'       => 'رسیتال پیانو و زهی — سالن اصلی خرمشهر',
+				'category'    => 'موسیقی کلاسیک',
+				'date'        => 'پاییز ۱۴۰۳',
+				'location'    => 'شعبه خرمشهر',
+				'branch'      => 'khorramshahr',
+				'description' => 'اجرای تکنوازی پیانو، دوئت ویولن و رسیتال هنرجویان دوره متوسطه و عالی در سالن آکوستیک خرمشهر.',
+				'image'       => 'images/event-piano-strings.webp',
+				'photos'      => array(
+					array( 'id' => 'gal-1-p1', 'src' => 'images/event-piano-strings.webp', 'thumb' => 'images/event-piano-strings_480.webp', 'caption' => 'اجرای صحنه‌ای بخش پیانو و زهی' ),
+					array( 'id' => 'gal-1-p2', 'src' => 'images/story-archive-hall.webp', 'thumb' => 'images/story-archive-hall_480.webp', 'caption' => 'فضای سالن اصلی پیش از آغاز رسیتال' ),
+				),
 			),
 			array(
-				'id'       => 'gal-2',
-				'title'    => 'همنوازی تار، سنتور و کمانچه',
-				'category' => 'موسیقی دستگاهی ایران',
-				'date'     => 'تابستان ۱۴۰۳',
-				'location' => 'شعبه خرمشهر',
-				'image'    => 'images/event-persian-ensemble.webp',
+				'id'          => 'gal-2',
+				'title'       => 'همنوازی تار، سنتور و کمانچه',
+				'category'    => 'موسیقی دستگاهی ایران',
+				'date'        => 'تابستان ۱۴۰۳',
+				'location'    => 'شعبه خرمشهر',
+				'branch'      => 'khorramshahr',
+				'description' => 'شب موسیقی اصیل ایرانی با حضور آنسامبل سازهای زهی و مضرابی شعبه مرکزی خرمشهر.',
+				'image'       => 'images/event-persian-ensemble.webp',
+				'photos'      => array(
+					array( 'id' => 'gal-2-p1', 'src' => 'images/event-persian-ensemble.webp', 'thumb' => 'images/event-persian-ensemble_480.webp', 'caption' => 'همنوازی گروه سازهای ایرانی روی صحنه خرمشهر' ),
+					array( 'id' => 'gal-2-p2', 'src' => 'images/course-tar.webp', 'thumb' => 'images/course-tar_480.webp', 'caption' => 'بخش تکنوازی تار در دستگاه شور' ),
+				),
 			),
 			array(
-				'id'       => 'gal-3',
-				'title'    => 'جشنواره پایان ترم ارکستر کودکان اُرف',
-				'category' => 'دپارتمان کودک',
-				'date'     => 'بهار ۱۴۰۳',
-				'location' => 'شعبه آبادان و خرمشهر',
-				'image'    => 'images/event-kids-orff.webp',
+				'id'          => 'gal-3',
+				'title'       => 'جشنواره پایان ترم ارکستر کودکان اُرف',
+				'category'    => 'دپارتمان کودک',
+				'date'        => 'بهار ۱۴۰۳',
+				'location'    => 'شعبه آبادان و خرمشهر',
+				'branch'      => 'both',
+				'description' => 'اجرای شاد و گروهی هنرجویان خردسال و کودک در حضور خانواده‌ها.',
+				'image'       => 'images/event-kids-orff.webp',
+				'photos'      => array(
+					array( 'id' => 'gal-3-p1', 'src' => 'images/event-kids-orff.webp', 'thumb' => 'images/event-kids-orff_480.webp', 'caption' => 'اجرای نهایی ارکستر کودکان اُرف دو شعبه' ),
+					array( 'id' => 'gal-3-p2', 'src' => 'images/course-orff.webp', 'thumb' => 'images/course-orff_480.webp', 'caption' => 'کارگاه ریتم‌خوانی و تمرین گروهی' ),
+				),
 			),
 			array(
-				'id'       => 'gal-4',
-				'title'    => 'کنسرت کوارتت گیتار فلامنکو و کلاسیک',
-				'category' => 'دپارتمان گیتار',
-				'date'     => 'زمستان ۱۴۰۲',
-				'location' => 'شعبه آبادان',
-				'image'    => 'images/event-guitar-quartet.webp',
+				'id'          => 'gal-4',
+				'title'       => 'کنسرت کوارتت گیتار فلامنکو و کلاسیک',
+				'category'    => 'دپارتمان گیتار',
+				'date'        => 'زمستان ۱۴۰۲',
+				'location'    => 'شعبه آبادان',
+				'branch'      => 'abadan',
+				'description' => 'اجرای قطعات کلاسیک و فلامنکو توسط هنرجویان برتر دپارتمان گیتار و کوبه‌ای شعبه آبادان.',
+				'image'       => 'images/event-guitar-quartet.webp',
+				'photos'      => array(
+					array( 'id' => 'gal-4-p1', 'src' => 'images/event-guitar-quartet.webp', 'thumb' => 'images/event-guitar-quartet_480.webp', 'caption' => 'کوارتت گیتار شعبه آبادان' ),
+					array( 'id' => 'gal-4-p2', 'src' => 'images/course-guitar.webp', 'thumb' => 'images/course-guitar_480.webp', 'caption' => 'بخش تکنوازی گیتار کلاسیک و فلامنکو' ),
+				),
 			),
 		);
 	}
 
 	$items = array();
 	foreach ( $posts as $p ) {
-		$thumb_url = get_the_post_thumbnail_url( $p->ID, 'large' ) ?: 'images/event-piano-strings.webp';
-		$items[]   = array(
-			'id'       => 'wp-gal-' . $p->ID,
-			'title'    => $p->post_title,
-			'category' => get_post_meta( $p->ID, '_chang_gallery_category', true ) ?: 'رسیتال فصلی',
-			'date'     => get_post_meta( $p->ID, '_chang_gallery_date', true ) ?: '۱۴۰۳',
-			'location' => get_post_meta( $p->ID, '_chang_gallery_location', true ) ?: 'شعبه خرمشهر',
-			'image'    => $thumb_url,
+		$thumb_id    = get_post_thumbnail_id( $p->ID );
+		$cover_large = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'large' ) : '';
+		$cover_med   = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'medium' ) : '';
+
+		$raw_photos = get_post_meta( $p->ID, '_chang_gallery_photos', true );
+		$decoded    = is_string( $raw_photos ) ? json_decode( $raw_photos, true ) : null;
+		$photos     = array();
+		$seen_srcs  = array();
+
+		if ( is_array( $decoded ) ) {
+			foreach ( $decoded as $entry ) {
+				if ( ! is_array( $entry ) ) {
+					continue;
+				}
+				$att_id  = isset( $entry['id'] ) ? (int) $entry['id'] : 0;
+				$caption = isset( $entry['caption'] ) ? sanitize_text_field( (string) $entry['caption'] ) : '';
+				if ( $att_id > 0 ) {
+					$src_url   = wp_get_attachment_image_url( $att_id, 'large' );
+					$thumb_url = wp_get_attachment_image_url( $att_id, 'medium' );
+					if ( $src_url && ! isset( $seen_srcs[ $src_url ] ) ) {
+						$seen_srcs[ $src_url ] = true;
+						$photos[]              = array(
+							'id'      => 'wp-att-' . $att_id,
+							'src'     => $src_url,
+							'thumb'   => $thumb_url ?: $src_url,
+							'caption' => $caption ?: $p->post_title,
+						);
+					}
+				} elseif ( ! empty( $entry['src'] ) ) {
+					$clean_raw  = chang_sanitize_asset_or_url( (string) $entry['src'] );
+					$custom_src = chang_resolve_asset_url( $clean_raw );
+					if ( $custom_src && ! isset( $seen_srcs[ $custom_src ] ) ) {
+						$seen_srcs[ $custom_src ] = true;
+						$thumb_raw                = ! empty( $entry['thumb'] ) ? chang_sanitize_asset_or_url( (string) $entry['thumb'] ) : '';
+						$thumb_resolved           = $thumb_raw ? chang_resolve_asset_url( $thumb_raw ) : $custom_src;
+						$photos[]                 = array(
+							'id'      => 'wp-url-' . count( $photos ),
+							'src'     => $custom_src,
+							'thumb'   => $thumb_resolved,
+							'caption' => $caption ?: $p->post_title,
+						);
+					}
+				}
+			}
+		}
+
+		// Use real featured image as cover when set, otherwise fall back to first album photo
+		if ( ! $cover_large ) {
+			if ( ! empty( $photos ) ) {
+				$cover_large = $photos[0]['src'];
+				$cover_med   = $photos[0]['thumb'] ?? $cover_large;
+			} else {
+				$cover_large = chang_resolve_asset_url( 'images/event-piano-strings.webp' );
+				$cover_med   = chang_resolve_asset_url( 'images/event-piano-strings_480.webp' );
+			}
+		} elseif ( ! isset( $seen_srcs[ $cover_large ] ) ) {
+			// Ensure WordPress featured image is always the first slide if not already in album
+			array_unshift(
+				$photos,
+				array(
+					'id'      => 'wp-att-' . $thumb_id,
+					'src'     => $cover_large,
+					'thumb'   => $cover_med ?: $cover_large,
+					'caption' => $p->post_title,
+				)
+			);
+		}
+
+		if ( empty( $photos ) ) {
+			$photos[] = array(
+				'id'      => 'wp-cover-' . $p->ID,
+				'src'     => $cover_large,
+				'thumb'   => $cover_med ?: $cover_large,
+				'caption' => $p->post_title,
+			);
+		}
+
+		$branch = get_post_meta( $p->ID, '_chang_gallery_branch', true );
+		if ( ! in_array( $branch, array( 'khorramshahr', 'abadan', 'both' ), true ) ) {
+			$branch_terms = wp_get_post_terms( $p->ID, 'chang_branch', array( 'fields' => 'slugs' ) );
+			if ( ! is_wp_error( $branch_terms ) && count( $branch_terms ) >= 2 ) {
+				$branch = 'both';
+			} elseif ( ! is_wp_error( $branch_terms ) && in_array( 'abadan', $branch_terms, true ) ) {
+				$branch = 'abadan';
+			} else {
+				$loc_fallback = get_post_meta( $p->ID, '_chang_gallery_location', true );
+				if ( $loc_fallback && false !== strpos( $loc_fallback, 'آبادان' ) && false !== strpos( $loc_fallback, 'خرمشهر' ) ) {
+					$branch = 'both';
+				} elseif ( $loc_fallback && false !== strpos( $loc_fallback, 'آبادان' ) ) {
+					$branch = 'abadan';
+				} else {
+					$branch = 'khorramshahr';
+				}
+			}
+		}
+
+		$raw_desc = $p->post_excerpt ? $p->post_excerpt : wp_trim_words( wp_strip_all_tags( $p->post_content ), 34, '...' );
+
+		$items[] = array(
+			'id'          => 'wp-gal-' . $p->ID,
+			'title'       => $p->post_title,
+			'category'    => get_post_meta( $p->ID, '_chang_gallery_category', true ) ?: 'رسیتال فصلی',
+			'date'        => get_post_meta( $p->ID, '_chang_gallery_date', true ) ?: '۱۴۰۳',
+			'location'    => get_post_meta( $p->ID, '_chang_gallery_location', true ) ?: 'شعبه خرمشهر',
+			'branch'      => $branch,
+			'description' => $raw_desc,
+			'image'       => $cover_large,
+			'photos'      => $photos,
+			'isFeatured'  => '1' === get_post_meta( $p->ID, '_chang_gallery_featured', true ),
 		);
 	}
 	return $items;
 }
 
 /**
+ * Safely sanitize either a full URL or a relative theme asset path (images/foo.webp).
+ * Prevents esc_url_raw() from corrupting relative paths into "http://images/foo.webp".
+ */
+function chang_sanitize_asset_or_url( $raw ) {
+	$trimmed = trim( (string) $raw );
+	if ( '' === $trimmed ) {
+		return '';
+	}
+	if (
+		0 === strpos( $trimmed, 'http://' ) ||
+		0 === strpos( $trimmed, 'https://' )
+	) {
+		return esc_url_raw( $trimmed );
+	}
+	if ( 0 === strpos( $trimmed, '/wp-content/' ) ) {
+		return sanitize_text_field( $trimmed );
+	}
+	// Strip dangerous schemes or traversal from relative paths
+	$clean = preg_replace( '#^[a-zA-Z][a-zA-Z0-9+.-]*:#', '', $trimmed );
+	$clean = str_replace( array( '..', '\\' ), '', (string) $clean );
+	return ltrim( preg_replace( '#^\./#', '', $clean ), '/' );
+}
+
+/**
+ * Resolve theme-local asset paths (images / videos) reliably inside WordPress.
+ */
+function chang_resolve_asset_url( $path ) {
+	$trimmed = trim( (string) $path );
+	if ( '' === $trimmed ) {
+		return '';
+	}
+	if (
+		0 === strpos( $trimmed, 'http://' ) ||
+		0 === strpos( $trimmed, 'https://' ) ||
+		0 === strpos( $trimmed, 'data:' ) ||
+		0 === strpos( $trimmed, '/wp-content/' )
+	) {
+		return $trimmed;
+	}
+	$clean = ltrim( preg_replace( '#^\./#', '', $trimmed ), '/' );
+	if ( file_exists( CHANG_THEME_DIR . '/assets/' . $clean ) ) {
+		return CHANG_THEME_URI . '/assets/' . $clean;
+	}
+	return CHANG_THEME_URI . '/' . $clean;
+}
+
+/**
  * Build Complete Site Configuration Payload from WordPress Database & Customizer
  */
 function chang_get_full_site_payload() {
-	$kh_insta_id = get_theme_mod( 'chang_kh_instagram_id', 'chang.music.kh' );
-	$ab_insta_id = get_theme_mod( 'chang_ab_instagram_id', 'chang.music.abadan' );
+	$kh_insta_id = get_theme_mod( 'chang_kh_instagram_id', 'chang_khorramshahr' );
+	$ab_insta_id = get_theme_mod( 'chang_ab_instagram_id', 'chang_abadan' );
 	$phone       = get_theme_mod( 'chang_phone', '09359352738' );
 
-	$portal_nums  = array( 1 => '۰۱', 2 => '۰۲', 3 => '۰۳', 4 => '۰۴', 5 => '۰۵', 6 => '۰۶', 7 => '۰۷' );
-	$portal_ids   = array( 1 => 'courses', 2 => 'teachers', 3 => 'gateway', 4 => 'story', 5 => 'stats', 6 => 'events', 7 => 'contact' );
-	$portal_defs  = array(
+	$portal_nums = array( 1 => '۰۱', 2 => '۰۲', 3 => '۰۳', 4 => '۰۴', 5 => '۰۵', 6 => '۰۶', 7 => '۰۷' );
+	$portal_ids  = array( 1 => 'courses', 2 => 'teachers', 3 => 'gateway', 4 => 'story', 5 => 'stats', 6 => 'events', 7 => 'contact' );
+	$portal_defs = array(
 		1 => array( 'سازها و دوره‌های آموزشی', 'برنامه کلاسی مجزای شعبه خرمشهر و شعبه آبادان + استعلام شهریه', '۱۲ دپارتمان فعال در دو شعبه' ),
 		2 => array( 'اساتید و هیئت علمی', 'معرفی اساتید شعبه خرمشهر و شعبه آبادان، روزهای حضور و سوابق صحنه‌ای', '۲۵+ استاد برجسته دانشگاهی' ),
 		3 => array( 'پرداخت آنلاین شهریه', 'پرداخت شهریه ترم و واریز بیعانه تعیین سطح به تفکیک شعبه', 'پرداخت امن شاپرک' ),
 		4 => array( 'پیشینه، منشور و آمار چنگ', 'روایت ۱۹ سال فعالیت مستمر از ۱۳۸۵ تا امروز و استانداردهای آموزشی ما', 'تأسیس ۱۳۸۵ • خرمشهر و آبادان' ),
 		5 => array( 'شاخص‌ها و آمار رسمی', 'کارنامه آموزشی و دست‌آوردهای هنرجویان در دو شعبه', 'کارنامه رسمی' ),
-		6 => array( 'کنسرت‌ها و گالری اجراها', 'تقویم رسیتال‌های فصلی، ویدیوی صحنه و آرشیو تصویری اجرای هنرجویان', 'بیش از ۴۵ رسیتال رسمی' ),
+		6 => array( 'کنسرت‌ها و گالری اجراها', 'آرشیو رسیتال‌های فصلی، ویدیوی صحنه و آلبوم‌های تصویری', 'بیش از ۴۵ رسیتال رسمی' ),
 		7 => array( 'ثبت‌نام، تعیین سطح و آدرس شعب', 'رزرو آنلاین جلسه معارفه، آدرس شعب خرمشهر و آبادان و تماس مستقیم', 'پاسخگویی همه‌روزه ۱۶ تا ۲۱' ),
 	);
 	$portal_cards = array();
@@ -395,6 +584,21 @@ function chang_get_full_site_payload() {
 			'subtitle' => get_theme_mod( "chang_portal_{$i}_subtitle", $portal_defs[ $i ][1] ),
 			'meta'     => get_theme_mod( "chang_portal_{$i}_meta", $portal_defs[ $i ][2] ),
 			'badge'    => get_theme_mod( "chang_portal_{$i}_meta", $portal_defs[ $i ][2] ),
+		);
+	}
+
+	$proof_defs = array(
+		1 => array( '۱۹ سال', 'سابقه درخشان آموزشی (از ۱۳۸۵)', 'نزدیک به دو دهه فعالیت مستمر و رسمی در تربیت نسل‌های پیاپی نوازندگان خرمشهر و آبادان.' ),
+		2 => array( '۲ شعبه', 'حضور فعال در خرمشهر و آبادان', 'دسترسی آسان هنرجویان هر دو شهر به پلاتوهای آکوستیک، سازهای استاندارد و کادر آموزشی مجزا.' ),
+		3 => array( '+۱۲۰۰', 'هنرجوی فعال و فارغ‌التحصیل صحنه', 'برگزاری منظم رسیتال‌های فصلی برای تجربه واقعی صحنه و دریافت گواهی پایان دوره.' ),
+	);
+	$proof_stats = array();
+	for ( $i = 1; $i <= 3; $i++ ) {
+		$proof_stats[] = array(
+			'id'    => "ps-{$i}",
+			'num'   => get_theme_mod( "chang_proof_{$i}_num", $proof_defs[ $i ][0] ),
+			'title' => get_theme_mod( "chang_proof_{$i}_title", $proof_defs[ $i ][1] ),
+			'desc'  => get_theme_mod( "chang_proof_{$i}_desc", $proof_defs[ $i ][2] ),
 		);
 	}
 
@@ -411,6 +615,22 @@ function chang_get_full_site_payload() {
 			'year'  => get_theme_mod( "chang_tl_{$i}_year", $tl_defs[ $i ][0] ),
 			'title' => get_theme_mod( "chang_tl_{$i}_title", $tl_defs[ $i ][1] ),
 			'desc'  => get_theme_mod( "chang_tl_{$i}_desc", $tl_defs[ $i ][2] ),
+		);
+	}
+
+	$pil_defs = array(
+		1 => array( '۰۱', 'سیلابس آموزشی مکتوب و کارنامه ترمی', 'مسیر شفاف از جلسه اول تا اجرای صحنه', 'هر هنرجو در هر دو شعبه خرمشهر و آبادان دارای دفترچه سیلابس مشخص، اهداف ۱۰ جلسه‌ای و ارزیابی پایان ترم توسط شورای هنری است.' ),
+		2 => array( '۰۲', 'کادر اساتید مجزا و تخصصی در هر شعبه', 'گزینش علمی و اخلاقی مدرسان', 'تمامی اساتید شعب خرمشهر و آبادان دارای تحصیلات دانشگاهی موسیقی یا سابقه برجسته صحنه‌ای هستند.' ),
+		3 => array( '۰۳', 'رسیتال‌های فصلی و تقویت اعتمادبه‌نفس', 'موسیقی برای شنیده شدن روی صحنه است', 'هنرجویان چنگ در پایان هر فصل، در رسیتال‌های رسمی آموزشگاه روی سن می‌روند.' ),
+	);
+	$pillars = array();
+	for ( $i = 1; $i <= 3; $i++ ) {
+		$pillars[] = array(
+			'id'          => "pil-{$i}",
+			'num'         => get_theme_mod( "chang_pil_{$i}_num", $pil_defs[ $i ][0] ),
+			'title'       => get_theme_mod( "chang_pil_{$i}_title", $pil_defs[ $i ][1] ),
+			'subtitle'    => get_theme_mod( "chang_pil_{$i}_subtitle", $pil_defs[ $i ][2] ),
+			'description' => get_theme_mod( "chang_pil_{$i}_desc", $pil_defs[ $i ][3] ),
 		);
 	}
 
@@ -436,7 +656,7 @@ function chang_get_full_site_payload() {
 		'slogan'       => get_theme_mod( 'chang_slogan', 'با مجوز رسمی درجه یک وزارت فرهنگ و ارشاد اسلامی' ),
 		'phone'        => $phone,
 		'phoneDisplay' => get_theme_mod( 'chang_phone_display', '۰۹۳۵-۹۳۵-۲۷۳۸' ),
-		'workingHours' => get_theme_mod( 'chang_working_hours', 'شنبه تا پنج‌شنبه: ۱۶:۰۰ الی ۲۱:۳۰' ),
+		'workingHours' => get_theme_mod( 'chang_working_hours', 'شنبه تا پنج‌شنبه: ۹:۰۰ تا ۱۳:۰۰ و ۱۶:۰۰ تا ۲۱:۰۰' ),
 		'pricing'      => array(
 			'placementDeposit' => (int) get_theme_mod( 'chang_placement_deposit', 150000 ),
 			'regularTuition'   => (int) get_theme_mod( 'chang_regular_tuition', 2450000 ),
@@ -445,38 +665,43 @@ function chang_get_full_site_payload() {
 			'khorramshahr' => array(
 				'name'        => get_theme_mod( 'chang_kh_name', 'شعبه خرمشهر' ),
 				'isMain'      => true,
-				'address'     => get_theme_mod( 'chang_kh_address', 'میدان فرمانداری، مجتمع خلیج فارس' ),
-				'city'        => 'خرمشهر',
-				'province'    => 'خوزستان',
-				'instagram'   => 'https://www.instagram.com/' . $kh_insta_id,
-				'instagramId' => $kh_insta_id,
+				'address'     => get_theme_mod( 'chang_kh_address', 'میدان فرمانداری - مجتمع فرهنگی هنری خلیج فارس' ),
+				'city'        => get_theme_mod( 'chang_kh_city', 'خرمشهر' ),
+				'province'    => get_theme_mod( 'chang_kh_province', 'خوزستان' ),
+				'phone'       => get_theme_mod( 'chang_kh_phone', $phone ),
+				'managerName' => get_theme_mod( 'chang_kh_manager', '' ),
+				'instagram'   => 'https://www.instagram.com/' . ltrim( $kh_insta_id, '@' ),
+				'instagramId' => ltrim( $kh_insta_id, '@' ),
 			),
 			'abadan'       => array(
 				'name'        => get_theme_mod( 'chang_ab_name', 'شعبه آبادان' ),
 				'isMain'      => false,
 				'address'     => get_theme_mod( 'chang_ab_address', 'سه‌راه شاملو، نبش زمین چمن' ),
-				'city'        => 'آبادان',
-				'province'    => 'خوزستان',
-				'instagram'   => 'https://www.instagram.com/' . $ab_insta_id,
-				'instagramId' => $ab_insta_id,
+				'city'        => get_theme_mod( 'chang_ab_city', 'آبادان' ),
+				'province'    => get_theme_mod( 'chang_ab_province', 'خوزستان' ),
+				'phone'       => get_theme_mod( 'chang_ab_phone', $phone ),
+				'managerName' => get_theme_mod( 'chang_ab_manager', '' ),
+				'instagram'   => 'https://www.instagram.com/' . ltrim( $ab_insta_id, '@' ),
+				'instagramId' => ltrim( $ab_insta_id, '@' ),
 			),
 		),
 		'socialLinks'  => array(
-			'instagramKhorramshahr' => 'https://www.instagram.com/' . $kh_insta_id,
-			'instagramAbadan'       => 'https://www.instagram.com/' . $ab_insta_id,
-			'eitaa'                 => get_theme_mod( 'chang_eitaa_url', 'https://eitaa.com/chang_music' ),
-			'eitaaId'               => get_theme_mod( 'chang_eitaa_id', 'chang_music' ),
+			'instagramKhorramshahr' => 'https://www.instagram.com/' . ltrim( $kh_insta_id, '@' ),
+			'instagramAbadan'       => 'https://www.instagram.com/' . ltrim( $ab_insta_id, '@' ),
+			'eitaa'                 => get_theme_mod( 'chang_eitaa_url', 'https://eitaa.com/Changabadan' ),
+			'eitaaId'               => get_theme_mod( 'chang_eitaa_id', '@Changabadan' ),
 			'whatsapp'              => 'https://wa.me/' . preg_replace( '/^0/', '98', $phone ),
 		),
+		'proofStats'   => $proof_stats,
 		'courses'      => chang_get_courses_from_wp(),
 		'teachers'     => chang_get_teachers_from_wp(),
 		'heroCMS'      => array(
 			'topBadge'          => get_theme_mod( 'chang_hero_top_badge', 'تأسیس ۱۳۸۵ • خرمشهر و آبادان • با مجوز رسمی درجه یک وزارت فرهنگ و ارشاد اسلامی' ),
 			'mainTitle'         => get_theme_mod( 'chang_hero_main_title', 'آموزشگاه موسیقی چنگ' ),
-			'subTitle'          => 'نوزده سال اصالت در آموزش آکادمیک موسیقی در دو شعبه خرمشهر و آبادان',
+			'subTitle'          => get_theme_mod( 'chang_hero_subtitle', 'نوزده سال اصالت در آموزش آکادمیک موسیقی در دو شعبه خرمشهر و آبادان' ),
 			'primaryCtaText'    => get_theme_mod( 'chang_hero_primary_cta', 'رزرو جلسه مشاوره و تعیین سطح' ),
 			'secondaryCtaText'  => get_theme_mod( 'chang_hero_secondary_cta', 'مشاهده سازها به تفکیک شعبه' ),
-			'portalSectionLabel'=> 'پورتال دسترسی سریع به بخش‌های آکادمی',
+			'portalSectionLabel'=> get_theme_mod( 'chang_hero_portal_label', 'پورتال دسترسی سریع به بخش‌های آکادمی' ),
 			'portalCards'       => $portal_cards,
 		),
 		'coursesCMS'   => array(
@@ -484,8 +709,8 @@ function chang_get_full_site_payload() {
 			'titleLine1'           => get_theme_mod( 'chang_courses_title_1', 'سازها و دوره‌های' ),
 			'titleAccent'          => get_theme_mod( 'chang_courses_title_2', 'آموزشی به تفکیک شعبه' ),
 			'description'          => get_theme_mod( 'chang_courses_desc', 'با توجه به تفاوت برنامه کلاسی و کادر اساتید در دو شعبه، لطفاً ابتدا شعبه مورد نظر خود (خرمشهر یا آبادان) را انتخاب نمایید.' ),
-			'khorramshahrTabLabel' => 'شعبه خرمشهر',
-			'abadanTabLabel'       => 'شعبه آبادان',
+			'khorramshahrTabLabel' => get_theme_mod( 'chang_courses_kh_tab', 'شعبه خرمشهر (مرکزی)' ),
+			'abadanTabLabel'       => get_theme_mod( 'chang_courses_ab_tab', 'شعبه آبادان (امیری)' ),
 			'khorramshahrBio'      => get_theme_mod( 'chang_courses_kh_bio', 'شعبه مرکزی خرمشهر مجهز به پلاتوی گروه‌نوازی، دپارتمان جامع سازهای ایرانی، پیانو، ویولن و موسیقی کودک (اُرف) است.' ),
 			'abadanBio'            => get_theme_mod( 'chang_courses_ab_bio', 'شعبه آبادان قطب تخصصی گیتار (کلاسیک، فلامنکو و پاپ)، پیانو، ویولن، سازهای کوبه‌ای، عود و موسیقی کودک است.' ),
 		),
@@ -494,81 +719,113 @@ function chang_get_full_site_payload() {
 			'titleLine1'           => get_theme_mod( 'chang_teachers_title_1', 'اساتید برجسته به' ),
 			'titleAccent'          => get_theme_mod( 'chang_teachers_title_2', 'تفکیک شعبه خرمشهر و آبادان' ),
 			'description'          => get_theme_mod( 'chang_teachers_desc', 'اساتید آموزشگاه موسیقی چنگ در دو شعبه خرمشهر و آبادان از میان فارغ‌التحصیلان دانشگاه‌های هنر و نوازندگان صاحب‌سبک صحنه برگزیده شده‌اند.' ),
-			'khorramshahrTabLabel' => 'شعبه خرمشهر',
-			'abadanTabLabel'       => 'شعبه آبادان',
+			'khorramshahrTabLabel' => get_theme_mod( 'chang_teachers_kh_tab', 'اساتید شعبه خرمشهر' ),
+			'abadanTabLabel'       => get_theme_mod( 'chang_teachers_ab_tab', 'اساتید شعبه آبادان' ),
 			'khorramshahrNote'     => get_theme_mod( 'chang_teachers_kh_note', 'اساتید مستقر در شعبه مرکزی خرمشهر — امکان رزرو جلسه تعیین سطح حضوری در روزهای اعلام‌شده.' ),
 			'abadanNote'           => get_theme_mod( 'chang_teachers_ab_note', 'اساتید مستقر در شعبه آبادان — امکان رزرو جلسه تعیین سطح حضوری در روزهای اعلام‌شده.' ),
-			'ctaBannerTitle'       => 'تعیین سطح و مشاوره انتخاب استاد',
-			'ctaBannerDesc'        => 'هماهنگی جلسه معارفه در شعبه خرمشهر یا آبادان.',
+			'ctaBannerTitle'       => get_theme_mod( 'chang_teachers_cta_title', 'تعیین سطح و مشاوره انتخاب استاد در شعبه دلخواه شما' ),
+			'ctaBannerDesc'        => get_theme_mod( 'chang_teachers_cta_desc', 'پیش از ثبت‌نام قطعی، یک جلسه معارفه و ارزیابی با استاد مربوطه در شعبه خرمشهر یا آبادان برای شما هماهنگ می‌شود.' ),
 		),
 		'storyCMS'     => array(
-			'eyebrow'          => get_theme_mod( 'chang_story_eyebrow', 'روایت نوزده سال اصالت (۱۳۸۵ – ۱۴۰۴)' ),
-			'titleLine1'       => get_theme_mod( 'chang_story_title_1', 'میراث شنیداری' ),
-			'titleAccent'      => get_theme_mod( 'chang_story_title_2', 'خرمشهر و آبادان' ),
-			'leadParagraph'    => get_theme_mod( 'chang_story_lead', 'آموزشگاه موسیقی چنگ در سال ۱۳۸۵ در خرمشهر بنیان نهاده شد.' ),
-			'secondParagraph'  => get_theme_mod( 'chang_story_second', 'با استقبال گسترده خانواده‌ها، شعبه تخصصی آبادان نیز راه‌اندازی گردید.' ),
-			'mainImage'        => get_theme_mod( 'chang_story_main_image', '/images/about-main.jpg' ),
-			'imageCaptionTitle'=> 'پلاتوی مرکزی و کلاس‌های آکوستیک آموزشگاه موسیقی چنگ',
-			'imageCaptionSub'  => 'فضای تمرین، همنوازی و آماده‌سازی صحنه · شعب خرمشهر و آبادان',
-			'timelineEyebrow'  => 'خط زمانی و نقاط عطف',
-			'timelineTitle'    => 'تعهد به استاندارد و اخلاق آموزش',
-			'timelineSubtitle' => 'در چنگ، هر هنرجو فارغ از سن و پیش‌زمینه، یک برنامه اختصاصی گام‌به‌گام دریافت می‌کند.',
-			'timeline'         => $timeline,
+			'eyebrow'           => get_theme_mod( 'chang_story_eyebrow', 'روایت نوزده سال اصالت (۱۳۸۵ – ۱۴۰۴)' ),
+			'titleLine1'        => get_theme_mod( 'chang_story_title_1', 'میراث شنیداری' ),
+			'titleAccent'       => get_theme_mod( 'chang_story_title_2', 'خرمشهر و آبادان' ),
+			'leadParagraph'     => get_theme_mod( 'chang_story_lead', 'آموزشگاه موسیقی چنگ در سال ۱۳۸۵ در خرمشهر بنیان نهاده شد.' ),
+			'secondParagraph'   => get_theme_mod( 'chang_story_second', 'با استقبال گسترده خانواده‌ها، شعبه تخصصی آبادان نیز راه‌اندازی گردید.' ),
+			'mainImage'         => chang_resolve_asset_url( get_theme_mod( 'chang_story_main_image', '' ) ?: 'images/story-archive-hall.webp' ),
+			'imageCaptionTitle' => get_theme_mod( 'chang_story_caption_title', 'بازسازی تصویری پلاتوی مرکزی، پیانو دیواری و سازهای ایرانی' ),
+			'imageCaptionSub'   => get_theme_mod( 'chang_story_caption_sub', 'نشست تمرین همنوازی استاد و هنرجویان در تالار آکوستیک آموزشگاه موسیقی چنگ' ),
+			'plate2Image'       => chang_resolve_asset_url( get_theme_mod( 'chang_story_plate2_image', '' ) ?: 'images/story-archive-manuscript.webp' ),
+			'plate2Caption'     => get_theme_mod( 'chang_story_plate2_caption', 'دست‌نویس نت، مترونوم برنجی و مضراب چوبی' ),
+			'plate3Image'       => chang_resolve_asset_url( get_theme_mod( 'chang_story_plate3_image', '' ) ?: 'images/story-archive-ensemble.webp' ),
+			'pullQuote'         => get_theme_mod( 'chang_story_pull_quote', 'موسیقی در چنگ تنها نواختن نت نیست؛ تربیت گوش، صبر و حافظه فرهنگی یک نسل است.' ),
+			'pullQuoteAuthor'   => get_theme_mod( 'chang_story_pull_quote_author', 'منش آموزشی آکادمی چنگ از نخستین روز تأسیس' ),
+			'eraStart'          => get_theme_mod( 'chang_story_era_start', '۱۳۸۵' ),
+			'eraEnd'            => get_theme_mod( 'chang_story_era_end', '۱۴۰۴' ),
+			'eraCaption'        => get_theme_mod( 'chang_story_era_caption', 'گاه‌شمار رسمی آموزش موسیقی · خرمشهر و آبادان' ),
+			'commitmentTitle'   => get_theme_mod( 'chang_story_commitment_title', 'تعهد مستمر به اصالت آموزش' ),
+			'timelineEyebrow'   => get_theme_mod( 'chang_story_tl_eyebrow', 'خط زمانی و نقاط عطف' ),
+			'timelineTitle'     => get_theme_mod( 'chang_story_tl_title', 'مسیر تکامل آکادمی چنگ' ),
+			'timelineSubtitle'  => get_theme_mod( 'chang_story_tl_subtitle', 'از نخستین کلاس‌های خرمشهر تا شکل‌گیری دو شعبه تخصصی در خرمشهر و آبادان' ),
+			'timeline'          => $timeline,
 		),
 		'manifestoCMS' => array(
-			'eyebrow'    => 'منشور آموزشی و فلسفه پداگوژی',
-			'titleLine1' => 'چرا چنگ انتخاب اول',
-			'titleAccent'=> 'خانواده‌ها و هنرمندان است؟',
-			'leadQuote'  => get_theme_mod( 'chang_manifesto_quote', 'ما معتقدیم یادگیری موسیقی زمانی به ثمر می‌نشیند که سه ضلع «استاد صاحب‌سبک»، «سیلابس مدون ترمی» و «تجربه واقعی اجرای روی صحنه» در کنار هم قرار گیرند.' ),
-			'image'      => 'images/event-piano-strings.webp',
-			'imageBadgeYear' => 'EST. 2006',
-			'imageCaption'   => 'آموزش تک‌به‌تک همراه با کارگاه‌های گروه‌نوازی',
-			'pillars'    => array(),
+			'eyebrow'        => get_theme_mod( 'chang_manifesto_eyebrow', 'منشور آموزشی و فلسفه پداگوژی' ),
+			'titleLine1'     => get_theme_mod( 'chang_manifesto_title_1', 'چرا چنگ انتخاب اول' ),
+			'titleAccent'    => get_theme_mod( 'chang_manifesto_title_2', 'خانواده‌ها و هنرمندان است؟' ),
+			'leadQuote'      => get_theme_mod( 'chang_manifesto_quote', 'ما معتقدیم یادگیری موسیقی زمانی به ثمر می‌نشیند که سه ضلع «استاد صاحب‌سبک»، «سیلابس مدون ترمی» و «تجربه واقعی اجرای روی صحنه» در کنار هم قرار گیرند.' ),
+			'image'          => chang_resolve_asset_url( get_theme_mod( 'chang_manifesto_image', '' ) ?: 'images/event-piano-strings.webp' ),
+			'imageBadgeYear' => get_theme_mod( 'chang_manifesto_badge_year', 'EST. 2006 • CHANG ACADEMY' ),
+			'imageCaption'   => get_theme_mod( 'chang_manifesto_image_caption', 'آموزش تک‌به‌تک (خصوصی) همراه با کارگاه‌های مستمر گروه‌نوازی' ),
+			'pillars'        => $pillars,
 		),
 		'statsCMS'     => array(
-			'eyebrow'  => 'کارنامه رسمی در یک نگاه',
-			'title'    => 'آمار و شاخص‌های آکادمی موسیقی چنگ',
-			'subtitle' => 'اعدادی که حاصل ۱۹ سال اعتماد مستمر خانواده‌های خرمشهر و آبادان به کیفیت آموزشی چنگ است.',
-			'items'    => $stat_items,
+			'eyebrow'       => get_theme_mod( 'chang_stats_eyebrow', 'کارنامه رسمی در یک نگاه' ),
+			'title'         => get_theme_mod( 'chang_stats_title', 'آمار و شاخص‌های آکادمی موسیقی چنگ' ),
+			'subtitle'      => get_theme_mod( 'chang_stats_subtitle', 'اعدادی که حاصل ۱۹ سال اعتماد مستمر خانواده‌های خرمشهر و آبادان به کیفیت آموزشی چنگ است.' ),
+			'itemNote'      => get_theme_mod( 'chang_stats_item_note', 'ثبت‌شده در کارنامه آموزشی چنگ' ),
+			'colophonRight' => get_theme_mod( 'chang_stats_colophon_right', 'گزارش عملکرد مستند شعب خرمشهر و آبادان · بازبینی سالانه تا ۱۴۰۴' ),
+			'colophonLeft'  => get_theme_mod( 'chang_stats_colophon_left', 'مجوز رسمی وزارت فرهنگ و ارشاد اسلامی' ),
+			'items'         => $stat_items,
 		),
-		'eventsCMS'    => array(
-			'eyebrow'             => 'تقویم اجراها و آرشیو تصویری',
-			'titleLine1'          => 'کنسرت‌ها، رسیتال‌ها و',
-			'titleAccent'         => 'گالری صحنه چنگ',
-			'description'         => 'در آموزشگاه موسیقی چنگ، کلاس درس تنها نیمی از مسیر است؛ نیمه دیگر، درخشش هنرجویان بر روی صحنه‌ی کنسرت‌های فصلی خرمشهر و آبادان است.',
-			'featuredBadge1'      => 'رویداد پیش‌رو • هر دو شعبه',
-			'featuredBadge2'      => 'ظرفیت محدود سالن',
-			'featuredTitle'       => get_theme_mod( 'chang_ev_featured_title', 'رسیتال بزرگ فصلی هنرجویان شعبه خرمشهر و آبادان' ),
-			'featuredDescription' => get_theme_mod( 'chang_ev_featured_desc', 'شبی به‌یادماندنی با اجرای تکنوازی و گروه‌نوازی منتخبی از هنرجویان پیانو، ویولن، گیتار، تار، سنتور و ارکستر کودکان اُرف.' ),
-			'featuredDate'        => get_theme_mod( 'chang_ev_featured_date', 'پنج‌شنبه ۲۵ اسفند ۱۴۰۳ | ساعت ۱۸:۳۰' ),
-			'featuredLocation'    => get_theme_mod( 'chang_ev_featured_loc', 'سالن اصلی آمفی‌تئاتر خرمشهر' ),
-			'featuredImage'       => get_theme_mod( 'chang_ev_featured_img', '/images/event-concert.jpg' ),
-			'videoBadge'          => 'ویدیوی رسمی اجراهای صحنه‌ای',
-			'videoTitle'          => get_theme_mod( 'chang_ev_video_title', 'طنین چنگ؛ گزیده‌ای از رسیتال سالانه ارکستر و تکنوازان' ),
-			'videoSubtitle'       => get_theme_mod( 'chang_ev_video_sub', 'کیفیت صدابرداری زنده از اجرای هنرجویان دوره‌های متوسطه و عالی بر روی صحنه' ),
-			'videoDuration'       => '۰۴:۱۸ دقیقه',
-			'videoEmbedUrl'       => '',
-			'videoPosterImage'    => 'images/event-piano-strings.webp',
-			'galleryEyebrow'      => 'قاب‌های ماندگار از دو شعبه',
-			'galleryTitle'        => 'آلبوم تصویری اجراها و کارگاه‌ها',
-			'gallerySubtitle'     => 'برای مشاهده تصویر در ابعاد بزرگ‌تر روی عکس کلیک کنید.',
-			'galleryItems'        => chang_get_gallery_from_wp(),
-		),
+		'eventsCMS'    => ( function () {
+			$gallery_items = chang_get_gallery_from_wp();
+			$featured_post = null;
+			foreach ( $gallery_items as $item ) {
+				if ( ! empty( $item['isFeatured'] ) ) {
+					$featured_post = $item;
+					break;
+				}
+			}
+			$poster_mod = get_theme_mod( 'chang_ev_video_poster', '' );
+			$feat_img   = $featured_post ? $featured_post['image'] : ( get_theme_mod( 'chang_ev_featured_img', '' ) ?: 'IMG_0549_1600.webp' );
+			return array(
+				'eyebrow'             => get_theme_mod( 'chang_ev_eyebrow', 'تقویم اجراها و آرشیو تصویری' ),
+				'titleLine1'          => get_theme_mod( 'chang_ev_title_1', 'کنسرت‌ها، رسیتال‌ها و' ),
+				'titleAccent'         => get_theme_mod( 'chang_ev_title_2', 'گالری صحنه چنگ' ),
+				'description'         => get_theme_mod( 'chang_ev_desc', 'در آموزشگاه موسیقی چنگ، کلاس درس تنها نیمی از مسیر است؛ نیمه دیگر، درخشش هنرجویان بر روی صحنه‌ی کنسرت‌های فصلی خرمشهر و آبادان است.' ),
+				'featuredBadge1'      => $featured_post ? ( $featured_post['category'] ?: 'رویداد ویژه' ) : get_theme_mod( 'chang_ev_featured_badge_1', 'رویداد پیش‌رو • هر دو شعبه' ),
+				'featuredBadge2'      => $featured_post && ! empty( $featured_post['photos'] ) ? count( $featured_post['photos'] ) . ' تصویر در آلبوم' : get_theme_mod( 'chang_ev_featured_badge_2', 'ظرفیت محدود سالن' ),
+				'featuredTitle'       => $featured_post ? $featured_post['title'] : get_theme_mod( 'chang_ev_featured_title', 'رسیتال بزرگ فصلی هنرجویان شعبه خرمشهر و آبادان' ),
+				'featuredDescription' => $featured_post && ! empty( $featured_post['description'] ) ? $featured_post['description'] : get_theme_mod( 'chang_ev_featured_desc', 'شبی به‌یادماندنی با اجرای تکنوازی و گروه‌نوازی منتخبی از هنرجویان پیانو، ویولن، گیتار، تار، سنتور و ارکستر کودکان اُرف.' ),
+				'featuredDate'        => $featured_post ? $featured_post['date'] : get_theme_mod( 'chang_ev_featured_date', 'پنج‌شنبه ۲۵ اسفند ۱۴۰۳ | ساعت ۱۸:۳۰' ),
+				'featuredLocation'    => $featured_post ? $featured_post['location'] : get_theme_mod( 'chang_ev_featured_loc', 'سالن اصلی آمفی‌تئاتر خرمشهر' ),
+				'featuredImage'       => chang_resolve_asset_url( $feat_img ),
+				'videoBadge'          => get_theme_mod( 'chang_ev_video_badge', 'ویدیوی رسمی اجراهای صحنه‌ای' ),
+				'videoTitle'          => get_theme_mod( 'chang_ev_video_title', 'طنین چنگ؛ گزیده‌ای از رسیتال سالانه ارکستر و تکنوازان' ),
+				'videoSubtitle'       => get_theme_mod( 'chang_ev_video_sub', 'کیفیت صدابرداری زنده از اجرای هنرجویان دوره‌های متوسطه و عالی بر روی صحنه' ),
+				'videoDuration'       => get_theme_mod( 'chang_ev_video_duration', '۰۴:۱۸ دقیقه' ),
+				'videoEmbedUrl'       => get_theme_mod( 'chang_ev_video_url', '' ),
+				'videoPosterImage'    => chang_resolve_asset_url( $poster_mod ?: 'IMG_0549_1100.webp' ),
+				'galleryEyebrow'      => get_theme_mod( 'chang_ev_gallery_eyebrow', 'قاب‌های ماندگار از دو شعبه' ),
+				'galleryTitle'        => get_theme_mod( 'chang_ev_gallery_title', 'آلبوم تصویری اجراها و کارگاه‌ها' ),
+				'gallerySubtitle'     => get_theme_mod( 'chang_ev_gallery_subtitle', 'عکس‌های هر کنسرت را مستقیم ورق بزنید یا برای نمای کامل روی آن بزنید.' ),
+				'galleryItems'        => $gallery_items,
+			);
+		} )(),
 		'contactCMS'   => array(
-			'eyebrow'          => 'پذیرش هنرجو در دو شعبه خرمشهر و آبادان',
+			'eyebrow'          => get_theme_mod( 'chang_contact_eyebrow', 'پذیرش هنرجو در دو شعبه خرمشهر و آبادان' ),
 			'titleLine1'       => get_theme_mod( 'chang_contact_title_1', 'رزرو جلسه مشاوره،' ),
 			'titleAccent'      => get_theme_mod( 'chang_contact_title_2', 'تعیین سطح و ارتباط با شعب' ),
-			'description'      => get_theme_mod( 'chang_contact_desc', 'فرم زیر را در کمتر از یک دقیقه تکمیل کنید تا کارشناسان آموزشگاه چنگ برای هماهنگی روز و ساعت جلسه معارفه حضوری با شما تماس بگیرند.' ),
-			'workingHoursText' => get_theme_mod( 'chang_working_hours', 'شنبه تا پنج‌شنبه: ۱۶:۰۰ الی ۲۱:۳۰' ),
-			'formStep1Title'   => 'گام اول: انتخاب ساز، شعبه و رده سنی هنرجو',
-			'formStep2Title'   => 'گام دوم: ثبت نام و شماره تماس جهت هماهنگی تایم حضوری',
+			'description'      => get_theme_mod( 'chang_contact_desc', 'فرم زیر را در کمتر از یک دقیقه تکمیل کنید تا کارشناسان آموزشگاه چنگ با شما تماس بگیرند.' ),
+			'workingHoursText' => get_theme_mod( 'chang_working_hours', 'شنبه تا پنج‌شنبه: ۹:۰۰ تا ۱۳:۰۰ و ۱۶:۰۰ تا ۲۱:۰۰' ),
+			'formStep1Title'   => get_theme_mod( 'chang_contact_step_1', 'گام اول: انتخاب ساز، شعبه و رده سنی هنرجو' ),
+			'formStep2Title'   => get_theme_mod( 'chang_contact_step_2', 'گام دوم: ثبت نام و شماره تماس جهت هماهنگی تایم حضوری' ),
+		),
+		'paymentCMS'   => array(
+			'eyebrow'       => get_theme_mod( 'chang_gw_eyebrow', 'پرداخت آنلاین رسمی · دو شعبه آبادان و خرمشهر' ),
+			'titleLine1'    => get_theme_mod( 'chang_gw_title_1', 'پرداخت آنلاین' ),
+			'titleAccent'   => get_theme_mod( 'chang_gw_title_2', 'شهریه و رزرو' ),
+			'description'   => get_theme_mod( 'chang_gw_desc', 'ابتدا شعبه خود را انتخاب کنید، سپس می‌توانید شهریه ترم دوره‌های همان شعبه یا بیعانه رزرو جلسه تعیین سطح را به‌صورت آنلاین پرداخت نمایید.' ),
+			'placementDesc' => get_theme_mod( 'chang_gw_placement_desc', 'مبلغ بیعانه تعیین سطح پس از ثبت‌نام قطعی به‌طور کامل از شهریه ترم اول شما کسر می‌شود. ساز یا دوره مدنظرتان را انتخاب کنید و مبلغ را آنلاین پرداخت کنید.' ),
 		),
 		'footerCMS'    => array(
 			'slogan'               => get_theme_mod( 'chang_footer_slogan', 'نوزده سال اصالت، تخصص و عشق به موسیقی در خرمشهر و آبادان' ),
-			'aboutText'            => get_theme_mod( 'chang_footer_about', 'آموزشگاه موسیقی چنگ با مجوز رسمی وزارت فرهنگ و ارشاد اسلامی، از سال ۱۳۸۵ با دو شعبه تخصصی در خرمشهر و آبادان، مرجع آموزش آکادمیک سازهای ایرانی، کلاسیک، جهانی و موسیقی کودک (اُرف) است.' ),
+			'aboutText'            => get_theme_mod( 'chang_footer_about', 'آموزشگاه موسیقی چنگ با مجوز رسمی وزارت فرهنگ و ارشاد اسلامی، از سال ۱۳۸۵ با دو شعبه تخصصی در خرمشهر و آبادان فعالیت می‌کند.' ),
 			'copyrightText'        => get_theme_mod( 'chang_footer_copyright', 'تمامی حقوق مادی و معنوی این وب‌سایت متعلق به آموزشگاه موسیقی چنگ (خرمشهر و آبادان) می‌باشد.' ),
 			'licenseBadgeTitle'    => get_theme_mod( 'chang_footer_license_title', 'دارای مجوز رسمی درجه یک آموزشگاه‌های آزاد هنری' ),
 			'licenseBadgeSubtitle' => get_theme_mod( 'chang_footer_license_sub', 'تأسیس ۱۳۸۵ • تحت نظارت وزارت فرهنگ و ارشاد اسلامی استان خوزستان' ),
+			'locationSummary'      => get_theme_mod( 'chang_footer_location_summary', 'خرمشهر و آبادان، خوزستان' ),
 		),
 	);
 }
@@ -579,24 +836,39 @@ function chang_get_full_site_payload() {
 function chang_enqueue_assets() {
 	wp_enqueue_style( 'chang-theme-style', get_stylesheet_uri(), array(), CHANG_THEME_VERSION );
 
-	// Inject CHANG_WP_DATA into <head> so React app has zero-latency access to all WordPress data
-	$payload_json  = wp_json_encode( chang_get_full_site_payload() );
-	$rest_config   = esc_url_raw( rest_url( 'chang/v1/config' ) );
-	$rest_leads    = esc_url_raw( rest_url( 'chang/v1/leads' ) );
-	$rest_branches = esc_url_raw( rest_url( 'chang/v1/branches' ) );
-	$rest_courses  = esc_url_raw( rest_url( 'chang/v1/courses' ) );
-	$rest_teachers = esc_url_raw( rest_url( 'chang/v1/teachers' ) );
+	// Inject complete WordPress bridge globals into <head>
+	$payload_json   = wp_json_encode( chang_get_full_site_payload(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+	$rest_config    = esc_url_raw( rest_url( 'chang/v1/config' ) );
+	$rest_leads     = esc_url_raw( rest_url( 'chang/v1/leads' ) );
+	$rest_branches  = esc_url_raw( rest_url( 'chang/v1/branches' ) );
+	$rest_courses   = esc_url_raw( rest_url( 'chang/v1/courses' ) );
+	$rest_teachers  = esc_url_raw( rest_url( 'chang/v1/teachers' ) );
+	$rest_gallery   = esc_url_raw( rest_url( 'chang/v1/gallery' ) );
+	$theme_uri      = esc_url_raw( CHANG_THEME_URI );
+	$assets_uri     = esc_url_raw( CHANG_THEME_URI . '/assets' );
+	$admin_url      = esc_url_raw( admin_url() );
+	$customize_url  = esc_url_raw( admin_url( 'customize.php' ) );
+	$is_wp_admin    = current_user_can( 'manage_options' ) ? 'true' : 'false';
+	$wp_nonce       = wp_create_nonce( 'wp_rest' );
 
 	wp_register_script( 'chang-wp-bridge', '', array(), CHANG_THEME_VERSION, false );
 	wp_enqueue_script( 'chang-wp-bridge' );
 	wp_add_inline_script(
 		'chang-wp-bridge',
+		"window.CHANG_WP_ENABLED = true;\n" .
 		"window.CHANG_WP_DATA = {$payload_json};\n" .
+		"window.CHANG_WP_THEME_URI = '{$theme_uri}';\n" .
+		"window.CHANG_WP_ASSETS_URI = '{$assets_uri}';\n" .
 		"window.CHANG_WP_REST_URL = '{$rest_config}';\n" .
 		"window.CHANG_WP_LEADS_URL = '{$rest_leads}';\n" .
 		"window.CHANG_WP_BRANCHES_URL = '{$rest_branches}';\n" .
 		"window.CHANG_WP_COURSES_URL = '{$rest_courses}';\n" .
-		"window.CHANG_WP_TEACHERS_URL = '{$rest_teachers}';"
+		"window.CHANG_WP_TEACHERS_URL = '{$rest_teachers}';\n" .
+		"window.CHANG_WP_GALLERY_URL = '{$rest_gallery}';\n" .
+		"window.CHANG_WP_ADMIN_URL = '{$admin_url}';\n" .
+		"window.CHANG_WP_CUSTOMIZE_URL = '{$customize_url}';\n" .
+		"window.CHANG_WP_IS_ADMIN = {$is_wp_admin};\n" .
+		"window.CHANG_WP_NONCE = '{$wp_nonce}';"
 	);
 
 	// Auto-discover built CSS and JS files inside theme /assets/ directory

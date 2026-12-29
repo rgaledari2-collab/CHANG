@@ -53,7 +53,10 @@ export const BranchSwitcher: React.FC<BranchSwitcherProps> = ({
         >
           {(['khorramshahr', 'abadan'] as BranchId[]).map((branchId) => {
             const isActive = activeBranch === branchId;
-            const label = branchId === 'khorramshahr' ? 'شعبه خرمشهر' : 'شعبه آبادان';
+            const label =
+              branchId === 'khorramshahr'
+                ? config.branches.khorramshahr.name || 'شعبه خرمشهر'
+                : config.branches.abadan.name || 'شعبه آبادان';
             const count = branchId === 'khorramshahr' ? khorramshahrCount : abadanCount;
 
             return (
@@ -122,7 +125,8 @@ export const BranchSwitcher: React.FC<BranchSwitcherProps> = ({
                 <span>
                   در حال نمایش {sectionLabel}{' '}
                   <strong className="text-[#BF1C2C] dark:text-[#E04858]">
-                    {activeBranch === 'khorramshahr' ? 'شعبه خرمشهر' : 'شعبه آبادان'}
+                    {currentBranchInfo?.name ||
+                      (activeBranch === 'khorramshahr' ? 'شعبه خرمشهر' : 'شعبه آبادان')}
                   </strong>
                 </span>
                 {currentBranchInfo?.address && (

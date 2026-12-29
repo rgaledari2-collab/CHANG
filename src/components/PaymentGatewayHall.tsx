@@ -60,7 +60,10 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
   }, [branchCourses, selectedCourseId]);
 
   const placementFee = config.pricing?.placementDeposit || 150000;
-  const branchLabel = activeBranch === 'abadan' ? 'شعبه آبادان' : 'شعبه خرمشهر';
+  const branchLabel =
+    currentBranchInfo?.name ||
+    (activeBranch === 'abadan' ? 'شعبه آبادان' : 'شعبه خرمشهر');
+  const payCms = config.paymentCMS;
 
   const selectedCourse =
     branchCourses.find((c) => c.id === selectedCourseId) || branchCourses[0];
@@ -99,16 +102,19 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 text-[12px] font-bold text-[#BF1C2C] dark:text-[#E04858] mb-1.5">
               <ShieldCheck className="w-4 h-4" />
-              <span>پرداخت آنلاین رسمی · دو شعبه آبادان و خرمشهر</span>
+              <span>
+                {payCms?.eyebrow || 'پرداخت آنلاین رسمی · دو شعبه آبادان و خرمشهر'}
+              </span>
             </div>
             <h2 className="text-[22px] sm:text-[30px] lg:text-[36px] font-black leading-[1.45] sm:leading-[1.32] lg:leading-[1.24] [text-wrap:balance]">
-              پرداخت آنلاین{' '}
+              {payCms?.titleLine1 || 'پرداخت آنلاین'}{' '}
               <span className="text-[#BF1C2C] dark:text-[#E04858] underline decoration-[#C29B53] decoration-[3px] underline-offset-8">
-                شهریه و رزرو
+                {payCms?.titleAccent || 'شهریه و رزرو'}
               </span>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-[#525250] dark:text-[#B8B0A6] mt-3.5 leading-[1.85] sm:leading-[1.72]">
-              ابتدا شعبه خود را انتخاب کنید، سپس می‌توانید شهریه ترم دوره‌های همان شعبه یا بیعانه رزرو جلسه تعیین سطح را به‌صورت آنلاین پرداخت نمایید.
+              {payCms?.description ||
+                'ابتدا شعبه خود را انتخاب کنید، سپس می‌توانید شهریه ترم دوره‌های همان شعبه یا بیعانه رزرو جلسه تعیین سطح را به‌صورت آنلاین پرداخت نمایید.'}
             </p>
           </div>
 
@@ -253,7 +259,8 @@ export const PaymentGatewayHall: React.FC<PaymentGatewayHallProps> = ({
                   رزرو آنلاین جلسه معارفه و تعیین سطح در {branchLabel}
                 </h3>
                 <p className="text-[14px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
-                  مبلغ بیعانه تعیین سطح پس از ثبت‌نام قطعی به‌طور کامل از شهریه ترم اول شما کسر می‌شود. ساز یا دوره مدنظرتان را انتخاب کنید و مبلغ را آنلاین پرداخت کنید.
+                  {payCms?.placementDesc ||
+                    'مبلغ بیعانه تعیین سطح پس از ثبت‌نام قطعی به‌طور کامل از شهریه ترم اول شما کسر می‌شود. ساز یا دوره مدنظرتان را انتخاب کنید و مبلغ را آنلاین پرداخت کنید.'}
                 </p>
 
                 <div className="max-w-md pt-1">

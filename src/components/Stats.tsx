@@ -184,11 +184,11 @@ export const Stats: React.FC = () => {
   const displayItems: StatDisplayItem[] = cms.items.map((item, idx) => ({
     id: item.id || `stat-${idx}`,
     targetValue: Number(item.target) || 10,
-    suffix: item.suffix || item.prefix || '+',
+    suffix: item.suffix ?? item.prefix ?? '',
     title: item.label,
     description: item.subtext,
     stepNumber: persianIndices[idx] || String(idx + 1),
-    note: 'ثبت‌شده در کارنامه آموزشی چنگ',
+    note: cms.itemNote?.trim() || 'ثبت‌شده در کارنامه آموزشی چنگ',
   }));
 
   return (
@@ -248,10 +248,11 @@ export const Stats: React.FC = () => {
         {/* Institutional Colophon Strip */}
         <footer className="mt-14 sm:mt-16 pt-6 pb-6 border-t border-b border-[#ECEBE8] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12.5px] text-[#525250] dark:text-[#B8B0A6] reveal-on-scroll reveal-delay-2">
           <span>
-            گزارش عملکرد مستند شعب خرمشهر و آبادان · بازبینی سالانه تا ۱۴۰۴
+            {cms.colophonRight?.trim() ||
+              'گزارش عملکرد مستند شعب خرمشهر و آبادان · بازبینی سالانه تا ۱۴۰۴'}
           </span>
           <span className="font-bold text-[#141414] dark:text-[#f5f0ea] tabular-nums">
-            مجوز رسمی وزارت فرهنگ و ارشاد اسلامی
+            {cms.colophonLeft?.trim() || 'مجوز رسمی وزارت فرهنگ و ارشاد اسلامی'}
           </span>
         </footer>
       </div>

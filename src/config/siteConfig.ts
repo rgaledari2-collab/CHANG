@@ -12,6 +12,7 @@ import {
   StatsCMSContent,
   EventsCMSContent,
   ContactCMSContent,
+  PaymentCMSContent,
   FooterCMSContent,
 } from '../types';
 import {
@@ -95,6 +96,7 @@ export interface SiteConfig {
   statsCMS: StatsCMSContent;
   eventsCMS: EventsCMSContent;
   contactCMS: ContactCMSContent;
+  paymentCMS?: PaymentCMSContent;
   footerCMS: FooterCMSContent;
 }
 
@@ -198,6 +200,7 @@ export const SITE_CONFIG: SiteConfig = {
     ...DEFAULT_CONTACT_CMS,
     ...(rawJson.contactCMS || {}),
   },
+  paymentCMS: rawJson.paymentCMS || undefined,
   footerCMS: {
     ...DEFAULT_FOOTER_CMS,
     ...(rawJson.footerCMS || {}),

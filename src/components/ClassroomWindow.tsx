@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { normalizePublicAssetUrl } from '../utils/responsiveImages';
 import { createPortal } from 'react-dom';
 import {
   Video,
@@ -328,8 +329,8 @@ export const ClassroomWindow: React.FC<ClassroomWindowProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 min-h-[240px]">
             <div className="relative rounded-2xl overflow-hidden bg-black/60 border border-white/10 flex flex-col justify-between p-3 aspect-video sm:aspect-auto">
               <img
-                src="images/teacher-arghavan.webp"
-                srcSet="images/teacher-arghavan_400.webp 400w, images/teacher-arghavan.webp 600w"
+                src={normalizePublicAssetUrl('images/teacher-arghavan.webp')}
+                srcSet={`${normalizePublicAssetUrl('images/teacher-arghavan_400.webp')} 400w, ${normalizePublicAssetUrl('images/teacher-arghavan.webp')} 600w`}
                 sizes="(max-width: 640px) 100vw, 480px"
                 width={600}
                 height={800}

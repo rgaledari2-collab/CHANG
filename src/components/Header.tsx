@@ -221,13 +221,13 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
             href="#home"
             onClick={(e) => handleViewSelect(e, 'home')}
             className="flex items-center gap-1.5 sm:gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BF1C2C] rounded-lg py-1 cursor-pointer min-w-0 shrink"
-            aria-label="آموزشگاه موسیقی چنگ - بازگشت به صفحه نخست"
+            aria-label={`${config.siteName} - بازگشت به صفحه نخست`}
           >
             <div className="h-7 w-9 sm:h-9 sm:w-11 lg:w-12 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
               <ChangLogo className="w-full h-full" variant="currentColor" />
             </div>
             <span className="font-brand-title text-[13px] min-[390px]:text-[14px] sm:text-[16.5px] lg:text-[15px] xl:text-[18px] text-[#141414] dark:text-[#f5f0ea] whitespace-nowrap leading-none">
-              آموزشگاه موسیقی چنگ
+              {config.siteName}
             </span>
           </a>
         </div>
@@ -362,7 +362,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate }) => {
                         <ChangLogo className="w-full h-full" variant="currentColor" />
                       </div>
                       <span className="font-brand-title text-[15px] text-[#141414] dark:text-[#f5f0ea] whitespace-nowrap truncate">
-                        آموزشگاه موسیقی چنگ
+                        {config.siteName}
                       </span>
                     </div>
 

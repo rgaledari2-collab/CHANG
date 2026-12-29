@@ -555,7 +555,7 @@ export const EVENTS_DATA: SchoolEvent[] = [
     dateSolar: '۲۵ اسفند ۱۴۰۳',
     daySolar: 'پنج‌شنبه | ساعت ۱۸:۳۰',
     description: 'اجرای رسمی منتخبی از هنرجویان دوره‌های متوسطه و عالی پیانو، ویولن و گیتار هر دو شعبه خرمشهر و آبادان در حضور خانواده‌ها و اساتید.',
-    image: '/images/event-concert.jpg',
+    image: 'images/event-piano-strings.webp',
     location: 'سالن اصلی آمفی‌تئاتر خرمشهر'
   },
   {
@@ -744,7 +744,7 @@ export const DEFAULT_STORY_CMS: StoryCMSContent = {
   titleAccent: 'خرمشهر و آبادان',
   leadParagraph: 'آموزشگاه موسیقی چنگ در سال ۱۳۸۵ با یک رؤیای روشن در خرمشهر بنیان نهاده شد: ایجاد فضایی آکادمیک، امن و اصیل که در آن موسیقی نه به‌عنوان یک سرگرمی گذرا، بلکه به‌عنوان یک هنر والای انسانی و علمی تدریس شود.',
   secondParagraph: 'با استقبال گسترده خانواده‌ها و هنرجویان در جنوب خوزستان، فعالیت چنگ با راه‌اندازی شعبه تخصصی آبادان گسترش یافت. امروز مفتخریم که با بهره‌گیری از پلاتوهای استاندارد آکوستیک و اساتید مجزا در هر دو شهر، میزبان بیش از هزار هنرجوی عاشق موسیقی هستیم.',
-  mainImage: '/images/about-main.jpg',
+  mainImage: 'images/story-archive-hall.webp',
   imageCaptionTitle: 'پلاتوی مرکزی و کلاس‌های آکوستیک آموزشگاه موسیقی چنگ',
   imageCaptionSub: 'طراحی‌شده بر اساس استانداردهای آکوستیک فضاهای آموزشی موسیقی',
   timelineEyebrow: 'خط زمانی و نقاط عطف',
@@ -856,7 +856,7 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
   featuredDescription: 'شبی به‌یادماندنی با اجرای تکنوازی و گروه‌نوازی منتخبی از هنرجویان پیانو، ویولن، گیتار، تار، سنتور و ارکستر کودکان اُرف در حضور خانواده‌ها و اساتید برجسته استان.',
   featuredDate: 'پنج‌شنبه ۲۵ اسفند ۱۴۰۳ | ساعت ۱۸:۳۰',
   featuredLocation: 'سالن اصلی آمفی‌تئاتر خرمشهر',
-  featuredImage: '/images/event-concert.jpg',
+  featuredImage: 'IMG_0549_1600.webp',
   videoBadge: 'ویدیوی رسمی اجراهای صحنه‌ای',
   videoTitle: 'طنین چنگ؛ گزیده‌ای از رسیتال سالانه ارکستر و تکنوازان',
   videoSubtitle: 'کیفیت صدابرداری زنده از اجرای هنرجویان دوره‌های متوسطه و عالی بر روی صحنه',
@@ -873,7 +873,35 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
       category: 'موسیقی کلاسیک',
       date: 'پاییز ۱۴۰۳',
       location: 'شعبه خرمشهر',
+      branch: 'khorramshahr',
+      description: 'اجرای تکنوازی پیانو، دوئت ویولن و رسیتال هنرجویان دوره متوسطه و عالی در سالن آکوستیک خرمشهر.',
       image: 'images/event-piano-strings.webp',
+      photos: [
+        {
+          id: 'gal-1-p1',
+          src: 'images/event-piano-strings.webp',
+          thumb: 'images/event-piano-strings_480.webp',
+          caption: 'اجرای صحنه‌ای بخش پیانو و زهی — سالن اصلی خرمشهر',
+        },
+        {
+          id: 'gal-1-p2',
+          src: 'images/story-archive-hall.webp',
+          thumb: 'images/story-archive-hall_480.webp',
+          caption: 'فضای سالن اصلی پیش از آغاز رسیتال فصلی',
+        },
+        {
+          id: 'gal-1-p3',
+          src: 'images/course-piano.webp',
+          thumb: 'images/course-piano_480.webp',
+          caption: 'آماده‌سازی و کوک پیانو برای تکنوازی هنرجویان',
+        },
+        {
+          id: 'gal-1-p4',
+          src: 'images/course-violin.webp',
+          thumb: 'images/course-violin_480.webp',
+          caption: 'بخش همنوازی زهی آرشه‌ای در پارت دوم کنسرت',
+        },
+      ],
       span: 'md:col-span-2 md:row-span-2'
     },
     {
@@ -882,7 +910,35 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
       category: 'موسیقی دستگاهی ایران',
       date: 'تابستان ۱۴۰۳',
       location: 'شعبه خرمشهر',
+      branch: 'khorramshahr',
+      description: 'شب موسیقی اصیل ایرانی با حضور آنسامبل سازهای زهی و مضرابی شعبه مرکزی خرمشهر.',
       image: 'images/event-persian-ensemble.webp',
+      photos: [
+        {
+          id: 'gal-2-p1',
+          src: 'images/event-persian-ensemble.webp',
+          thumb: 'images/event-persian-ensemble_480.webp',
+          caption: 'همنوازی گروه سازهای ایرانی روی صحنه خرمشهر',
+        },
+        {
+          id: 'gal-2-p2',
+          src: 'images/course-tar.webp',
+          thumb: 'images/course-tar_480.webp',
+          caption: 'بخش تکنوازی تار در دستگاه شور',
+        },
+        {
+          id: 'gal-2-p3',
+          src: 'images/course-santoor.webp',
+          thumb: 'images/course-santoor_480.webp',
+          caption: 'اجرای قطعه‌ی گروهی سنتور و تنبک',
+        },
+        {
+          id: 'gal-2-p4',
+          src: 'images/story-archive-manuscript.webp',
+          thumb: 'images/story-archive-manuscript_480.webp',
+          caption: 'پارتیتور و نت‌نویسی دست‌ساز قطعات رسیتال',
+        },
+      ],
       span: 'md:col-span-1 md:row-span-1'
     },
     {
@@ -891,7 +947,29 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
       category: 'دپارتمان کودک',
       date: 'بهار ۱۴۰۳',
       location: 'شعبه آبادان و خرمشهر',
+      branch: 'both',
+      description: 'اجرای شاد و گروهی هنرجویان خردسال و کودک با سازهای بلز، زیلوفون و کوبه‌ای در حضور خانواده‌ها.',
       image: 'images/event-kids-orff.webp',
+      photos: [
+        {
+          id: 'gal-3-p1',
+          src: 'images/event-kids-orff.webp',
+          thumb: 'images/event-kids-orff_480.webp',
+          caption: 'اجرای نهایی ارکستر کودکان اُرف دو شعبه',
+        },
+        {
+          id: 'gal-3-p2',
+          src: 'images/course-orff.webp',
+          thumb: 'images/course-orff_480.webp',
+          caption: 'کارگاه ریتم‌خوانی و تمرین گروهی پیش از اجرا',
+        },
+        {
+          id: 'gal-3-p3',
+          src: 'images/story-archive-ensemble.webp',
+          thumb: 'images/story-archive-ensemble_640.webp',
+          caption: 'قاب پایانی جشنواره به همراه اساتید دپارتمان کودک',
+        },
+      ],
       span: 'md:col-span-1 md:row-span-1'
     },
     {
@@ -900,7 +978,29 @@ export const DEFAULT_EVENTS_CMS: EventsCMSContent = {
       category: 'دپارتمان گیتار',
       date: 'زمستان ۱۴۰۲',
       location: 'شعبه آبادان',
+      branch: 'abadan',
+      description: 'اجرای قطعات کلاسیک و فلامنکو توسط هنرجویان برتر دپارتمان گیتار و کوبه‌ای شعبه آبادان.',
       image: 'images/event-guitar-quartet.webp',
+      photos: [
+        {
+          id: 'gal-4-p1',
+          src: 'images/event-guitar-quartet.webp',
+          thumb: 'images/event-guitar-quartet_480.webp',
+          caption: 'کوارتت گیتار شعبه آبادان در پارت اصلی کنسرت',
+        },
+        {
+          id: 'gal-4-p2',
+          src: 'images/course-guitar.webp',
+          thumb: 'images/course-guitar_480.webp',
+          caption: 'بخش تکنوازی گیتار کلاسیک و فلامنکو',
+        },
+        {
+          id: 'gal-4-p3',
+          src: 'images/course-percussion.webp',
+          thumb: 'images/course-percussion_480.webp',
+          caption: 'همراهی سازهای کوبه‌ای در رپرتوار فلامنکو',
+        },
+      ],
       span: 'md:col-span-2 md:row-span-1'
     }
   ]

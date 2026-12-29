@@ -74,6 +74,40 @@ $data = function_exists( 'chang_get_full_site_payload' ) ? chang_get_full_site_p
 				</div>
 			</section>
 		<?php endif; ?>
+
+		<?php if ( ! empty( $data['storyCMS'] ) ) : ?>
+			<section id="story" class="py-10 border-b border-[#ECEBE8]">
+				<h2 class="text-2xl font-bold mb-3">
+					<?php echo esc_html( ( $data['storyCMS']['titleLine1'] ?? '' ) . ' ' . ( $data['storyCMS']['titleAccent'] ?? '' ) ); ?>
+				</h2>
+				<p class="text-sm leading-relaxed"><?php echo esc_html( $data['storyCMS']['leadParagraph'] ?? '' ); ?></p>
+				<p class="text-sm leading-relaxed mt-2"><?php echo esc_html( $data['storyCMS']['secondParagraph'] ?? '' ); ?></p>
+			</section>
+		<?php endif; ?>
+
+		<?php if ( ! empty( $data['eventsCMS']['galleryItems'] ) ) : ?>
+			<section id="events" class="py-10 border-b border-[#ECEBE8]">
+				<h2 class="text-2xl font-bold mb-4">
+					<?php echo esc_html( ( $data['eventsCMS']['titleLine1'] ?? 'کنسرت‌ها و' ) . ' ' . ( $data['eventsCMS']['titleAccent'] ?? 'گالری صحنه چنگ' ) ); ?>
+				</h2>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+					<?php foreach ( $data['eventsCMS']['galleryItems'] as $gal ) : ?>
+						<article class="p-5 rounded-2xl border border-[#ECEBE8] bg-white">
+							<h3 class="text-lg font-extrabold"><?php echo esc_html( $gal['title'] ?? '' ); ?></h3>
+							<p class="text-xs text-[#BF1C2C] mt-1">
+								<?php echo esc_html( ( $gal['location'] ?? '' ) . ' · ' . ( $gal['date'] ?? '' ) ); ?>
+								<?php if ( ! empty( $gal['photos'] ) && is_array( $gal['photos'] ) ) : ?>
+									<?php echo esc_html( ' · ' . count( $gal['photos'] ) . ' تصویر' ); ?>
+								<?php endif; ?>
+							</p>
+							<?php if ( ! empty( $gal['description'] ) ) : ?>
+								<p class="text-sm mt-2"><?php echo esc_html( $gal['description'] ); ?></p>
+							<?php endif; ?>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</section>
+		<?php endif; ?>
 	</main>
 </div>
 

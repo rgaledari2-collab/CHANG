@@ -1,4 +1,5 @@
 import React from 'react';
+import { normalizePublicAssetUrl } from './responsiveImages';
 
 /**
  * Local-First High-Availability Fallback Registry
@@ -109,11 +110,13 @@ export const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event
   if (attempt === '0') {
     img.dataset.fallbackAttempt = '1';
     const localFallback = getLocalFallbackForContext(img.alt || '', img.getAttribute('src') || '');
+    const normalizedFallback = normalizePublicAssetUrl(localFallback) || localFallback;
     const currentSrc = img.getAttribute('src') || '';
+    const cleanFallbackTail = localFallback.replace(/^\.\//, '');
     img.src =
-      currentSrc && currentSrc.replace(/^\.\//, '').endsWith(localFallback.replace(/^\.\//, ''))
+      currentSrc && currentSrc.replace(/^\.\//, '').endsWith(cleanFallbackTail)
         ? INLINE_SVG_FALLBACK
-        : localFallback;
+        : normalizedFallback;
     return;
   }
 

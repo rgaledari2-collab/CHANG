@@ -29,7 +29,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'keyboard',
 			'tuitionFee'     => 2850000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-piano.jpg',
+			'image'          => 'images/course-piano.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: شناخت کلاویه و نت‌خوانی پایه در کلید سل و فا', 'desc' => 'تسلط بر متدهای Beyer و Thompson' ),
 				array( 'id' => 'm2', 'title' => 'ترم ۳ تا ۵: تکنیک‌های سرعت، پدال‌گیری و قطعات کلاسیک', 'desc' => 'اتودهای چرنی اپوس ۵۹۹ و سوناتین‌های کلمنتی' ),
@@ -52,7 +52,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'string',
 			'tuitionFee'     => 2450000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-tar.jpg',
+			'image'          => 'images/course-tar.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: مبانی مضراب‌گیری و قطعات چهارمضراب ساده', 'desc' => 'کتاب اول هنرستان در دستگاه شور و همایون' ),
 				array( 'id' => 'm2', 'title' => 'ترم ۳ تا ۵: شناخت دستان‌بندی کامل و تصانیف قدما', 'desc' => 'آثار درویش‌خان، عارف قزوینی و علینقی وزیری' ),
@@ -75,7 +75,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'string',
 			'tuitionFee'     => 2450000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-santoor.jpg',
+			'image'          => 'images/course-santoor.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: دستور سنتور پایور / شیوه کمانچه‌نوازی', 'desc' => 'تثبیت استایل مضراب و آرشه' ),
 			),
@@ -97,7 +97,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'violin',
 			'tuitionFee'     => 2750000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-violin.jpg',
+			'image'          => 'images/course-violin.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: آناتومی دست چپ و راست و آرشه‌کشی روی سیم‌های آزاد', 'desc' => 'متد Suzuki جلد ۱ و Le Violon جلد ۱' ),
 			),
@@ -119,7 +119,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'child',
 			'tuitionFee'     => 1950000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-orff.jpg',
+			'image'          => 'images/course-orff.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'سطح ۱ و ۲: درک ضرب‌آهنگ، بلزنوازی و نت‌خوانی رنگی', 'desc' => 'ویژه کودکان ۳ تا ۹ سال' ),
 			),
@@ -141,7 +141,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'vocal',
 			'tuitionFee'     => 2350000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-vocal.jpg',
+			'image'          => 'images/course-vocal.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: تنفس دیافراگمی، صداسازی پایه و سولفژ', 'desc' => 'شناخت رزوناتورهای صورت و سینه' ),
 			),
@@ -165,7 +165,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'guitar',
 			'tuitionFee'     => 2550000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-guitar.jpg',
+			'image'          => 'images/course-guitar.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: استایل صحیح دست، نت‌خوانی در پوزیسیون اول و تکنیک تیراندو و آپویاندو', 'desc' => 'قطعات پایه کارکاسی و سگویا' ),
 			),
@@ -187,7 +187,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'keyboard',
 			'tuitionFee'     => 2850000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-piano.jpg',
+			'image'          => 'images/course-piano.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: آشنایی با کلاویه، نت‌خوانی دو دست و قطعات ملودیک پایه', 'desc' => 'متد Alfred و تمرینات هانون' ),
 			),
@@ -209,7 +209,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'percussion',
 			'tuitionFee'     => 2150000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-percussion.jpg',
+			'image'          => 'images/course-percussion.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: استایل دست‌ها، صداهای اصلی و ریتم‌خوانی پایه', 'desc' => 'متد حسین تهرانی و بیژن کامکار' ),
 			),
@@ -231,7 +231,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'violin',
 			'tuitionFee'     => 2750000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-violin.jpg',
+			'image'          => 'images/course-violin.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: کنترل آرشه و انگشت‌گذاری اول تا چهارم روی چهار سیم', 'desc' => 'متد Suzuki ۱' ),
 			),
@@ -253,7 +253,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'child',
 			'tuitionFee'     => 1950000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-orff.jpg',
+			'image'          => 'images/course-orff.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'سطح ۱ تا ۳: بازی‌های ریتمیک، بلزنوازی و فلوت ریکوردر', 'desc' => 'ویژه سنین ۳ تا ۹ سال' ),
 			),
@@ -275,7 +275,7 @@ function chang_get_default_courses_seed() {
 			'instrumentType' => 'string',
 			'tuitionFee'     => 2450000,
 			'sessionCount'   => 10,
-			'image'          => '/images/course-tar.jpg',
+			'image'          => 'images/course-oud.webp',
 			'syllabus'       => array(
 				array( 'id' => 'm1', 'title' => 'ترم ۱ تا ۲: شناخت ساز، مضراب‌گیری صحیح و نت‌خوانی در پوزیسیون اول', 'desc' => 'متد هنرستان برای عود و سه‌تار' ),
 			),
@@ -466,6 +466,11 @@ function chang_seed_initial_wordpress_content() {
 					$syl_lines[] = $s['title'] . ' | ' . $s['desc'];
 				}
 				update_post_meta( $post_id, '_chang_course_syllabus', implode( "\n", $syl_lines ) );
+				if ( 'both' === $c['branch'] ) {
+					wp_set_object_terms( $post_id, array( 'khorramshahr', 'abadan' ), 'chang_branch' );
+				} else {
+					wp_set_object_terms( $post_id, array( $c['branch'] ), 'chang_branch' );
+				}
 			}
 		}
 	}
@@ -499,8 +504,138 @@ function chang_seed_initial_wordpress_content() {
 				update_post_meta( $post_id, '_chang_teacher_course_name', $t['courseName'] );
 				update_post_meta( $post_id, '_chang_teacher_image_fallback', $t['image'] );
 				update_post_meta( $post_id, '_chang_teacher_records', implode( "\n", $t['stageRecords'] ) );
+				if ( 'both' === $t['branch'] ) {
+					wp_set_object_terms( $post_id, array( 'khorramshahr', 'abadan' ), 'chang_branch' );
+				} else {
+					wp_set_object_terms( $post_id, array( $t['branch'] ), 'chang_branch' );
+				}
 			}
 		}
 	}
+
+	$existing_galleries = get_posts(
+		array(
+			'post_type'      => 'chang_gallery',
+			'posts_per_page' => 1,
+			'post_status'    => 'any',
+		)
+	);
+
+	if ( empty( $existing_galleries ) ) {
+		$default_galleries = array(
+			array(
+				'title'       => 'رسیتال پیانو و زهی — سالن اصلی خرمشهر',
+				'category'    => 'موسیقی کلاسیک',
+				'date'        => 'پاییز ۱۴۰۳',
+				'location'    => 'شعبه خرمشهر',
+				'branch'      => 'khorramshahr',
+				'description' => 'اجرای تکنوازی پیانو، دوئت ویولن و رسیتال هنرجویان دوره متوسطه و عالی در سالن آکوستیک خرمشهر.',
+				'featured'    => '0',
+				'photos'      => array(
+					array( 'src' => 'images/event-piano-strings.webp', 'caption' => 'اجرای صحنه‌ای بخش پیانو و زهی — سالن اصلی خرمشهر' ),
+					array( 'src' => 'images/story-archive-hall.webp', 'caption' => 'فضای سالن اصلی پیش از آغاز رسیتال فصلی' ),
+					array( 'src' => 'images/course-piano.webp', 'caption' => 'آماده‌سازی و کوک پیانو برای تکنوازی هنرجویان' ),
+					array( 'src' => 'images/course-violin.webp', 'caption' => 'بخش همنوازی زهی آرشه‌ای در پارت دوم کنسرت' ),
+				),
+			),
+			array(
+				'title'       => 'همنوازی تار، سنتور و کمانچه',
+				'category'    => 'موسیقی دستگاهی ایران',
+				'date'        => 'تابستان ۱۴۰۳',
+				'location'    => 'شعبه خرمشهر',
+				'branch'      => 'khorramshahr',
+				'description' => 'شب موسیقی اصیل ایرانی با حضور آنسامبل سازهای زهی و مضرابی شعبه مرکزی خرمشهر.',
+				'featured'    => '0',
+				'photos'      => array(
+					array( 'src' => 'images/event-persian-ensemble.webp', 'caption' => 'همنوازی گروه سازهای ایرانی روی صحنه خرمشهر' ),
+					array( 'src' => 'images/course-tar.webp', 'caption' => 'بخش تکنوازی تار در دستگاه شور' ),
+					array( 'src' => 'images/course-santoor.webp', 'caption' => 'اجرای قطعه‌ی گروهی سنتور و تنبک' ),
+					array( 'src' => 'images/story-archive-manuscript.webp', 'caption' => 'پارتیتور و نت‌نویسی دست‌ساز قطعات رسیتال' ),
+				),
+			),
+			array(
+				'title'       => 'جشنواره پایان ترم ارکستر کودکان اُرف',
+				'category'    => 'دپارتمان کودک',
+				'date'        => 'بهار ۱۴۰۳',
+				'location'    => 'شعبه آبادان و خرمشهر',
+				'branch'      => 'both',
+				'description' => 'اجرای شاد و گروهی هنرجویان خردسال و کودک با سازهای بلز، زیلوفون و کوبه‌ای در حضور خانواده‌ها.',
+				'featured'    => '0',
+				'photos'      => array(
+					array( 'src' => 'images/event-kids-orff.webp', 'caption' => 'اجرای نهایی ارکستر کودکان اُرف دو شعبه' ),
+					array( 'src' => 'images/course-orff.webp', 'caption' => 'کارگاه ریتم‌خوانی و تمرین گروهی پیش از اجرا' ),
+					array( 'src' => 'images/story-archive-ensemble.webp', 'caption' => 'قاب پایانی جشنواره به همراه اساتید دپارتمان کودک' ),
+				),
+			),
+			array(
+				'title'       => 'کنسرت کوارتت گیتار فلامنکو و کلاسیک',
+				'category'    => 'دپارتمان گیتار',
+				'date'        => 'زمستان ۱۴۰۲',
+				'location'    => 'شعبه آبادان',
+				'branch'      => 'abadan',
+				'description' => 'اجرای قطعات کلاسیک و فلامنکو توسط هنرجویان برتر دپارتمان گیتار و کوبه‌ای شعبه آبادان.',
+				'featured'    => '0',
+				'photos'      => array(
+					array( 'src' => 'images/event-guitar-quartet.webp', 'caption' => 'کوارتت گیتار شعبه آبادان در پارت اصلی کنسرت' ),
+					array( 'src' => 'images/course-guitar.webp', 'caption' => 'بخش تکنوازی گیتار کلاسیک و فلامنکو' ),
+					array( 'src' => 'images/course-percussion.webp', 'caption' => 'همراهی سازهای کوبه‌ای در رپرتوار فلامنکو' ),
+				),
+			),
+		);
+
+		foreach ( $default_galleries as $order => $g ) {
+			$post_id = wp_insert_post(
+				array(
+					'post_type'    => 'chang_gallery',
+					'post_title'   => $g['title'],
+					'post_excerpt' => $g['description'],
+					'post_content' => $g['description'],
+					'post_status'  => 'publish',
+					'menu_order'   => $order,
+				)
+			);
+			if ( $post_id && ! is_wp_error( $post_id ) ) {
+				update_post_meta( $post_id, '_chang_gallery_branch', $g['branch'] );
+				update_post_meta( $post_id, '_chang_gallery_category', $g['category'] );
+				update_post_meta( $post_id, '_chang_gallery_date', $g['date'] );
+				update_post_meta( $post_id, '_chang_gallery_location', $g['location'] );
+				update_post_meta( $post_id, '_chang_gallery_featured', $g['featured'] );
+				update_post_meta( $post_id, '_chang_gallery_photos', wp_json_encode( $g['photos'] ) );
+				if ( 'both' === $g['branch'] ) {
+					wp_set_object_terms( $post_id, array( 'khorramshahr', 'abadan' ), 'chang_branch' );
+				} else {
+					wp_set_object_terms( $post_id, array( $g['branch'] ), 'chang_branch' );
+				}
+			}
+		}
+	}
+	update_option( 'chang_seeder_version', '4.0' );
 }
 add_action( 'after_switch_theme', 'chang_seed_initial_wordpress_content' );
+
+/**
+ * Safely migrate existing WordPress sites that already had the theme activated:
+ * - Upgrades old /images/course-*.jpg fallback meta to images/course-*.webp
+ * - Seeds missing chang_gallery albums if none exist yet
+ */
+function chang_maybe_run_seeder_migration() {
+	if ( '4.0' === get_option( 'chang_seeder_version' ) ) {
+		return;
+	}
+	$courses = get_posts(
+		array(
+			'post_type'      => 'chang_course',
+			'posts_per_page' => -1,
+			'post_status'    => 'any',
+		)
+	);
+	foreach ( $courses as $c ) {
+		$old_img = (string) get_post_meta( $c->ID, '_chang_course_image_fallback', true );
+		if ( $old_img && ( 0 === strpos( $old_img, '/' ) || preg_match( '/\.jpg$/i', $old_img ) ) ) {
+			$fixed = ltrim( preg_replace( '/\.jpg$/i', '.webp', $old_img ), '/' );
+			update_post_meta( $c->ID, '_chang_course_image_fallback', $fixed );
+		}
+	}
+	chang_seed_initial_wordpress_content();
+}
+add_action( 'admin_init', 'chang_maybe_run_seeder_migration' );

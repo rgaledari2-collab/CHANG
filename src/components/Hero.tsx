@@ -444,15 +444,20 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const activeTeacherCount =
     activeBranch === 'abadan' ? abadanTeachers.length : khorramshahrTeachers.length;
 
+  const getPortalTitle = (portalId: ConservatoryViewId, fallback: string) => {
+    const found = heroCMS.portalCards?.find((card) => card.id === portalId);
+    return found?.title?.trim() || fallback;
+  };
+
   const secondaryPortals: Array<{
     id: ConservatoryViewId;
     title: string;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
-    { id: 'story', title: 'پیشینه چنگ', icon: History },
-    { id: 'stats', title: 'شاخص‌ها و آمار', icon: BarChart3 },
-    { id: 'events', title: 'کنسرت‌ها و اجراها', icon: Sparkles },
-    { id: 'contact', title: 'مشاوره و تماس', icon: PhoneCall },
+    { id: 'story', title: getPortalTitle('story', 'پیشینه چنگ'), icon: History },
+    { id: 'stats', title: getPortalTitle('stats', 'شاخص‌ها و آمار'), icon: BarChart3 },
+    { id: 'events', title: getPortalTitle('events', 'کنسرت‌ها و اجراها'), icon: Sparkles },
+    { id: 'contact', title: getPortalTitle('contact', 'مشاوره و تماس'), icon: PhoneCall },
   ];
 
   return (
@@ -827,7 +832,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[17px] sm:text-[18px] font-black text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors">
-                      سازها و دوره‌ها
+                      {getPortalTitle('courses', 'سازها و دوره‌ها')}
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-[#FCFCFB] dark:bg-white/5 border border-[#ECEBE8] dark:border-white/10 text-[11.5px] font-bold text-[#525250] dark:text-[#B8B0A6]">
                       دو شعبه
@@ -856,7 +861,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[17px] sm:text-[18px] font-black text-[#141414] dark:text-[#f5f0ea] group-hover:text-[#BF1C2C] dark:group-hover:text-[#E04858] transition-colors">
-                      اساتید
+                      {getPortalTitle('teachers', 'اساتید')}
                     </span>
                     <span className="px-2 py-0.5 rounded-md bg-[#FCFCFB] dark:bg-white/5 border border-[#ECEBE8] dark:border-white/10 text-[11.5px] font-bold text-[#525250] dark:text-[#B8B0A6]">
                       دو شعبه

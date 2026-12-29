@@ -53,26 +53,29 @@ const mergeConfigWithDefaults = (parsed: any): SiteConfig => {
       ...SITE_CONFIG.socialLinks,
       ...(parsed.socialLinks || {}),
     },
-    courses:
-      Array.isArray(parsed.courses) && parsed.courses.length > 0
+    courses: Array.isArray(parsed.courses)
+      ? isWordPressConnected() || parsed.courses.length > 0
         ? parsed.courses
-        : SITE_CONFIG.courses,
-    teachers:
-      Array.isArray(parsed.teachers) && parsed.teachers.length > 0
+        : SITE_CONFIG.courses
+      : SITE_CONFIG.courses,
+    teachers: Array.isArray(parsed.teachers)
+      ? isWordPressConnected() || parsed.teachers.length > 0
         ? parsed.teachers
-        : SITE_CONFIG.teachers,
-    proofStats:
-      Array.isArray(parsed.proofStats) && parsed.proofStats.length > 0
+        : SITE_CONFIG.teachers
+      : SITE_CONFIG.teachers,
+    proofStats: Array.isArray(parsed.proofStats)
+      ? isWordPressConnected() || parsed.proofStats.length > 0
         ? parsed.proofStats
-        : SITE_CONFIG.proofStats,
+        : SITE_CONFIG.proofStats
+      : SITE_CONFIG.proofStats,
     heroCMS: {
       ...SITE_CONFIG.heroCMS,
       ...(parsed.heroCMS || {}),
-      portalCards:
-        Array.isArray(parsed.heroCMS?.portalCards) &&
-        parsed.heroCMS.portalCards.length > 0
+      portalCards: Array.isArray(parsed.heroCMS?.portalCards)
+        ? isWordPressConnected() || parsed.heroCMS.portalCards.length > 0
           ? parsed.heroCMS.portalCards
-          : SITE_CONFIG.heroCMS.portalCards,
+          : SITE_CONFIG.heroCMS.portalCards
+        : SITE_CONFIG.heroCMS.portalCards,
     },
     coursesCMS: {
       ...SITE_CONFIG.coursesCMS,
@@ -85,42 +88,46 @@ const mergeConfigWithDefaults = (parsed: any): SiteConfig => {
     storyCMS: {
       ...SITE_CONFIG.storyCMS,
       ...(parsed.storyCMS || {}),
-      timeline:
-        Array.isArray(parsed.storyCMS?.timeline) &&
-        parsed.storyCMS.timeline.length > 0
+      timeline: Array.isArray(parsed.storyCMS?.timeline)
+        ? isWordPressConnected() || parsed.storyCMS.timeline.length > 0
           ? parsed.storyCMS.timeline
-          : SITE_CONFIG.storyCMS.timeline,
+          : SITE_CONFIG.storyCMS.timeline
+        : SITE_CONFIG.storyCMS.timeline,
     },
     manifestoCMS: {
       ...SITE_CONFIG.manifestoCMS,
       ...(parsed.manifestoCMS || {}),
-      pillars:
-        Array.isArray(parsed.manifestoCMS?.pillars) &&
-        parsed.manifestoCMS.pillars.length > 0
+      pillars: Array.isArray(parsed.manifestoCMS?.pillars)
+        ? isWordPressConnected() || parsed.manifestoCMS.pillars.length > 0
           ? parsed.manifestoCMS.pillars
-          : SITE_CONFIG.manifestoCMS.pillars,
+          : SITE_CONFIG.manifestoCMS.pillars
+        : SITE_CONFIG.manifestoCMS.pillars,
     },
     statsCMS: {
       ...SITE_CONFIG.statsCMS,
       ...(parsed.statsCMS || {}),
-      items:
-        Array.isArray(parsed.statsCMS?.items) &&
-        parsed.statsCMS.items.length > 0
+      items: Array.isArray(parsed.statsCMS?.items)
+        ? isWordPressConnected() || parsed.statsCMS.items.length > 0
           ? parsed.statsCMS.items
-          : SITE_CONFIG.statsCMS.items,
+          : SITE_CONFIG.statsCMS.items
+        : SITE_CONFIG.statsCMS.items,
     },
     eventsCMS: {
       ...SITE_CONFIG.eventsCMS,
       ...(parsed.eventsCMS || {}),
-      galleryItems:
-        Array.isArray(parsed.eventsCMS?.galleryItems) &&
-        parsed.eventsCMS.galleryItems.length > 0
+      galleryItems: Array.isArray(parsed.eventsCMS?.galleryItems)
+        ? isWordPressConnected() || parsed.eventsCMS.galleryItems.length > 0
           ? parsed.eventsCMS.galleryItems
-          : SITE_CONFIG.eventsCMS.galleryItems,
+          : SITE_CONFIG.eventsCMS.galleryItems
+        : SITE_CONFIG.eventsCMS.galleryItems,
     },
     contactCMS: {
       ...SITE_CONFIG.contactCMS,
       ...(parsed.contactCMS || {}),
+    },
+    paymentCMS: {
+      ...(SITE_CONFIG.paymentCMS || {}),
+      ...(parsed.paymentCMS || {}),
     },
     footerCMS: {
       ...SITE_CONFIG.footerCMS,
@@ -237,8 +244,9 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({
             }
           }
         } catch {
-          // Fallback to static config.json
+          // Keep server-injected CHANG_WP_DATA instead of overwriting with static config.json
         }
+        return null;
       }
 
       try {
@@ -335,6 +343,10 @@ export const SiteConfigProvider: React.FC<{ children: React.ReactNode }> = ({
         contactCMS: {
           ...prev.contactCMS,
           ...(newPartial.contactCMS || {}),
+        },
+        paymentCMS: {
+          ...(prev.paymentCMS || {}),
+          ...(newPartial.paymentCMS || {}),
         },
         footerCMS: {
           ...prev.footerCMS,

@@ -218,21 +218,46 @@ function chang_render_teacher_meta_box( $post ) {
 }
 
 /**
- * 3. Render Gallery Meta Box
+ * 3. Render Concert & Multi-Photo Gallery Meta Box (with native wp.media uploader)
  */
 function chang_render_gallery_meta_box( $post ) {
 	wp_nonce_field( 'chang_save_gallery_meta', 'chang_gallery_meta_nonce' );
-	$category = get_post_meta( $post->ID, '_chang_gallery_category', true ) ?: 'رسیتال فصلی';
-	$date     = get_post_meta( $post->ID, '_chang_gallery_date', true ) ?: '۱۴۰۳';
-	$location = get_post_meta( $post->ID, '_chang_gallery_location', true ) ?: 'شعبه خرمشهر';
+	$branch      = get_post_meta( $post->ID, '_chang_gallery_branch', true ) ?: 'khorramshahr';
+	$category    = get_post_meta( $post->ID, '_chang_gallery_category', true ) ?: 'رسیتال فصلی';
+	$date        = get_post_meta( $post->ID, '_chang_gallery_date', true ) ?: '۱۴۰۳';
+	$location    = get_post_meta( $post->ID, '_chang_gallery_location', true ) ?: 'شعبه خرمشهر';
+	$is_featured = '1' === get_post_meta( $post->ID, '_chang_gallery_featured', true );
+	$raw_photos  = get_post_meta( $post->ID, '_chang_gallery_photos', true );
+	$photos      = is_string( $raw_photos ) ? json_decode( $raw_photos, true ) : array();
+	if ( ! is_array( $photos ) ) {
+		$photos = array();
+	}
 	?>
+	<style>
+		.chang-gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; direction: rtl; }
+		.chang-gal-item { background: #fafafa; border: 1px solid #dcdcde; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+		.chang-gal-item img { width: 100%; height: 100px; object-fit: cover; border-radius: 6px; background: #141414; }
+		.chang-gal-item input[type="text"] { width: 100%; padding: 4px 6px; font-size: 11px; border: 1px solid #ccc; border-radius: 5px; }
+		.chang-gal-actions { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+		.chang-gal-actions button { padding: 2px 6px; font-size: 11px; cursor: pointer; border-radius: 4px; border: 1px solid #ccc; background: #fff; }
+		.chang-gal-actions .chang-gal-del { color: #b91c1c; border-color: #fca5a5; }
+		.chang-gal-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e5e7eb; direction: rtl; }
+	</style>
 	<div class="chang-meta-grid">
 		<div class="chang-meta-field">
-			<label for="chang_gallery_category">دسته‌بندی یا توضیح کوتاه زیر عنوان</label>
+			<label for="chang_gallery_branch">شعبه اجرا *</label>
+			<select id="chang_gallery_branch" name="chang_gallery_branch">
+				<option value="khorramshahr" <?php selected( $branch, 'khorramshahr' ); ?>>شعبه خرمشهر</option>
+				<option value="abadan" <?php selected( $branch, 'abadan' ); ?>>شعبه آبادان</option>
+				<option value="both" <?php selected( $branch, 'both' ); ?>>هر دو شعبه (خرمشهر و آبادان)</option>
+			</select>
+		</div>
+		<div class="chang-meta-field">
+			<label for="chang_gallery_category">دسته‌بندی / بخش (مثلاً موسیقی کلاسیک)</label>
 			<input type="text" id="chang_gallery_category" name="chang_gallery_category" value="<?php echo esc_attr( $category ); ?>" />
 		</div>
 		<div class="chang-meta-field">
-			<label for="chang_gallery_location">شعبه یا مکان اجرا</label>
+			<label for="chang_gallery_location">سالن یا مکان اجرا</label>
 			<input type="text" id="chang_gallery_location" name="chang_gallery_location" value="<?php echo esc_attr( $location ); ?>" />
 		</div>
 		<div class="chang-meta-field">
@@ -240,6 +265,174 @@ function chang_render_gallery_meta_box( $post ) {
 			<input type="text" id="chang_gallery_date" name="chang_gallery_date" value="<?php echo esc_attr( $date ); ?>" />
 		</div>
 	</div>
+
+	<div style="direction:rtl; text-align:right; margin-top:8px;">
+		<label style="font-weight:bold; cursor:pointer;">
+			<input type="checkbox" name="chang_gallery_featured" value="1" <?php checked( $is_featured ); ?> />
+			نمایش این کنسرت به عنوان رویداد ویژه اصلی در بالای بخش کنسرت‌ها
+		</label>
+	</div>
+
+	<div class="chang-gal-toolbar">
+		<button type="button" class="button button-primary" id="chang-add-gallery-photos">
+			افزودن عکس‌های آلبوم از کتابخانه رسانه (چندتایی)
+		</button>
+		<span style="font-size:12px; color:#555;">
+			تصاویر به صورت بهینه‌شده (سایز Medium / Large) بارگذاری می‌شوند تا سرعت سایت پایین نیاید.
+		</span>
+	</div>
+
+	<input type="hidden" id="chang_gallery_photos_input" name="chang_gallery_photos" value="<?php echo esc_attr( wp_json_encode( $photos ) ); ?>" />
+	<div class="chang-gal-grid" id="chang-gallery-photos-list">
+		<?php
+		foreach ( $photos as $idx => $entry ) :
+			$att_id    = isset( $entry['id'] ) ? (int) $entry['id'] : 0;
+			$caption   = isset( $entry['caption'] ) ? (string) $entry['caption'] : '';
+			$raw_src   = isset( $entry['src'] ) ? (string) $entry['src'] : '';
+			$thumb_url = $att_id ? wp_get_attachment_image_url( $att_id, 'medium' ) : ( function_exists( 'chang_resolve_asset_url' ) ? chang_resolve_asset_url( $raw_src ) : $raw_src );
+			if ( ! $thumb_url ) {
+				continue;
+			}
+			?>
+			<div class="chang-gal-item" data-index="<?php echo esc_attr( (string) $idx ); ?>">
+				<img src="<?php echo esc_url( $thumb_url ); ?>" alt="" />
+				<input type="text" class="chang-gal-caption" value="<?php echo esc_attr( $caption ); ?>" placeholder="کپشن تصویر (اختیاری)" />
+				<div class="chang-gal-actions">
+					<div>
+						<button type="button" class="chang-gal-prev" title="جلو بردن">→</button>
+						<button type="button" class="chang-gal-next" title="عقب بردن">←</button>
+					</div>
+					<button type="button" class="chang-gal-del">حذف</button>
+				</div>
+			</div>
+		<?php endforeach; ?>
+	</div>
+
+	<script>
+	(function() {
+		var inputEl = document.getElementById('chang_gallery_photos_input');
+		var listEl  = document.getElementById('chang-gallery-photos-list');
+		var addBtn  = document.getElementById('chang-add-gallery-photos');
+		if (!inputEl || !listEl || !addBtn) return;
+
+		var items = [];
+		try {
+			var parsed = JSON.parse(inputEl.value || '[]');
+			if (Array.isArray(parsed)) items = parsed;
+		} catch (e) { items = []; }
+
+		var thumbs = {};
+		Array.prototype.forEach.call(listEl.querySelectorAll('.chang-gal-item'), function(node, i) {
+			var img = node.querySelector('img');
+			if (items[i] && img) thumbs[items[i].id || items[i].src] = img.getAttribute('src');
+		});
+
+		function sync() {
+			inputEl.value = JSON.stringify(items);
+		}
+
+		function render() {
+			listEl.innerHTML = '';
+			items.forEach(function(item, idx) {
+				var card = document.createElement('div');
+				card.className = 'chang-gal-item';
+
+				var img = document.createElement('img');
+				img.src = thumbs[item.id || item.src] || item.src || '';
+				card.appendChild(img);
+
+				var cap = document.createElement('input');
+				cap.type = 'text';
+				cap.placeholder = 'کپشن تصویر (اختیاری)';
+				cap.value = item.caption || '';
+				cap.addEventListener('input', function() {
+					items[idx].caption = cap.value;
+					sync();
+				});
+				card.appendChild(cap);
+
+				var acts = document.createElement('div');
+				acts.className = 'chang-gal-actions';
+				var arrows = document.createElement('div');
+
+				var prev = document.createElement('button');
+				prev.type = 'button';
+				prev.textContent = '→';
+				prev.disabled = idx === 0;
+				prev.addEventListener('click', function() {
+					var tmp = items[idx - 1];
+					items[idx - 1] = items[idx];
+					items[idx] = tmp;
+					sync(); render();
+				});
+
+				var next = document.createElement('button');
+				next.type = 'button';
+				next.textContent = '←';
+				next.disabled = idx === items.length - 1;
+				next.addEventListener('click', function() {
+					var tmp = items[idx + 1];
+					items[idx + 1] = items[idx];
+					items[idx] = tmp;
+					sync(); render();
+				});
+
+				arrows.appendChild(prev);
+				arrows.appendChild(next);
+
+				var del = document.createElement('button');
+				del.type = 'button';
+				del.className = 'chang-gal-del';
+				del.textContent = 'حذف';
+				del.addEventListener('click', function() {
+					items.splice(idx, 1);
+					sync(); render();
+				});
+
+				acts.appendChild(arrows);
+				acts.appendChild(del);
+				card.appendChild(acts);
+				listEl.appendChild(card);
+			});
+		}
+
+		// Attach live listeners to server-rendered items first
+		render();
+
+		var frame = null;
+		addBtn.addEventListener('click', function(e) {
+			e.preventDefault();
+			if (typeof wp === 'undefined' || !wp.media) {
+				return;
+			}
+			if (!frame) {
+				frame = wp.media({
+					title: 'انتخاب تصاویر آلبوم کنسرت',
+					button: { text: 'افزودن به آلبوم' },
+					library: { type: 'image' },
+					multiple: true
+				});
+				frame.on('select', function() {
+					var selection = frame.state().get('selection').toJSON();
+					selection.forEach(function(att) {
+						if (!att || !att.id) return;
+						var exists = items.some(function(it) { return Number(it.id) === Number(att.id); });
+						if (exists) return;
+						var thumbUrl = (att.sizes && att.sizes.medium && att.sizes.medium.url) || att.url;
+						thumbs[att.id] = thumbUrl;
+						items.push({
+							id: att.id,
+							caption: att.caption || att.title || ''
+						});
+					});
+					sync();
+					render();
+				});
+			}
+			frame.open();
+		});
+	})();
+	</script>
 	<?php
 }
 
@@ -303,6 +496,10 @@ function chang_save_custom_meta_boxes( $post_id ) {
 		if ( isset( $_POST['chang_course_syllabus'] ) ) {
 			update_post_meta( $post_id, '_chang_course_syllabus', sanitize_textarea_field( wp_unslash( $_POST['chang_course_syllabus'] ) ) );
 		}
+		if ( isset( $_POST['chang_course_branch'] ) ) {
+			$b = sanitize_key( wp_unslash( $_POST['chang_course_branch'] ) );
+			wp_set_object_terms( $post_id, 'both' === $b ? array( 'khorramshahr', 'abadan' ) : array( $b ), 'chang_branch' );
+		}
 	}
 
 	// Save Teacher Meta
@@ -327,11 +524,16 @@ function chang_save_custom_meta_boxes( $post_id ) {
 		if ( isset( $_POST['chang_teacher_records'] ) ) {
 			update_post_meta( $post_id, '_chang_teacher_records', sanitize_textarea_field( wp_unslash( $_POST['chang_teacher_records'] ) ) );
 		}
+		if ( isset( $_POST['chang_teacher_branch'] ) ) {
+			$b = sanitize_key( wp_unslash( $_POST['chang_teacher_branch'] ) );
+			wp_set_object_terms( $post_id, 'both' === $b ? array( 'khorramshahr', 'abadan' ) : array( $b ), 'chang_branch' );
+		}
 	}
 
-	// Save Gallery Meta
+	// Save Gallery Meta (including multi-photo album JSON & featured toggle)
 	if ( isset( $_POST['chang_gallery_meta_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['chang_gallery_meta_nonce'] ) ), 'chang_save_gallery_meta' ) ) {
 		$fields = array(
+			'chang_gallery_branch'   => '_chang_gallery_branch',
 			'chang_gallery_category' => '_chang_gallery_category',
 			'chang_gallery_location' => '_chang_gallery_location',
 			'chang_gallery_date'     => '_chang_gallery_date',
@@ -340,6 +542,44 @@ function chang_save_custom_meta_boxes( $post_id ) {
 			if ( isset( $_POST[ $input ] ) ) {
 				update_post_meta( $post_id, $meta_key, sanitize_text_field( wp_unslash( $_POST[ $input ] ) ) );
 			}
+		}
+		if ( isset( $_POST['chang_gallery_branch'] ) ) {
+			$b = sanitize_key( wp_unslash( $_POST['chang_gallery_branch'] ) );
+			wp_set_object_terms( $post_id, 'both' === $b ? array( 'khorramshahr', 'abadan' ) : array( $b ), 'chang_branch' );
+		}
+
+		$is_featured = ! empty( $_POST['chang_gallery_featured'] ) ? '1' : '0';
+		update_post_meta( $post_id, '_chang_gallery_featured', $is_featured );
+
+		if ( isset( $_POST['chang_gallery_photos'] ) ) {
+			$raw_json = wp_unslash( $_POST['chang_gallery_photos'] );
+			$decoded  = json_decode( $raw_json, true );
+			$clean    = array();
+			if ( is_array( $decoded ) ) {
+				foreach ( $decoded as $entry ) {
+					if ( ! is_array( $entry ) ) {
+						continue;
+					}
+					$caption = isset( $entry['caption'] ) ? sanitize_text_field( (string) $entry['caption'] ) : '';
+					if ( ! empty( $entry['id'] ) && (int) $entry['id'] > 0 ) {
+						$clean[] = array(
+							'id'      => (int) $entry['id'],
+							'caption' => $caption,
+						);
+					} elseif ( ! empty( $entry['src'] ) ) {
+						$url = function_exists( 'chang_sanitize_asset_or_url' )
+							? chang_sanitize_asset_or_url( (string) $entry['src'] )
+							: sanitize_text_field( (string) $entry['src'] );
+						if ( $url ) {
+							$clean[] = array(
+								'src'     => $url,
+								'caption' => $caption,
+							);
+						}
+					}
+				}
+			}
+			update_post_meta( $post_id, '_chang_gallery_photos', wp_json_encode( $clean ) );
 		}
 	}
 }
@@ -412,3 +652,61 @@ function chang_teacher_admin_column_content( $column, $post_id ) {
 	}
 }
 add_action( 'manage_chang_teacher_posts_custom_column', 'chang_teacher_admin_column_content', 10, 2 );
+
+function chang_gallery_admin_columns( $columns ) {
+	return array(
+		'cb'       => $columns['cb'],
+		'cover'    => 'تصویر',
+		'title'    => 'عنوان کنسرت / آلبوم',
+		'branch'   => 'شعبه',
+		'count'    => 'تعداد عکس‌ها',
+		'category' => 'دسته',
+		'date_ev'  => 'تاریخ اجرا',
+	);
+}
+add_filter( 'manage_chang_gallery_posts_columns', 'chang_gallery_admin_columns' );
+
+function chang_gallery_admin_column_content( $column, $post_id ) {
+	if ( 'cover' === $column ) {
+		$url = get_the_post_thumbnail_url( $post_id, 'thumbnail' );
+		if ( ! $url ) {
+			$raw = json_decode( (string) get_post_meta( $post_id, '_chang_gallery_photos', true ), true );
+			if ( is_array( $raw ) && ! empty( $raw[0] ) ) {
+				if ( ! empty( $raw[0]['id'] ) ) {
+					$url = wp_get_attachment_image_url( (int) $raw[0]['id'], 'thumbnail' );
+				} elseif ( ! empty( $raw[0]['src'] ) && function_exists( 'chang_resolve_asset_url' ) ) {
+					$url = chang_resolve_asset_url( (string) $raw[0]['src'] );
+				}
+			}
+		}
+		if ( $url ) {
+			echo '<img src="' . esc_url( $url ) . '" style="width:52px;height:36px;object-fit:cover;border-radius:4px;" alt="" />';
+		} else {
+			echo '—';
+		}
+	} elseif ( 'branch' === $column ) {
+		$b = get_post_meta( $post_id, '_chang_gallery_branch', true );
+		if ( 'abadan' === $b ) {
+			echo '<span style="background:#BF1C2C;color:#fff;padding:3px 8px;border-radius:6px;font-weight:bold;">آبادان</span>';
+		} elseif ( 'both' === $b ) {
+			echo '<span style="background:#C29B53;color:#141414;padding:3px 8px;border-radius:6px;font-weight:bold;">هر دو شعبه</span>';
+		} else {
+			echo '<span style="background:#141414;color:#fff;padding:3px 8px;border-radius:6px;font-weight:bold;">خرمشهر</span>';
+		}
+	} elseif ( 'count' === $column ) {
+		$raw = json_decode( (string) get_post_meta( $post_id, '_chang_gallery_photos', true ), true );
+		$n   = is_array( $raw ) ? count( $raw ) : 0;
+		if ( has_post_thumbnail( $post_id ) && 0 === $n ) {
+			$n = 1;
+		}
+		echo '<strong>' . esc_html( (string) $n ) . ' تصویر</strong>';
+		if ( '1' === get_post_meta( $post_id, '_chang_gallery_featured', true ) ) {
+			echo '<div style="font-size:10px;color:#BF1C2C;font-weight:bold;">★ ویژه اصلی</div>';
+		}
+	} elseif ( 'category' === $column ) {
+		echo esc_html( get_post_meta( $post_id, '_chang_gallery_category', true ) ?: '—' );
+	} elseif ( 'date_ev' === $column ) {
+		echo esc_html( get_post_meta( $post_id, '_chang_gallery_date', true ) ?: '—' );
+	}
+}
+add_action( 'manage_chang_gallery_posts_custom_column', 'chang_gallery_admin_column_content', 10, 2 );

@@ -29,17 +29,30 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
       ? cms.mainImage
       : ARCHIVE_PLATES.hall;
 
+  const plate2ImageSrc = cms.plate2Image?.trim() || ARCHIVE_PLATES.manuscript;
+  const plate2Caption =
+    cms.plate2Caption?.trim() || 'دست‌نویس نت، مترونوم برنجی و مضراب چوبی';
+  const plate3ImageSrc = cms.plate3Image?.trim() || ARCHIVE_PLATES.ensemble;
+
   const primaryCaption =
-    cms.imageCaptionTitle &&
-    cms.imageCaptionTitle !== 'پلاتوی مرکزی و کلاس‌های آکوستیک آموزشگاه موسیقی چنگ'
-      ? cms.imageCaptionTitle
-      : 'بازسازی تصویری پلاتوی مرکزی، پیانو دیواری و سازهای ایرانی';
+    cms.imageCaptionTitle?.trim() ||
+    'بازسازی تصویری پلاتوی مرکزی، پیانو دیواری و سازهای ایرانی';
 
   const ensembleCaption =
-    cms.imageCaptionSub &&
-    cms.imageCaptionSub !== 'طراحی‌شده بر اساس استانداردهای آکوستیک فضاهای آموزشی موسیقی'
-      ? cms.imageCaptionSub
-      : 'نشست تمرین همنوازی استاد و هنرجویان در تالار آکوستیک آموزشگاه موسیقی چنگ';
+    cms.imageCaptionSub?.trim() ||
+    'نشست تمرین همنوازی استاد و هنرجویان در تالار آکوستیک آموزشگاه موسیقی چنگ';
+
+  const eraStart = cms.eraStart?.trim() || '۱۳۸۵';
+  const eraEnd = cms.eraEnd?.trim() || '۱۴۰۴';
+  const eraCaption =
+    cms.eraCaption?.trim() || 'گاه‌شمار رسمی آموزش موسیقی · خرمشهر و آبادان';
+  const pullQuote =
+    cms.pullQuote?.trim() ||
+    'موسیقی در چنگ تنها نواختن نت نیست؛ تربیت گوش، صبر و حافظه فرهنگی یک نسل است.';
+  const pullQuoteAuthor =
+    cms.pullQuoteAuthor?.trim() || 'منش آموزشی آکادمی چنگ از نخستین روز تأسیس';
+  const commitmentTitle =
+    cms.commitmentTitle?.trim() || 'تعهد مستمر به اصالت آموزش';
 
   const openPlate = (src: string, title: string, subtitle: string, badge: string) => {
     onOpenLightbox?.({ src, title, subtitle, badge });
@@ -94,15 +107,15 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
                 dir="ltr"
               >
                 <span className="text-[28px] sm:text-[34px] font-black leading-none">
-                  ۱۳۸۵
+                  {eraStart}
                 </span>
                 <span className="w-9 h-[1.5px] bg-[#C29B53]" />
                 <span className="text-[28px] sm:text-[34px] font-black leading-none text-[#BF1C2C] dark:text-[#E04858]">
-                  ۱۴۰۴
+                  {eraEnd}
                 </span>
               </div>
               <p className="mt-2.5 text-[12px] text-[#525250] dark:text-[#B8B0A6]">
-                گاه‌شمار رسمی آموزش موسیقی · خرمشهر و آبادان
+                {eraCaption}
               </p>
             </div>
           </div>
@@ -127,11 +140,11 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
             {/* Hairline-Ruled Editorial Pull Quote (no heavy side border) */}
             <blockquote className="my-8 py-6 border-t border-b border-[#ECEBE8] dark:border-white/10">
               <p className="text-[17px] sm:text-[20px] font-extrabold text-[#141414] dark:text-[#f5f0ea] leading-[1.72] [text-wrap:balance]">
-                «موسیقی در چنگ تنها نواختن نت نیست؛ تربیت گوش، صبر و حافظه فرهنگی یک نسل است.»
+                «{pullQuote}»
               </p>
               <footer className="mt-3 text-[12px] text-[#525250] dark:text-[#B8B0A6] flex items-center gap-2.5">
                 <span className="w-5 h-px bg-[#BF1C2C] dark:bg-[#E04858]" />
-                <span>منش آموزشی آکادمی چنگ از نخستین روز تأسیس</span>
+                <span>{pullQuoteAuthor}</span>
               </footer>
             </blockquote>
 
@@ -218,19 +231,19 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
                     type="button"
                     onClick={() =>
                       openPlate(
-                        ARCHIVE_PLATES.manuscript,
-                        'دفترچه نت، مترونوم برنجی و مضراب تار',
+                        plate2ImageSrc,
+                        plate2Caption,
                         'جزئیات آرشیوی از ابزار آموزش کلاسیک و ردیف‌نوازی در کلاس‌های نخستین چنگ',
                         'لوح ۰۲ · آرشیو ابزار'
                       )
                     }
                     className="block w-full text-right bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 p-2.5 transition-colors hover:border-[#C29B53]/70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BF1C2C]"
-                    aria-label="بزرگ‌نمایی دفترچه نت و مترونوم برنجی"
+                    aria-label={`بزرگ‌نمایی ${plate2Caption}`}
                   >
                     <div className="editorial-plate-media relative aspect-[4/3] overflow-hidden bg-[#1C1814]">
                       <ResponsiveImage
-                        src={ARCHIVE_PLATES.manuscript}
-                        alt="دفترچه نت کهنه، مترونوم برنجی و مضراب تار روی میز چوبی"
+                        src={plate2ImageSrc}
+                        alt={plate2Caption}
                         width={960}
                         height={720}
                         aspectRatio="4/3"
@@ -248,7 +261,7 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
                   </button>
                   <figcaption className="mt-2.5 flex items-baseline justify-between gap-3 border-b border-[#ECEBE8] dark:border-white/10 pb-2 text-right">
                     <span className="text-[12px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed">
-                      دست‌نویس نت، مترونوم برنجی و مضراب چوبی
+                      {plate2Caption}
                     </span>
                     <span className="text-[11px] font-bold text-[#9A7A3A] dark:text-[#E5C787] tabular-nums shrink-0">
                       لوح ۰۲
@@ -285,7 +298,7 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
                   type="button"
                   onClick={() =>
                     openPlate(
-                      ARCHIVE_PLATES.ensemble,
+                      plate3ImageSrc,
                       'نشست همنوازی سنتی در تالار آکوستیک چنگ',
                       ensembleCaption,
                       'لوح ۰۳ · آرشیو همنوازی'
@@ -296,8 +309,8 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
                 >
                   <div className="editorial-plate-media relative aspect-[16/9] overflow-hidden bg-[#1C1814]">
                     <ResponsiveImage
-                      src={ARCHIVE_PLATES.ensemble}
-                      alt="تمرین همنوازی تار، سه‌تار، سنتور و تنبک با استاد در تالار آکوستیک"
+                      src={plate3ImageSrc}
+                      alt={ensembleCaption}
                       width={1280}
                       height={720}
                       aspectRatio="16/9"
@@ -399,7 +412,7 @@ export const Story: React.FC<StoryProps> = ({ onOpenLightbox }) => {
             </span>
             <div>
               <h4 className="text-[15px] sm:text-[16px] font-extrabold text-[#141414] dark:text-white">
-                تعهد مستمر به اصالت آموزش
+                {commitmentTitle}
               </h4>
               <p className="text-[13.5px] sm:text-[14px] text-[#525250] dark:text-[#B8B0A6] leading-relaxed mt-0.5">
                 {cms.timelineSubtitle}

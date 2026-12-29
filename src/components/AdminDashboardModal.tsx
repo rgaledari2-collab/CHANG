@@ -2199,22 +2199,36 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Gallery Items Editor */}
+                  {/* Concert Albums & Multi-Photo Galleries Editor */}
                   <div className="p-5 rounded-2xl bg-white dark:bg-[#181413] border border-[#ECEBE8] dark:border-white/10 space-y-4">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-black text-[#BF1C2C]">
-                        مدیریت تصاویر گالری اجراهای صحنه‌ای
-                      </h4>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <h4 className="text-sm font-black text-[#BF1C2C]">
+                          مدیریت کنسرت‌ها و آلبوم‌های چندتصویری
+                        </h4>
+                        <p className="text-[11px] text-[#6B6B68] dark:text-[#B8B0A6] mt-0.5">
+                          برای هر کنسرت می‌توانید چندین عکس با کپشن اضافه کنید تا کاربران مستقیم آن را ورق بزنند.
+                        </p>
+                      </div>
                       <button
                         type="button"
                         onClick={() => {
                           const newItem = {
                             id: `gal-${Date.now()}`,
-                            title: 'اجرای صحنه‌ای هنرجویان چنگ',
+                            title: 'اجرای صحنه‌ای جدید هنرجویان چنگ',
                             category: 'رسیتال فصلی',
                             date: '۱۴۰۳',
-                            location: 'شعبه خرمشهر و آبادان',
+                            location: 'شعبه خرمشهر',
+                            branch: 'khorramshahr' as BranchId,
+                            description: '',
                             image: 'images/event-piano-strings.webp',
+                            photos: [
+                              {
+                                id: `p-${Date.now()}`,
+                                src: 'images/event-piano-strings.webp',
+                                caption: 'اجرای صحنه‌ای هنرجویان چنگ',
+                              },
+                            ],
                           };
                           setDraftConfig({
                             ...draftConfig,
@@ -2227,110 +2241,246 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#BF1C2C] text-white text-xs font-bold cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
-                        <span>افزودن عکس جدید به گالری</span>
+                        <span>افزودن کنسرت / آلبوم جدید</span>
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {draftConfig.eventsCMS.galleryItems.map((gItem, idx) => (
-                        <div
-                          key={gItem.id || idx}
-                          className="p-3.5 rounded-xl bg-[#FCFCFB] dark:bg-black/25 border border-[#ECEBE8] dark:border-white/10 space-y-2"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <input
-                              type="text"
-                              value={gItem.title}
-                              onChange={(e) => {
-                                const updated = [...draftConfig.eventsCMS.galleryItems];
-                                updated[idx] = { ...gItem, title: e.target.value };
-                                setDraftConfig({
-                                  ...draftConfig,
-                                  eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
-                                });
-                              }}
-                              className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs font-bold"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const updated = draftConfig.eventsCMS.galleryItems.filter((_, i) => i !== idx);
-                                setDraftConfig({
-                                  ...draftConfig,
-                                  eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
-                                });
-                              }}
-                              className="p-1.5 text-red-600 hover:bg-red-500/10 rounded-lg cursor-pointer"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                          <div className="grid grid-cols-2 gap-2">
-                            <input
-                              type="text"
-                              value={gItem.location}
-                              onChange={(e) => {
-                                const updated = [...draftConfig.eventsCMS.galleryItems];
-                                updated[idx] = { ...gItem, location: e.target.value };
-                                setDraftConfig({
-                                  ...draftConfig,
-                                  eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
-                                });
-                              }}
-                              placeholder="شعبه / مکان"
-                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
-                            />
-                            <input
-                              type="text"
-                              value={gItem.date}
-                              onChange={(e) => {
-                                const updated = [...draftConfig.eventsCMS.galleryItems];
-                                updated[idx] = { ...gItem, date: e.target.value };
-                                setDraftConfig({
-                                  ...draftConfig,
-                                  eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
-                                });
-                              }}
-                              placeholder="تاریخ"
-                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
-                            />
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="text"
-                              value={gItem.image}
-                              onChange={(e) => {
-                                const updated = [...draftConfig.eventsCMS.galleryItems];
-                                updated[idx] = { ...gItem, image: e.target.value };
-                                setDraftConfig({
-                                  ...draftConfig,
-                                  eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
-                                });
-                              }}
-                              dir="ltr"
-                              className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] text-xs"
-                            />
-                            <label className="px-2.5 py-1.5 rounded-lg bg-[#141414] text-[#E5C787] text-[11px] font-bold cursor-pointer shrink-0">
-                              <span>آپلود عکس</span>
+                    <div className="grid grid-cols-1 gap-4">
+                      {draftConfig.eventsCMS.galleryItems.map((gItem, idx) => {
+                        const photos =
+                          Array.isArray(gItem.photos) && gItem.photos.length > 0
+                            ? gItem.photos
+                            : gItem.image
+                            ? [{ id: `${gItem.id}-cover`, src: gItem.image, caption: gItem.title }]
+                            : [];
+
+                        const updateItem = (patch: Partial<typeof gItem>) => {
+                          const updated = [...draftConfig.eventsCMS.galleryItems];
+                          updated[idx] = { ...gItem, ...patch };
+                          setDraftConfig({
+                            ...draftConfig,
+                            eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
+                          });
+                        };
+
+                        return (
+                          <div
+                            key={gItem.id || idx}
+                            className="p-4 rounded-xl bg-[#FCFCFB] dark:bg-black/25 border border-[#ECEBE8] dark:border-white/10 space-y-3"
+                          >
+                            <div className="flex items-center justify-between gap-2">
                               <input
-                                type="file"
-                                accept="image/*"
-                                className="hidden"
-                                onChange={(e) =>
-                                  handleImageFileUpload(e.target.files?.[0], (url) => {
-                                    const updated = [...draftConfig.eventsCMS.galleryItems];
-                                    updated[idx] = { ...gItem, image: url };
-                                    setDraftConfig({
-                                      ...draftConfig,
-                                      eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
-                                    });
-                                  })
-                                }
+                                type="text"
+                                value={gItem.title}
+                                onChange={(e) => updateItem({ title: e.target.value })}
+                                placeholder="عنوان کنسرت یا آلبوم"
+                                className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/10 text-xs font-bold"
                               />
-                            </label>
+                              <span className="text-[11px] font-bold text-[#9A7A3A] dark:text-[#E5C787] shrink-0 tabular-nums">
+                                {photos.length} تصویر
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const updated = draftConfig.eventsCMS.galleryItems.filter(
+                                    (_, i) => i !== idx
+                                  );
+                                  setDraftConfig({
+                                    ...draftConfig,
+                                    eventsCMS: { ...draftConfig.eventsCMS, galleryItems: updated },
+                                  });
+                                }}
+                                aria-label="حذف آلبوم"
+                                className="p-1.5 text-red-600 hover:bg-red-500/10 rounded-lg cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                              <select
+                                value={gItem.branch || 'khorramshahr'}
+                                onChange={(e) =>
+                                  updateItem({ branch: e.target.value as BranchId | 'both' })
+                                }
+                                className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/10 text-xs"
+                              >
+                                <option value="khorramshahr">شعبه خرمشهر</option>
+                                <option value="abadan">شعبه آبادان</option>
+                                <option value="both">هر دو شعبه</option>
+                              </select>
+                              <input
+                                type="text"
+                                value={gItem.category}
+                                onChange={(e) => updateItem({ category: e.target.value })}
+                                placeholder="دسته / بخش"
+                                className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/10 text-xs"
+                              />
+                              <input
+                                type="text"
+                                value={gItem.location}
+                                onChange={(e) => updateItem({ location: e.target.value })}
+                                placeholder="سالن / مکان"
+                                className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/10 text-xs"
+                              />
+                              <input
+                                type="text"
+                                value={gItem.date}
+                                onChange={(e) => updateItem({ date: e.target.value })}
+                                placeholder="تاریخ"
+                                className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/10 text-xs"
+                              />
+                            </div>
+
+                            <textarea
+                              rows={2}
+                              value={gItem.description || ''}
+                              onChange={(e) => updateItem({ description: e.target.value })}
+                              placeholder="توضیح کوتاه کنسرت (اختیاری)"
+                              className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/10 text-xs"
+                            />
+
+                            {/* Photos list for this concert */}
+                            <div className="pt-2 border-t border-[#ECEBE8] dark:border-white/10 space-y-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-[11px] font-bold text-[#525250] dark:text-[#B8B0A6]">
+                                  تصاویر داخل این آلبوم (اولین عکس، کاور اصلی است)
+                                </span>
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const nextPhotos = [
+                                        ...photos,
+                                        {
+                                          id: `p-${Date.now()}-${photos.length}`,
+                                          src: gItem.image || 'images/event-piano-strings.webp',
+                                          caption: '',
+                                        },
+                                      ];
+                                      updateItem({
+                                        photos: nextPhotos,
+                                        image: nextPhotos[0]?.src || gItem.image,
+                                      });
+                                    }}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-white/10 border border-[#ECEBE8] dark:border-white/15 text-[11px] font-bold cursor-pointer"
+                                  >
+                                    <Plus className="w-3 h-3" />
+                                    <span>افزودن لینک عکس</span>
+                                  </button>
+                                  <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#141414] text-[#E5C787] text-[11px] font-bold cursor-pointer shrink-0">
+                                    <Upload className="w-3 h-3" />
+                                    <span>آپلود عکس جدید</span>
+                                    <input
+                                      type="file"
+                                      accept="image/*"
+                                      className="hidden"
+                                      onChange={(e) =>
+                                        handleImageFileUpload(e.target.files?.[0], (url) => {
+                                          const nextPhotos = [
+                                            ...photos,
+                                            {
+                                              id: `p-${Date.now()}`,
+                                              src: url,
+                                              caption: gItem.title,
+                                            },
+                                          ];
+                                          updateItem({
+                                            photos: nextPhotos,
+                                            image: nextPhotos[0]?.src || url,
+                                          });
+                                        })
+                                      }
+                                    />
+                                  </label>
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {photos.map((photo, pIdx) => (
+                                  <div
+                                    key={photo.id || `${pIdx}-${photo.src}`}
+                                    className="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-black/40 border border-[#ECEBE8] dark:border-white/10"
+                                  >
+                                    <img
+                                      src={photo.thumb || photo.src}
+                                      alt=""
+                                      loading="lazy"
+                                      className="w-12 h-9 rounded object-cover shrink-0 bg-[#141414]"
+                                    />
+                                    <div className="flex-1 min-w-0 space-y-1">
+                                      <input
+                                        type="text"
+                                        dir="ltr"
+                                        value={photo.src}
+                                        onChange={(e) => {
+                                          const nextPhotos = [...photos];
+                                          nextPhotos[pIdx] = { ...photo, src: e.target.value };
+                                          updateItem({
+                                            photos: nextPhotos,
+                                            image: nextPhotos[0]?.src || gItem.image,
+                                          });
+                                        }}
+                                        placeholder="آدرس تصویر"
+                                        className="w-full px-2 py-0.5 rounded bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/10 text-[11px]"
+                                      />
+                                      <input
+                                        type="text"
+                                        value={photo.caption || ''}
+                                        onChange={(e) => {
+                                          const nextPhotos = [...photos];
+                                          nextPhotos[pIdx] = { ...photo, caption: e.target.value };
+                                          updateItem({ photos: nextPhotos });
+                                        }}
+                                        placeholder="کپشن عکس (اختیاری)"
+                                        className="w-full px-2 py-0.5 rounded bg-[#FCFCFB] dark:bg-black/30 border border-[#ECEBE8] dark:border-white/10 text-[11px]"
+                                      />
+                                    </div>
+                                    <div className="flex flex-col gap-0.5 shrink-0">
+                                      <button
+                                        type="button"
+                                        disabled={pIdx === 0}
+                                        onClick={() => {
+                                          if (pIdx === 0) return;
+                                          const nextPhotos = [...photos];
+                                          [nextPhotos[pIdx - 1], nextPhotos[pIdx]] = [
+                                            nextPhotos[pIdx],
+                                            nextPhotos[pIdx - 1],
+                                          ];
+                                          updateItem({
+                                            photos: nextPhotos,
+                                            image: nextPhotos[0]?.src || gItem.image,
+                                          });
+                                        }}
+                                        aria-label="جابجایی به بالا"
+                                        className="px-1 text-[10px] rounded border border-[#ECEBE8] dark:border-white/15 disabled:opacity-30 cursor-pointer"
+                                      >
+                                        ↑
+                                      </button>
+                                      <button
+                                        type="button"
+                                        disabled={photos.length <= 1}
+                                        onClick={() => {
+                                          if (photos.length <= 1) return;
+                                          const nextPhotos = photos.filter((_, i) => i !== pIdx);
+                                          updateItem({
+                                            photos: nextPhotos,
+                                            image: nextPhotos[0]?.src || gItem.image,
+                                          });
+                                        }}
+                                        aria-label="حذف تصویر"
+                                        className="px-1 text-[10px] rounded border border-red-500/30 text-red-600 disabled:opacity-30 cursor-pointer"
+                                      >
+                                        ×
+                                      </button>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 </div>

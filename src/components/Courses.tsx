@@ -37,19 +37,23 @@ const CourseCard: React.FC<CourseCardProps> = ({
   onPayTuition,
   priority = false,
 }) => {
+  const config = useSiteConfig();
   const milestonesList =
     course.syllabus && course.syllabus.length > 0
       ? course.syllabus
       : course.milestones || [];
 
+  const khName = config.branches.khorramshahr.name || 'شعبه خرمشهر';
+  const abName = config.branches.abadan.name || 'شعبه آبادان';
+
   const branchLabel =
     course.branch === 'abadan'
-      ? 'شعبه آبادان'
+      ? abName
       : course.branch === 'khorramshahr'
-      ? 'شعبه خرمشهر'
+      ? khName
       : activeBranch === 'abadan'
-      ? 'شعبه آبادان'
-      : 'شعبه خرمشهر';
+      ? abName
+      : khName;
 
   return (
     <div className="course-card-modern min-w-[82vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 active:scale-[0.988] bg-white dark:bg-[#141110] border border-[#ECEBE8] dark:border-white/10 hover:border-[#BF1C2C]/75 dark:hover:border-[#E04858]/75 rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_8px_24px_-14px_rgba(20,20,20,0.08)] group">
